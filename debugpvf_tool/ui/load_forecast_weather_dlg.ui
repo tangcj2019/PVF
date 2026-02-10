@@ -1,0 +1,594 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>load_forecast_weather_dlg</class>
+ <widget class="QDialog" name="load_forecast_weather_dlg">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1000</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1000</width>
+    <height>700</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>预测气象数据载入</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+/* 主窗口样式 */
+QDialog {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #f0f2f5, stop: 1 #e1e5eb);
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+/* 分组框样式 */
+QWidget[native="true"] {
+    background: white;
+    border-radius: 8px;
+    margin: 5px;
+    padding: 10px;
+    border: 1px solid #d1d9e6;
+}
+
+/* 标签样式 */
+QLabel {
+    color: #2c3e50;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 2px;
+    min-height: 30px;
+}
+
+/* 按钮基础样式 */
+QPushButton {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 12px;
+    min-height: 30px;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3cb0fd, stop: 1 #3498db);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #2980b9, stop: 1 #21618c);
+}
+
+/* 特殊按钮样式 */
+QPushButton[name="auto_run_btn"] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #27ae60, stop: 1 #229954);
+}
+
+QPushButton[name="stop_auto_run_btn"] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #e74c3c, stop: 1 #c0392b);
+}
+
+QPushButton[name="save_config_btn"] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #f39c12, stop: 1 #e67e22);
+}
+
+QPushButton[name="load_config_btn"] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #9b59b6, stop: 1 #8e44ad);
+}
+
+/* 输入框样式 */
+QLineEdit, QDateTimeEdit {
+    border: 2px solid #dce4ec;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    background: white;
+    selection-background-color: #3498db;
+    min-height: 30px;
+}
+
+QLineEdit:focus, QDateTimeEdit:focus {
+    border-color: #3498db;
+    background: #f8f9fa;
+}
+
+/* 下拉框样式 */
+QComboBox {
+    border: 2px solid #dce4ec;
+    border-radius: 6px;
+    padding: 6px 12px;
+    background: white;
+    font-size: 12px;
+    min-width: 120px;
+    min-height: 30px;
+}
+
+QComboBox:focus {
+    border-color: #3498db;
+}
+
+/* 分割器样式 */
+QSplitter::handle {
+    background: #bdc3c7;
+    margin: 2px;
+}
+
+QSplitter::handle:horizontal {
+    width: 4px;
+    image: none;
+    border-left: 1px solid #95a5a6;
+    border-right: 1px solid #95a5a6;
+}
+
+QSplitter::handle:vertical {
+    height: 4px;
+    image: none;
+    border-top: 1px solid #95a5a6;
+    border-bottom: 1px solid #95a5a6;
+}
+
+QSplitter::handle:hover {
+    background: #3498db;
+}
+
+/* 文本编辑框样式 */
+QTextEdit {
+    border: 2px solid #dce4ec;
+    border-radius: 8px;
+    padding: 10px;
+    background: #f8f9fa;
+    font-family: "Consolas", "Monaco", monospace;
+    font-size: 11px;
+    selection-background-color: #3498db;
+}
+
+QTextEdit:focus {
+    border-color: #3498db;
+    background: white;
+}
+
+/* 表单布局间距 */
+QFormLayout {
+    margin: 10px;
+    spacing: 8px;
+}
+
+/* 水平布局 */
+QHBoxLayout {
+    spacing: 10px;
+    margin: 5px;
+}
+
+/* 垂直布局 */
+QVBoxLayout {
+    spacing: 8px;
+    margin: 5px;
+}
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QSplitter" name="main_splitter">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="handleWidth">
+      <number>4</number>
+     </property>
+     <widget class="QWidget" name="top_widget" native="true">
+      <layout class="QFormLayout" name="formLayout">
+       <item row="0" column="0">
+        <widget class="QLabel" name="label">
+         <property name="text">
+          <string>🏃 运行模式：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QComboBox" name="run_mode_combo"/>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="label_2">
+         <property name="text">
+          <string>⏰ 自动下载第1次时间：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QDateTimeEdit" name="auto_time1"/>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="label_3">
+         <property name="text">
+          <string>⏰ 自动下载第2次时间：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QDateTimeEdit" name="auto_time2"/>
+       </item>
+       <item row="3" column="0" colspan="2">
+        <layout class="QHBoxLayout" name="horizontalLayout_auto_buttons">
+         <item>
+          <spacer name="horizontalSpacer_auto_left">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="auto_run_btn">
+           <property name="text">
+            <string>🚀 自动运行</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>120</width>
+             <height>30</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>120</width>
+             <height>30</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="stop_auto_run_btn">
+           <property name="text">
+            <string>⏹️ 停止自动运行</string>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>120</width>
+             <height>30</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>120</width>
+             <height>30</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_auto_right">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="middle_widget" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QSplitter" name="middle_splitter">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="handleWidth">
+          <number>4</number>
+         </property>
+         <widget class="QWidget" name="left_middle_widget" native="true">
+          <layout class="QFormLayout" name="formLayout_2">
+           <item row="0" column="0" colspan="2">
+            <widget class="QLabel" name="label_4">
+             <property name="text">
+              <string>🌐 FTP下载参数配置</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">background: qlineargradient(x1: 0, y1: 0, x2: 1, y1: 0,
+                                    stop: 0 #3498db, stop: 1 #2980b9);
+color: white; font-size: 14px; font-weight: bold; padding: 8px; border-radius: 6px;</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_5">
+             <property name="text">
+              <string>🖥️ FTP服务器：</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLineEdit" name="ftp_server_edit"/>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="label_6">
+             <property name="text">
+              <string>🔌 端口：</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QLineEdit" name="ftp_port_edit"/>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="label_7">
+             <property name="text">
+              <string>👤 用户名：</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QLineEdit" name="ftp_user_edit"/>
+           </item>
+           <item row="4" column="0">
+            <widget class="QLabel" name="label_8">
+             <property name="text">
+              <string>🔑 密码：</string>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="1">
+            <widget class="QLineEdit" name="ftp_password_edit">
+             <property name="echoMode">
+              <enum>QLineEdit::Password</enum>
+             </property>
+            </widget>
+           </item>
+           <item row="5" column="0">
+            <widget class="QLabel" name="label_9">
+             <property name="text">
+              <string>📁 下载路径：</string>
+             </property>
+            </widget>
+           </item>
+           <item row="5" column="1">
+            <layout class="QHBoxLayout" name="horizontalLayout">
+             <item>
+              <widget class="QLineEdit" name="ftp_path_edit"/>
+             </item>
+             <item>
+              <widget class="QPushButton" name="select_ftp_path_btn">
+               <property name="text">
+                <string>选择</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item row="6" column="0">
+            <widget class="QLabel" name="label_10">
+             <property name="text">
+              <string>📄 文件名前缀：</string>
+             </property>
+            </widget>
+           </item>
+           <item row="6" column="1">
+            <widget class="QLineEdit" name="file_prefix_edit"/>
+           </item>
+           <item row="7" column="0">
+            <widget class="QLabel" name="label_11">
+             <property name="text">
+              <string>📄 文件名中间：</string>
+             </property>
+            </widget>
+           </item>
+           <item row="7" column="1">
+            <widget class="QLineEdit" name="file_middle_edit"/>
+           </item>
+           <item row="8" column="0">
+            <widget class="QLabel" name="label_12">
+             <property name="text">
+              <string>📄 文件名后缀：</string>
+             </property>
+            </widget>
+           </item>
+           <item row="8" column="1">
+            <widget class="QLineEdit" name="file_suffix_edit"/>
+           </item>
+           <item row="9" column="0">
+            <widget class="QLabel" name="label_13">
+             <property name="text">
+              <string>📅 起始时间：</string>
+             </property>
+            </widget>
+           </item>
+           <item row="9" column="1">
+            <widget class="QDateTimeEdit" name="ftp_start_datetime">
+             <property name="calendarPopup">
+              <bool>true</bool>
+             </property>
+             <property name="displayFormat">
+              <string>yyyy-MM-dd HH:mm:ss</string>
+             </property>
+            </widget>
+           </item>
+           <item row="10" column="0">
+            <widget class="QLabel" name="label_14">
+             <property name="text">
+              <string>📅 结束时间：</string>
+             </property>
+            </widget>
+           </item>
+           <item row="10" column="1">
+            <widget class="QDateTimeEdit" name="ftp_end_datetime">
+             <property name="calendarPopup">
+              <bool>true</bool>
+             </property>
+             <property name="displayFormat">
+              <string>yyyy-MM-dd HH:mm:ss</string>
+             </property>
+            </widget>
+           </item>
+           <item row="11" column="0" colspan="2">
+            <widget class="QPushButton" name="ftp_batch_download_btn">
+             <property name="text">
+              <string>🚀 FTP批量下载</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="right_middle_widget" native="true">
+          <layout class="QFormLayout" name="formLayout_3">
+           <item row="0" column="0" colspan="2">
+            <widget class="QLabel" name="label_15">
+             <property name="text">
+              <string>💾 数据库写入配置</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">background: qlineargradient(x1: 0, y1: 0, x2: 1, y1: 0,
+                                    stop: 0 #3498db, stop: 1 #2980b9);
+color: white; font-size: 14px; font-weight: bold; padding: 8px; border-radius: 6px;</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_16">
+             <property name="text">
+              <string>📅 起始时间：</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QDateTimeEdit" name="db_start_datetime">
+             <property name="calendarPopup">
+              <bool>true</bool>
+             </property>
+             <property name="displayFormat">
+              <string>yyyy-MM-dd HH:mm:ss</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="label_17">
+             <property name="text">
+              <string>📅 结束时间：</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QDateTimeEdit" name="db_end_datetime">
+             <property name="calendarPopup">
+              <bool>true</bool>
+             </property>
+             <property name="displayFormat">
+              <string>yyyy-MM-dd HH:mm:ss</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="label_18">
+             <property name="text">
+              <string>📊 预测气象数据表：</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QLineEdit" name="db_table_edit"/>
+           </item>
+           <item row="4" column="0" colspan="2">
+            <widget class="QPushButton" name="write_to_db_btn">
+             <property name="text">
+              <string>🚀 写入数据库</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="bottom_widget" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout_3">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_2">
+         <item>
+          <widget class="QPushButton" name="save_config_btn">
+           <property name="text">
+            <string>💾 保存配置</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="load_config_btn">
+           <property name="text">
+            <string>📥 读取配置</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QLabel">
+           <property name="text">
+            <string>🔍 系统日志：</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">font-weight: bold; color: #2c3e50;</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTextEdit" name="log_textedit">
+         <property name="placeholderText">
+          <string>系统运行日志将显示在这里...</string>
+         </property>
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

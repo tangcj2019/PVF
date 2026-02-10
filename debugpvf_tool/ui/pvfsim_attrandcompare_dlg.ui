@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>pvfsim_attrandcompare_dlg</class>
+ <widget class="QDialog" name="pvfsim_attrandcompare_dlg">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1600</width>
+    <height>1200</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>光伏功率预测归因分析与对比</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QSplitter" name="fileSelectionSplitter">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <widget class="QFrame" name="scheme1Frame">
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QLabel" name="scheme1Label">
+         <property name="text">
+          <string>方案1</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="fileSelectionLayout1">
+         <item>
+          <widget class="QLineEdit" name="filePathEdit1"/>
+         </item>
+         <item>
+          <widget class="QPushButton" name="selectFile1Button">
+           <property name="text">
+            <string>选择</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QFrame" name="scheme2Frame">
+      <layout class="QVBoxLayout" name="verticalLayout_3">
+       <item>
+        <widget class="QLabel" name="scheme2Label">
+         <property name="text">
+          <string>方案2</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="fileSelectionLayout2">
+         <item>
+          <widget class="QLineEdit" name="filePathEdit2"/>
+         </item>
+         <item>
+          <widget class="QPushButton" name="selectFile2Button">
+           <property name="text">
+            <string>选择</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QFrame" name="scheme3Frame">
+      <layout class="QVBoxLayout" name="verticalLayout_4">
+       <item>
+        <widget class="QLabel" name="scheme3Label">
+         <property name="text">
+          <string>方案3</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="fileSelectionLayout3">
+         <item>
+          <widget class="QLineEdit" name="filePathEdit3"/>
+         </item>
+         <item>
+          <widget class="QPushButton" name="selectFile3Button">
+           <property name="text">
+            <string>选择</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <widget class="QSplitter" name="analysisSplitter">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <widget class="QFrame" name="analysisFrame1">
+      <layout class="QVBoxLayout" name="verticalLayout_5">
+       <item>
+        <widget class="QLabel" name="analysisLabel1">
+         <property name="text">
+          <string>方案1归因分析</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="pieChartLayout1"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QFrame" name="analysisFrame2">
+      <layout class="QVBoxLayout" name="verticalLayout_6">
+       <item>
+        <widget class="QLabel" name="analysisLabel2">
+         <property name="text">
+          <string>方案2归因分析</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="pieChartLayout2"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QFrame" name="analysisFrame3">
+      <layout class="QVBoxLayout" name="verticalLayout_7">
+       <item>
+        <widget class="QLabel" name="analysisLabel3">
+         <property name="text">
+          <string>方案3归因分析</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="pieChartLayout3"/>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <widget class="QSplitter" name="detailsSplitter">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <widget class="QFrame" name="detailsFrame1">
+      <layout class="QGridLayout" name="gridLayout_1">
+       <item row="0" column="0">
+        <widget class="QLabel" name="schemeTypeLabel1">
+         <property name="text">
+          <string>方案类型：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QTextEdit" name="schemeTypeText1"/>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="mainErrorLabel1">
+         <property name="text">
+          <string>主要误差来源：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QTextEdit" name="mainErrorText1"/>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="errorDistLabel1">
+         <property name="text">
+          <string>误差分布：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QTextEdit" name="errorDistText1"/>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="optimizationLabel1">
+         <property name="text">
+          <string>建议优化方向：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QTextEdit" name="optimizationText1"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QFrame" name="detailsFrame2">
+      <layout class="QGridLayout" name="gridLayout_2">
+       <item row="0" column="0">
+        <widget class="QLabel" name="schemeTypeLabel2">
+         <property name="text">
+          <string>方案类型：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QTextEdit" name="schemeTypeText2"/>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="mainErrorLabel2">
+         <property name="text">
+          <string>主要误差来源：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QTextEdit" name="mainErrorText2"/>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="errorDistLabel2">
+         <property name="text">
+          <string>误差分布：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QTextEdit" name="errorDistText2"/>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="optimizationLabel2">
+         <property name="text">
+          <string>建议优化方向：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QTextEdit" name="optimizationText2"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QFrame" name="detailsFrame3">
+      <layout class="QGridLayout" name="gridLayout_3">
+       <item row="0" column="0">
+        <widget class="QLabel" name="schemeTypeLabel3">
+         <property name="text">
+          <string>方案类型：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QTextEdit" name="schemeTypeText3"/>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="mainErrorLabel3">
+         <property name="text">
+          <string>主要误差来源：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QTextEdit" name="mainErrorText3"/>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="errorDistLabel3">
+         <property name="text">
+          <string>误差分布：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QTextEdit" name="errorDistText3"/>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="optimizationLabel3">
+         <property name="text">
+          <string>建议优化方向：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QTextEdit" name="optimizationText3"/>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="buttonLayout">
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="analyzeButton">
+       <property name="text">
+        <string>开始分析</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer_2">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="exportReportButton">
+       <property name="text">
+        <string>导出报告</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer_3">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="clearAllButton">
+       <property name="text">
+        <string>清空所有</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer_4">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,1534 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>config_scheduler_dlg</class>
+ <widget class="QDialog" name="config_scheduler_dlg">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>900</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1200</width>
+    <height>900</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>流程调度配置</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+/* 主窗口样式 */
+QDialog {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #f0f2f5, stop: 1 #e1e5eb);
+    font-family: &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif;
+}
+
+/* 标签页样式 */
+QTabWidget::pane {
+    border: 1px solid #d1d9e6;
+    border-radius: 8px;
+    background: white;
+    margin: 5px;
+}
+
+QTabWidget::tab-bar {
+    alignment: center;
+}
+
+QTabBar::tab {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #ecf0f1, stop: 1 #bdc3c7);
+    border: 1px solid #95a5a6;
+    border-bottom: none;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    padding: 8px 16px;
+    margin-right: 2px;
+    font-weight: bold;
+    color: #2c3e50;
+    min-width: 120px;
+}
+
+QTabBar::tab:selected {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+    border-color: #2980b9;
+}
+
+QTabBar::tab:hover:!selected {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #d6dbdf, stop: 1 #a6acaf);
+}
+
+/* 分组框样式 */
+QGroupBox {
+    font-weight: bold;
+    font-size: 13px;
+    color: #2c3e50;
+    border: 2px solid #d1d9e6;
+    border-radius: 8px;
+    margin-top: 10px;
+    padding-top: 15px;
+    background: #f8f9fa;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top center;
+    padding: 0 8px;
+    background: qlineargradient(x1: 0, y1: 0, x2: 1, y1: 0,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+    border-radius: 4px;
+}
+
+/* 标签样式 */
+QLabel {
+    color: #2c3e50;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 2px;
+    min-height: 30px;
+}
+
+QLabel[sectionHeader=&quot;true&quot;] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 1, y1: 0,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px;
+    border-radius: 6px;
+    margin: 5px;
+}
+
+/* 按钮基础样式 */
+QPushButton {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 12px;
+    min-height: 30px;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3cb0fd, stop: 1 #3498db);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #2980b9, stop: 1 #21618c);
+}
+
+/* 特殊按钮样式 */
+QPushButton#save_config_btn,
+QPushButton#save_ui_config_btn {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #27ae60, stop: 1 #229954);
+}
+
+QPushButton#load_config_btn,
+QPushButton#load_ui_config_btn {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #9b59b6, stop: 1 #8e44ad);
+}
+
+QPushButton#reset_defaults_btn,
+QPushButton#disable_all_btn {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #e74c3c, stop: 1 #c0392b);
+}
+
+QPushButton#enable_all_btn {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #f39c12, stop: 1 #e67e22);
+}
+
+/* 输入框样式 */
+QLineEdit, QDateTimeEdit, QSpinBox, QComboBox {
+    border: 2px solid #dce4ec;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    background: white;
+    selection-background-color: #3498db;
+    min-height: 30px;
+}
+
+QLineEdit:focus, QDateTimeEdit:focus, QSpinBox:focus, QComboBox:focus {
+    border-color: #3498db;
+    background: #f8f9fa;
+}
+
+QLineEdit[placeholderText]:focus {
+    border-color: #3498db;
+}
+
+/* 复选框样式 */
+QCheckBox {
+    spacing: 8px;
+    font-size: 12px;
+    min-height: 30px;
+}
+
+QCheckBox::indicator {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #bdc3c7;
+    border-radius: 4px;
+    background: white;
+}
+
+QCheckBox::indicator:checked {
+    background: #3498db;
+    border-color: #2980b9;
+}
+
+QCheckBox::indicator:hover {
+    border-color: #3498db;
+}
+
+/* 状态指示器 */
+QLabel#label_status_indicator {
+    border-radius: 10px;
+    min-width: 20px;
+    min-height: 20px;
+    max-width: 20px;
+    max-height: 20px;
+}
+
+QLabel#label_status_indicator[status=&quot;modified&quot;] {
+    background: #e74c3c;
+    border: 2px solid #c0392b;
+}
+
+QLabel#label_status_indicator[status=&quot;saved&quot;] {
+    background: #27ae60;
+    border: 2px solid #229954;
+}
+
+QLabel#label_status_indicator[status=&quot;default&quot;] {
+    background: #95a5a6;
+    border: 2px solid #7f8c8d;
+}
+
+/* 布局间距 */
+QFormLayout {
+    margin: 10px;
+    spacing: 8px;
+}
+
+QHBoxLayout, QVBoxLayout {
+    spacing: 10px;
+    margin: 5px;
+}
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QTabWidget" name="tabWidget">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="process_schedule_tab">
+      <attribute name="title">
+       <string>⚙️ 流程调度配置</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_process">
+       <item>
+        <widget class="QGroupBox" name="groupBox_meteor">
+         <property name="title">
+          <string>气象文件下载解析流程</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout_meteor">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_meteor_enabled">
+            <property name="text">
+             <string>启用气象下载：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QCheckBox" name="meteor_download_enabled">
+            <property name="text">
+             <string>启用</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_meteor_time">
+            <property name="text">
+             <string>下载时间：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QTimeEdit" name="meteor_download_time">
+            <property name="displayFormat">
+             <string>HH:mm</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_meteor_timeout">
+            <property name="text">
+             <string>超时时间(分钟)：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QSpinBox" name="meteor_download_timeout">
+            <property name="suffix">
+             <string> 分钟</string>
+            </property>
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>120</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBox_power">
+         <property name="title">
+          <string>功率预测流程</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout_power">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_power_enabled">
+            <property name="text">
+             <string>启用功率预测：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QCheckBox" name="power_forecast_enabled">
+            <property name="text">
+             <string>启用</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_power_time">
+            <property name="text">
+             <string>预测时间：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QTimeEdit" name="power_forecast_time">
+            <property name="displayFormat">
+             <string>HH:mm</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_power_timeout">
+            <property name="text">
+             <string>超时时间(分钟)：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QSpinBox" name="power_forecast_timeout">
+            <property name="suffix">
+             <string> 分钟</string>
+            </property>
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>120</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBox_ultrashort">
+         <property name="title">
+          <string>超短期预测流程</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout_ultrashort">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_ultrashort_enabled">
+            <property name="text">
+             <string>启用超短期预测：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QCheckBox" name="ultrashort_enabled">
+            <property name="text">
+             <string>启用</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_ultrashort_interval">
+            <property name="text">
+             <string>预测间隔(分钟)：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QSpinBox" name="ultrashort_interval">
+            <property name="suffix">
+             <string> 分钟</string>
+            </property>
+            <property name="minimum">
+             <number>5</number>
+            </property>
+            <property name="maximum">
+             <number>60</number>
+            </property>
+            <property name="singleStep">
+             <number>5</number>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_ultrashort_timeout">
+            <property name="text">
+             <string>超时时间(分钟)：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QSpinBox" name="ultrashort_timeout">
+            <property name="suffix">
+             <string> 分钟</string>
+            </property>
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>30</number>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="label_ultrashort_offset">
+            <property name="text">
+             <string>时间偏移(分钟)：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QSpinBox" name="ultrashort_time_offset">
+            <property name="suffix">
+             <string> 分钟</string>
+            </property>
+            <property name="minimum">
+             <number>0</number>
+            </property>
+            <property name="maximum">
+             <number>60</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+      <widget class="QGroupBox" name="groupBox_evaluation">
+    <property name="title">
+        <string>评估流程配置</string>
+    </property>
+    <layout class="QGridLayout" name="gridLayout_evaluation">
+        <!-- 日评估行 -->
+        <item row="0" column="0">
+            <widget class="QLabel" name="label_daily_eval">
+                <property name="text">
+                    <string>日评估：</string>
+                </property>
+            </widget>
+        </item>
+        <item row="0" column="1">
+            <widget class="QCheckBox" name="daily_eval_enabled">
+                <property name="text">
+                    <string>启用</string>
+                </property>
+            </widget>
+        </item>
+        <item row="0" column="2">
+            <widget class="QTimeEdit" name="daily_eval_time">
+                <property name="displayFormat">
+                    <string>HH:mm</string>
+                </property>
+            </widget>
+        </item>
+        <item row="0" column="3">
+            <widget class="QSpinBox" name="daily_eval_timeout_spinbox">
+                <property name="suffix">
+                    <string>分钟</string>
+                </property>
+                <property name="minimum">
+                    <number>1</number>
+                </property>
+                <property name="maximum">
+                    <number>60</number>
+                </property>
+            </widget>
+        </item>
+
+        <!-- 月评估行 -->
+        <item row="1" column="0">
+            <widget class="QLabel" name="label_monthly_eval">
+                <property name="text">
+                    <string>月评估：</string>
+                </property>
+            </widget>
+        </item>
+        <item row="1" column="1">
+            <widget class="QCheckBox" name="monthly_eval_enabled">
+                <property name="text">
+                    <string>启用</string>
+                </property>
+            </widget>
+        </item>
+        <item row="1" column="2">
+            <widget class="QSpinBox" name="monthly_eval_day">
+                <property name="suffix">
+                    <string>日</string>
+                </property>
+                <property name="minimum">
+                    <number>1</number>
+                </property>
+                <property name="maximum">
+                    <number>28</number>
+                </property>
+            </widget>
+        </item>
+        <item row="1" column="3">
+            <widget class="QTimeEdit" name="monthly_eval_time">
+                <property name="displayFormat">
+                    <string>HH:mm</string>
+                </property>
+            </widget>
+        </item>
+        <item row="1" column="4">
+            <widget class="QSpinBox" name="monthly_eval_timeout">
+                <property name="suffix">
+                    <string>分钟</string>
+                </property>
+                <property name="minimum">
+                    <number>1</number>
+                </property>
+                <property name="maximum">
+                    <number>60</number>
+                </property>
+            </widget>
+        </item>
+
+        <!-- 年评估行 -->
+        <item row="2" column="0">
+            <widget class="QLabel" name="label_yearly_eval">
+                <property name="text">
+                    <string>年评估：</string>
+                </property>
+            </widget>
+        </item>
+        <item row="2" column="1">
+            <widget class="QCheckBox" name="yearly_eval_enabled">
+                <property name="text">
+                    <string>启用</string>
+                </property>
+            </widget>
+        </item>
+        <item row="2" column="2">
+            <widget class="QLineEdit" name="yearly_eval_date">
+                <property name="placeholderText">
+                    <string>MM-dd</string>
+                </property>
+            </widget>
+        </item>
+        <item row="2" column="3">
+            <widget class="QTimeEdit" name="yearly_eval_time">
+                <property name="displayFormat">
+                    <string>HH:mm</string>
+                </property>
+            </widget>
+        </item>
+        <item row="2" column="4">
+            <widget class="QSpinBox" name="yearly_eval_timeout">
+                <property name="suffix">
+                    <string>分钟</string>
+                </property>
+                <property name="minimum">
+                    <number>1</number>
+                </property>
+                <property name="maximum">
+                    <number>60</number>
+                </property>
+            </widget>
+        </item>
+
+        <!-- 气象评估行 -->
+        <item row="3" column="0">
+            <widget class="QLabel" name="label_meteor_eval">
+                <property name="text">
+                    <string>气象评估：</string>
+                </property>
+            </widget>
+        </item>
+        <item row="3" column="1">
+            <widget class="QCheckBox" name="meteor_eval_enabled">
+                <property name="text">
+                    <string>启用</string>
+                </property>
+            </widget>
+        </item>
+        <item row="3" column="2">
+            <widget class="QSpinBox" name="meteor_eval_interval">
+                <property name="suffix">
+                    <string>分钟间隔</string>
+                </property>
+                <property name="minimum">
+                    <number>5</number>
+                </property>
+                <property name="maximum">
+                    <number>60</number>
+                </property>
+            </widget>
+        </item>
+        <item row="3" column="3">
+            <widget class="QSpinBox" name="meteor_eval_timeout">
+                <property name="suffix">
+                    <string>分钟超时</string>
+                </property>
+                <property name="minimum">
+                    <number>1</number>
+                </property>
+                <property name="maximum">
+                    <number>60</number>
+                </property>
+            </widget>
+        </item>
+    </layout>
+</widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_process_ops">
+         <item>
+          <widget class="QPushButton" name="enable_all_btn">
+           <property name="text">
+            <string>✅ 启用所有流程</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="disable_all_btn">
+           <property name="text">
+            <string>❌ 禁用所有流程</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_process">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="validate_btn">
+           <property name="text">
+            <string>🔍 验证配置</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="file_generation_tab">
+      <attribute name="title">
+       <string>📁 文件生成配置</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_file">
+       <item>
+        <widget class="QGroupBox" name="groupBox_yesterday_capacity">
+         <property name="title">
+          <string>昨日开机容量文件</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout_yesterday">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_yesterday_enabled">
+            <property name="text">
+             <string>启用生成：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QCheckBox" name="yesterday_capacity_enabled">
+            <property name="text">
+             <string>启用</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_yesterday_hour">
+            <property name="text">
+             <string>生成小时：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QSpinBox" name="yesterday_capacity_hour">
+            <property name="suffix">
+             <string> 时</string>
+            </property>
+            <property name="minimum">
+             <number>0</number>
+            </property>
+            <property name="maximum">
+             <number>23</number>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_yesterday_minutes">
+            <property name="text">
+             <string>生成分钟：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLineEdit" name="yesterday_capacity_minutes">
+            <property name="placeholderText">
+             <string>多个分钟用逗号分隔</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBox_weather_24h">
+         <property name="title">
+          <string>天气预报24小时文件</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout_24h">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_24h_enabled">
+            <property name="text">
+             <string>启用生成：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QCheckBox" name="weather_24h_enabled">
+            <property name="text">
+             <string>启用</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_24h_hour">
+            <property name="text">
+             <string>生成小时：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QSpinBox" name="weather_24h_hour">
+            <property name="suffix">
+             <string> 时</string>
+            </property>
+            <property name="minimum">
+             <number>0</number>
+            </property>
+            <property name="maximum">
+             <number>23</number>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_24h_minutes">
+            <property name="text">
+             <string>生成分钟：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLineEdit" name="weather_24h_minutes">
+            <property name="placeholderText">
+             <string>多个分钟用逗号分隔</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBox_weather_72h">
+         <property name="title">
+          <string>天气预报72小时文件</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout_72h">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_72h_enabled">
+            <property name="text">
+             <string>启用生成：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QCheckBox" name="weather_72h_enabled">
+            <property name="text">
+             <string>启用</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_72h_hour">
+            <property name="text">
+             <string>生成小时：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QSpinBox" name="weather_72h_hour">
+            <property name="suffix">
+             <string> 时</string>
+            </property>
+            <property name="minimum">
+             <number>0</number>
+            </property>
+            <property name="maximum">
+             <number>23</number>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_72h_minutes">
+            <property name="text">
+             <string>生成分钟：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLineEdit" name="weather_72h_minutes">
+            <property name="placeholderText">
+             <string>多个分钟用逗号分隔</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBox_realtime">
+         <property name="title">
+          <string>实测值文件</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout_realtime">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_realtime_enabled">
+            <property name="text">
+             <string>启用生成：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QCheckBox" name="realtime_enabled">
+            <property name="text">
+             <string>启用</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_realtime_offsets">
+            <property name="text">
+             <string>分钟偏移：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLineEdit" name="realtime_minute_offsets">
+            <property name="placeholderText">
+             <string>多个偏移用逗号分隔</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBox_short_mid">
+         <property name="title">
+          <string>短期+中期文件</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout_short_mid">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_short_mid_830">
+            <property name="text">
+             <string>8:30生成：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QCheckBox" name="short_mid_830_enabled">
+            <property name="text">
+             <string>启用</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QSpinBox" name="short_mid_830_hour">
+            <property name="suffix">
+             <string>时</string>
+            </property>
+            <property name="minimum">
+             <number>0</number>
+            </property>
+            <property name="maximum">
+             <number>23</number>
+            </property>
+            <property name="value">
+             <number>8</number>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="3">
+           <widget class="QLineEdit" name="short_mid_830_minutes">
+            <property name="placeholderText">
+             <string>分钟列表</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_short_mid_1230">
+            <property name="text">
+             <string>12:30生成：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QCheckBox" name="short_mid_1230_enabled">
+            <property name="text">
+             <string>启用</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QSpinBox" name="short_mid_1230_hour">
+            <property name="suffix">
+             <string>时</string>
+            </property>
+            <property name="minimum">
+             <number>0</number>
+            </property>
+            <property name="maximum">
+             <number>23</number>
+            </property>
+            <property name="value">
+             <number>12</number>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="3">
+           <widget class="QLineEdit" name="short_mid_1230_minutes">
+            <property name="placeholderText">
+             <string>分钟列表</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBox_ultrashort_file">
+         <property name="title">
+          <string>超短期文件</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout_ultrashort_file">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_ultrashort_file_enabled">
+            <property name="text">
+             <string>启用生成：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QCheckBox" name="ultrashort_file_enabled">
+            <property name="text">
+             <string>启用</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_ultrashort_offsets">
+            <property name="text">
+             <string>分钟偏移：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLineEdit" name="ultrashort_minute_offsets">
+            <property name="placeholderText">
+             <string>多个偏移用逗号分隔</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_ultrashort_file_offset">
+            <property name="text">
+             <string>时间偏移：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QSpinBox" name="ultrashort_file_time_offset">
+            <property name="suffix">
+             <string> 分钟</string>
+            </property>
+            <property name="minimum">
+             <number>0</number>
+            </property>
+            <property name="maximum">
+             <number>60</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="path_config_tab">
+      <attribute name="title">
+       <string>📂 文件路径配置</string>
+      </attribute>
+      <layout class="QFormLayout" name="formLayout_path">
+       <item row="0" column="0" colspan="2">
+        <widget class="QLabel" name="label_path_header">
+         <property name="text">
+          <string>文件路径和目录配置</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="label_upload_folder">
+         <property name="text">
+          <string>数据上传目录：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <layout class="QHBoxLayout" name="horizontalLayout_upload">
+         <item>
+          <widget class="QLineEdit" name="data_upload_folder">
+           <property name="placeholderText">
+            <string>例如：D:\SCADANT\DATABASE\DataUpload</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="browse_upload_btn">
+           <property name="text">
+            <string>浏览</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="label_station_name">
+         <property name="text">
+          <string>电站名称：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLineEdit" name="power_station_name">
+         <property name="placeholderText">
+          <string>例如：固镇钓鱼台光伏</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="label_province_name">
+         <property name="text">
+          <string>省份名称：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QLineEdit" name="province_name">
+         <property name="placeholderText">
+          <string>例如：蚌埠</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="0">
+        <widget class="QLabel" name="label_max_send_length">
+         <property name="text">
+          <string>最大发送长度：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="1">
+        <widget class="QSpinBox" name="max_send_length">
+         <property name="suffix">
+          <string> 字节</string>
+         </property>
+         <property name="minimum">
+          <number>128</number>
+         </property>
+         <property name="maximum">
+          <number>2048</number>
+         </property>
+         <property name="value">
+          <number>512</number>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="0" colspan="2">
+        <widget class="QLabel" name="label_folder_config">
+         <property name="text">
+          <string>文件夹名称配置</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="0">
+        <widget class="QLabel" name="label_folder_cdq">
+         <property name="text">
+          <string>CDQ文件夹：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="1">
+        <widget class="QLineEdit" name="folder_cdq">
+         <property name="text">
+          <string>CDQ</string>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="0">
+        <widget class="QLabel" name="label_folder_mdq">
+         <property name="text">
+          <string>MDQ文件夹：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="1">
+        <widget class="QLineEdit" name="folder_mdq">
+         <property name="text">
+          <string>MDQ</string>
+         </property>
+        </widget>
+       </item>
+       <item row="8" column="0">
+        <widget class="QLabel" name="label_folder_dq">
+         <property name="text">
+          <string>DQ文件夹：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="8" column="1">
+        <widget class="QLineEdit" name="folder_dq">
+         <property name="text">
+          <string>DQ</string>
+         </property>
+        </widget>
+       </item>
+       <item row="9" column="0">
+        <widget class="QLabel" name="label_folder_zr">
+         <property name="text">
+          <string>ZR文件夹：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="9" column="1">
+        <widget class="QLineEdit" name="folder_zr">
+         <property name="text">
+          <string>ZR</string>
+         </property>
+        </widget>
+       </item>
+       <item row="10" column="0">
+        <widget class="QLabel" name="label_folder_24nwp">
+         <property name="text">
+          <string>24NWP文件夹：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="10" column="1">
+        <widget class="QLineEdit" name="folder_24nwp">
+         <property name="text">
+          <string>24NWP</string>
+         </property>
+        </widget>
+       </item>
+       <item row="11" column="0">
+        <widget class="QLabel" name="label_folder_qx">
+         <property name="text">
+          <string>QX文件夹：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="11" column="1">
+        <widget class="QLineEdit" name="folder_qx">
+         <property name="text">
+          <string>qx</string>
+         </property>
+        </widget>
+       </item>
+       <item row="12" column="0">
+        <widget class="QLabel" name="label_folder_dj">
+         <property name="text">
+          <string>DJ文件夹：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="12" column="1">
+        <widget class="QLineEdit" name="folder_dj">
+         <property name="text">
+          <string>dj</string>
+         </property>
+        </widget>
+       </item>
+       <item row="13" column="0">
+        <widget class="QLabel" name="label_folder_72nwp">
+         <property name="text">
+          <string>72NWP文件夹：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="13" column="1">
+        <widget class="QLineEdit" name="folder_72nwp">
+         <property name="text">
+          <string>72NWP</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="database_tab">
+      <attribute name="title">
+       <string>🗄️ 数据库配置</string>
+      </attribute>
+      <layout class="QFormLayout" name="formLayout_database">
+       <item row="0" column="0" colspan="2">
+        <widget class="QLabel" name="label_db_header">
+         <property name="text">
+          <string>数据库连接配置</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="label_db_host">
+         <property name="text">
+          <string>数据库主机：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLineEdit" name="db_host">
+         <property name="placeholderText">
+          <string>例如：192.168.9.73</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="label_db_port">
+         <property name="text">
+          <string>数据库端口：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLineEdit" name="db_port">
+         <property name="placeholderText">
+          <string>例如：3306</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="label_db_user">
+         <property name="text">
+          <string>用户名：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QLineEdit" name="db_user">
+         <property name="placeholderText">
+          <string>例如：root</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="0">
+        <widget class="QLabel" name="label_db_password">
+         <property name="text">
+          <string>密码：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="1">
+        <widget class="QLineEdit" name="db_password">
+         <property name="echoMode">
+          <enum>QLineEdit::Password</enum>
+         </property>
+         <property name="placeholderText">
+          <string>数据库密码</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="0">
+        <widget class="QLabel" name="label_db_name">
+         <property name="text">
+          <string>数据库名：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="1">
+        <widget class="QLineEdit" name="db_name">
+         <property name="placeholderText">
+          <string>例如：pvfforecast</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="0">
+        <widget class="QLabel" name="label_db_connname">
+         <property name="text">
+          <string>连接名称：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="1">
+        <widget class="QLineEdit" name="db_connname">
+         <property name="placeholderText">
+          <string>例如：forecast_power</string>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="0">
+        <widget class="QLabel" name="label_main_freq">
+         <property name="text">
+          <string>主频(Hz)：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="1">
+        <widget class="QSpinBox" name="main_freq">
+         <property name="suffix">
+          <string> Hz</string>
+         </property>
+         <property name="minimum">
+          <number>1</number>
+         </property>
+         <property name="maximum">
+          <number>100</number>
+         </property>
+         <property name="value">
+          <number>60</number>
+         </property>
+        </widget>
+       </item>
+       <item row="8" column="0">
+        <widget class="QLabel" name="label_station_id">
+         <property name="text">
+          <string>电站ID：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="8" column="1">
+        <widget class="QLineEdit" name="station_id">
+         <property name="placeholderText">
+          <string>例如：INT</string>
+         </property>
+        </widget>
+       </item>
+       <item row="9" column="0" colspan="2">
+        <widget class="QLabel" name="label_db_tables">
+         <property name="text">
+          <string>数据库表配置</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="10" column="0">
+        <widget class="QLabel" name="label_cal_paras">
+         <property name="text">
+          <string>计算参数表：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="10" column="1">
+        <widget class="QLineEdit" name="cal_paras">
+         <property name="text">
+          <string>cal_paras</string>
+         </property>
+        </widget>
+       </item>
+       <item row="11" column="0">
+        <widget class="QLabel" name="label_forecast_weathers">
+         <property name="text">
+          <string>预测气象表：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="11" column="1">
+        <widget class="QLineEdit" name="forecast_weathers">
+         <property name="text">
+          <string>forecast_weather,front_forecast_weather</string>
+         </property>
+        </widget>
+       </item>
+       <item row="12" column="0">
+        <widget class="QLabel" name="label_forecast_powers">
+         <property name="text">
+          <string>预测功率表：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="12" column="1">
+        <widget class="QLineEdit" name="forecast_powers">
+         <property name="text">
+          <string>forecast_power,front_forecast_power</string>
+         </property>
+        </widget>
+       </item>
+       <item row="13" column="0">
+        <widget class="QLabel" name="label_theory_powers">
+         <property name="text">
+          <string>理论功率表：</string>
+         </property>
+        </widget>
+       </item>
+       <item row="13" column="1">
+        <widget class="QLineEdit" name="theory_powers">
+         <property name="text">
+          <string>theory_powers,front_theory_power</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_actions">
+     <item>
+      <widget class="QLabel" name="label_status_indicator">
+       <property name="toolTip">
+        <string>配置状态指示器</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="label_config_status">
+       <property name="text">
+        <string>配置状态：默认</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer_actions">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="save_ui_config_btn">
+       <property name="toolTip">
+        <string>保存当前界面配置到JSON文件</string>
+       </property>
+       <property name="text">
+        <string>💾 保存界面配置</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="load_ui_config_btn">
+       <property name="toolTip">
+        <string>从JSON文件加载界面配置</string>
+       </property>
+       <property name="text">
+        <string>📥 加载界面配置</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="reset_defaults_btn">
+       <property name="toolTip">
+        <string>恢复所有配置为默认值</string>
+       </property>
+       <property name="text">
+        <string>🔄 恢复默认值</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="load_config_btn">
+       <property name="toolTip">
+        <string>从XML文件加载系统配置</string>
+       </property>
+       <property name="text">
+        <string>📂 加载XML配置</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="save_config_btn">
+       <property name="toolTip">
+        <string>保存系统配置到XML文件</string>
+       </property>
+       <property name="text">
+        <string>💾 保存XML配置</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

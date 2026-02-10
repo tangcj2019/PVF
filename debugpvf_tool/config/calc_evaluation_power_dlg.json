@@ -1,0 +1,22 @@
+{
+    "accuracy_value": "",
+    "actual_table": "",
+    "bias_value": "",
+    "end_datetime": "2025-10-24 19:57:21",
+    "eval_power_algorithm": 0,
+    "eval_power_base": "",
+    "eval_power_end": "2025-10-24 19:57:21",
+    "eval_power_start": "2025-10-17 19:57:21",
+    "eval_power_tables": "",
+    "eval_weather_algorithm": 0,
+    "eval_weather_base": "",
+    "eval_weather_end": "2025-10-24 19:57:21",
+    "eval_weather_start": "2025-10-17 19:57:21",
+    "eval_weather_tables": "",
+    "forecast_table": "",
+    "forecast_type": "Short-term Forecast",
+    "qualification_value": "",
+    "reliability_value": "",
+    "run_mode": 0,
+    "start_datetime": "2025-10-17 19:57:21"
+}

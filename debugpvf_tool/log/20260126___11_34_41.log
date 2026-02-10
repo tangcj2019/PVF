@@ -1,0 +1,227 @@
+=== Application Log Started ===
+Time: 2026-01-26 11:34:41
+================================
+2026-01-26 11:34:41.604---INFO--- fun: Logger --- --- step: logger_initialized --- variable: log_file = D:/QtPrj/debugpvf_tool/log/20260126___11_34_41.log
+2026-01-26 11:34:41.634---INFO--- fun: MainWindow --- --- step: start_mainwindow_construction --- variable: step = 1/8
+2026-01-26 11:34:41.634---INFO--- fun: setLogger --- --- step: logger_injected --- variable: step = 1/1
+2026-01-26 11:34:41.634---INFO--- fun: MainWindow --- --- step: logger_injected_to_db_manager --- variable: step = 2/8
+2026-01-26 11:34:41.634---INFO--- fun: setup_ui --- --- step: start_ui_setup --- variable: step = 1/3
+2026-01-26 11:34:41.745---INFO--- fun: initialize_navigation_tree --- --- step: initialize_navigation_tree --- variable: step = 1/1
+2026-01-26 11:34:41.745---INFO--- fun: setup_ui --- --- step: complete_ui_setup --- variable: step = 3/3
+2026-01-26 11:34:41.745---INFO--- fun: setup_connections --- --- step: start_connection_setup --- variable: step = 1/2
+2026-01-26 11:34:41.745---INFO--- fun: setup_connections --- --- step: complete_connection_setup --- variable: step = 2/2
+2026-01-26 11:34:41.745---INFO--- fun: setup_database_connections --- --- step: start_database_connection_setup --- variable: step = 1/3
+2026-01-26 11:34:41.745---INFO--- fun: setup_database_connections --- --- step: complete_database_connection_setup --- variable: step = 3/3
+2026-01-26 11:34:41.745---INFO--- fun: initializeDatabase --- --- step: start_database_initialization --- variable: step = 1/5
+2026-01-26 11:34:41.745---INFO--- fun: initializeDatabase --- --- step: load_system_config --- variable: step = 2/5
+2026-01-26 11:34:41.745---INFO--- fun: loadSystemConfig --- --- step: load_system_config_file --- variable: config_file = config_sys_dlg.json
+2026-01-26 11:34:41.745---INFO--- fun: loadSystemConfig --- --- step: parse_system_config --- variable: status = success
+2026-01-26 11:34:41.745---INFO--- fun: initializeDatabase --- --- step: load_global_database_config --- variable: step = 3/5
+2026-01-26 11:34:41.746---INFO--- fun: initializeDatabase --- --- step: apply_database_config --- variable: step = 4/5
+2026-01-26 11:34:41.746---INFO--- fun: setConfig --- --- step: config_updated --- variable: config_details = host=192.168.9.73, port=3306, dbname=pvfforecast, user=root, password=INT@4001093999
+2026-01-26 11:34:41.746---INFO--- fun: initializeDatabase --- --- step: connect_database --- variable: step = 5/5
+2026-01-26 11:34:41.746---INFO--- fun: connectDB --- --- step: start_connect_db --- variable: connection_type = Temporary
+2026-01-26 11:34:41.812---ERROR--- fun: setupDatabaseConnection --- --- step: connection_failed --- variable: connection_type = OK
+2026-01-26 11:34:41.812---INFO--- fun: setupDatabaseConnection --- --- step: connection_established --- variable: connection_type = Temporary
+2026-01-26 11:34:41.812---INFO--- fun: connectDB --- --- step: complete_connect_db --- variable: result = success
+2026-01-26 11:34:41.812---INFO--- fun: initializeDatabase --- --- step: database_connection_result --- variable: status = success
+2026-01-26 11:34:41.812---INFO--- fun: MainWindow --- --- step: complete_mainwindow_construction --- variable: step = 8/8
+2026-01-26 11:34:44.724---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 17
+2026-01-26 11:34:44.724---INFO--- fun: create_config_scheduler_dialog --- --- step: create_config_scheduler_dialog --- variable: step = 1/1
+2026-01-26 11:34:44.789---INFO--- fun: UI Setup --- --- step: User interface setup completed
+2026-01-26 11:34:44.789---INFO--- fun: Connections Setup --- --- step: Signal-slot connections established
+2026-01-26 11:34:44.832---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.832---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.833---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.833---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.833---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.833---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.833---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.833---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.833---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.833---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.833---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.833---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.833---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.833---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.833---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.833---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.833---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.834---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.834---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.834---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.834---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.834---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.834---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.834---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.834---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.834---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.834---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.834---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.834---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.834---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.834---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.834---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.834---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.834---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.835---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.835---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.835---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.835---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.835---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.835---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.835---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.835---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.835---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.835---INFO--- fun: XML Load --- --- step: XML configuration file loaded successfully, 76 items parsed
+2026-01-26 11:34:44.870---INFO--- fun: JSON Load --- --- step: UI configuration loaded successfully
+2026-01-26 11:34:44.870---INFO--- fun: Dialog Initialized --- --- step: Configuration dialog created successfully
+2026-01-26 11:34:44.870---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_scheduler_dlg
+2026-01-26 11:34:44.914---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_scheduler_dlg
+2026-01-26 11:34:44.915---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 17
+2026-01-26 11:34:44.915---INFO--- fun: create_config_scheduler_dialog --- --- step: create_config_scheduler_dialog --- variable: step = 1/1
+2026-01-26 11:34:44.922---INFO--- fun: UI Setup --- --- step: User interface setup completed
+2026-01-26 11:34:44.922---INFO--- fun: Connections Setup --- --- step: Signal-slot connections established
+2026-01-26 11:34:44.923---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.923---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.924---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.924---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.924---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.924---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.924---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.924---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.924---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.924---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.925---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.926---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.926---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.926---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.926---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.926---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.926---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.926---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.926---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.926---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.926---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.926---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.926---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-01-26 11:34:44.926---INFO--- fun: XML Load --- --- step: XML configuration file loaded successfully, 76 items parsed
+2026-01-26 11:34:44.927---INFO--- fun: JSON Load --- --- step: UI configuration loaded successfully
+2026-01-26 11:34:44.927---INFO--- fun: Dialog Initialized --- --- step: Configuration dialog created successfully
+2026-01-26 11:34:44.927---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_scheduler_dlg
+2026-01-26 11:34:44.927---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = config_scheduler_dlg
+2026-01-26 11:34:44.927---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = config_scheduler_dlg
+2026-01-26 11:34:44.927---INFO--- fun: stop_dialog_operations --- --- step: stop_generic_operations --- variable: dialog = config_scheduler_dlg
+2026-01-26 11:34:44.950---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_scheduler_dlg
+2026-01-26 11:34:48.879---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 15
+2026-01-26 11:34:48.879---INFO--- fun: create_config_sys_dialog --- --- step: create_config_sys_dialog --- variable: step = 1/1
+2026-01-26 11:34:48.938---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_sys_dlg
+2026-01-26 11:34:48.938---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = config_scheduler_dlg
+2026-01-26 11:34:48.938---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = config_scheduler_dlg
+2026-01-26 11:34:48.938---INFO--- fun: stop_dialog_operations --- --- step: stop_generic_operations --- variable: dialog = config_scheduler_dlg
+2026-01-26 11:34:48.947---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-01-26 11:34:48.947---INFO--- fun: show_dialog --- --- step: inject_database_manager --- variable: dialog = config_sys_dlg
+2026-01-26 11:34:48.972---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_sys_dlg
+2026-01-26 11:34:48.972---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 15
+2026-01-26 11:34:48.972---INFO--- fun: create_config_sys_dialog --- --- step: create_config_sys_dialog --- variable: step = 1/1
+2026-01-26 11:34:48.973---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_sys_dlg
+2026-01-26 11:34:48.973---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = config_sys_dlg
+2026-01-26 11:34:48.973---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = config_sys_dlg
+2026-01-26 11:34:48.973---INFO--- fun: stop_dialog_operations --- --- step: stop_config_sys_operations --- variable: dialog = config_sys_dlg
+2026-01-26 11:34:48.973---INFO--- fun: stop_dialog_operations --- --- step: cleanup_database_connection --- variable: dialog = config_sys_dlg
+2026-01-26 11:34:48.973---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-01-26 11:34:48.973---INFO--- fun: show_dialog --- --- step: inject_database_manager --- variable: dialog = config_sys_dlg
+2026-01-26 11:34:48.975---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_sys_dlg
+2026-01-26 11:34:48.975---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 15
+2026-01-26 11:34:48.975---INFO--- fun: create_config_sys_dialog --- --- step: create_config_sys_dialog --- variable: step = 1/1
+2026-01-26 11:34:48.976---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_sys_dlg
+2026-01-26 11:34:48.976---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = config_sys_dlg
+2026-01-26 11:34:48.976---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = config_sys_dlg
+2026-01-26 11:34:48.976---INFO--- fun: stop_dialog_operations --- --- step: stop_config_sys_operations --- variable: dialog = config_sys_dlg
+2026-01-26 11:34:48.976---INFO--- fun: stop_dialog_operations --- --- step: cleanup_database_connection --- variable: dialog = config_sys_dlg
+2026-01-26 11:34:48.976---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-01-26 11:34:48.976---INFO--- fun: show_dialog --- --- step: inject_database_manager --- variable: dialog = config_sys_dlg
+2026-01-26 11:34:48.979---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_sys_dlg
+2026-01-26 11:34:48.979---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 15
+2026-01-26 11:34:48.979---INFO--- fun: create_config_sys_dialog --- --- step: create_config_sys_dialog --- variable: step = 1/1
+2026-01-26 11:34:48.980---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_sys_dlg
+2026-01-26 11:34:48.980---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = config_sys_dlg
+2026-01-26 11:34:48.980---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = config_sys_dlg
+2026-01-26 11:34:48.980---INFO--- fun: stop_dialog_operations --- --- step: stop_config_sys_operations --- variable: dialog = config_sys_dlg
+2026-01-26 11:34:48.980---INFO--- fun: stop_dialog_operations --- --- step: cleanup_database_connection --- variable: dialog = config_sys_dlg
+2026-01-26 11:34:48.980---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-01-26 11:34:48.980---INFO--- fun: show_dialog --- --- step: inject_database_manager --- variable: dialog = config_sys_dlg
+2026-01-26 11:34:48.982---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_sys_dlg
+2026-01-26 11:34:58.894---INFO--- fun: closeEvent --- --- step: application_close_event --- variable: step = 1/3
+2026-01-26 11:34:58.894---INFO--- fun: cleanup_resources --- --- step: start_resource_cleanup --- variable: step = 1/3
+2026-01-26 11:34:58.894---INFO--- fun: closeConnection --- --- step: start_close_connection --- variable: connection_type = Temporary
+2026-01-26 11:34:58.894---INFO--- fun: cleanupConnection --- --- step: connection_cleaned --- variable: connection_name = qt_sql_default_connection
+2026-01-26 11:34:58.894---INFO--- fun: closeConnection --- --- step: complete_close_connection --- variable: step = 1/1
+2026-01-26 11:34:58.895---INFO--- fun: cleanupAllConnections --- --- step: start_cleanup_all_connections --- variable: step = 1/3
+2026-01-26 11:34:58.895---INFO--- fun: closeAllTemporaryConnections --- --- step: start_close_all_temporary --- variable: step = 1/2
+2026-01-26 11:34:58.895---INFO--- fun: closeAllTemporaryConnections --- --- step: complete_close_all_temporary --- variable: step = 2/2
+2026-01-26 11:34:58.895---INFO--- fun: closeConnection --- --- step: start_close_connection --- variable: connection_type = Persistent
+2026-01-26 11:34:58.895---INFO--- fun: closeConnection --- --- step: complete_close_connection --- variable: step = 1/1
+2026-01-26 11:34:58.895---INFO--- fun: closeConnection --- --- step: start_close_connection --- variable: connection_type = Temporary
+2026-01-26 11:34:58.895---INFO--- fun: closeConnection --- --- step: complete_close_connection --- variable: step = 1/1
+2026-01-26 11:34:58.895---INFO--- fun: cleanupAllConnections --- --- step: complete_cleanup_all_connections --- variable: step = 3/3
+2026-01-26 11:34:58.895---INFO--- fun: cleanup_resources --- --- step: complete_resource_cleanup --- variable: step = 3/3
+2026-01-26 11:34:58.895---INFO--- fun: closeEvent --- --- step: application_close_complete --- variable: step = 3/3
+2026-01-26 11:34:58.897---INFO--- fun: ~MainWindow --- --- step: start_mainwindow_destruction --- variable: step = 1/6
+2026-01-26 11:34:58.897---INFO--- fun: ~MainWindow --- --- step: cleanup_open_dialogs --- variable: step = 2/6
+2026-01-26 11:34:58.897---INFO--- fun: ~MainWindow --- --- step: close_database_connections --- variable: step = 3/6
+2026-01-26 11:34:58.897---INFO--- fun: cleanupAllConnections --- --- step: start_cleanup_all_connections --- variable: step = 1/3
+2026-01-26 11:34:58.897---INFO--- fun: closeAllTemporaryConnections --- --- step: start_close_all_temporary --- variable: step = 1/2
+2026-01-26 11:34:58.898---INFO--- fun: closeAllTemporaryConnections --- --- step: complete_close_all_temporary --- variable: step = 2/2
+2026-01-26 11:34:58.898---INFO--- fun: closeConnection --- --- step: start_close_connection --- variable: connection_type = Persistent
+2026-01-26 11:34:58.898---INFO--- fun: closeConnection --- --- step: complete_close_connection --- variable: step = 1/1
+2026-01-26 11:34:58.898---INFO--- fun: closeConnection --- --- step: start_close_connection --- variable: connection_type = Temporary
+2026-01-26 11:34:58.898---INFO--- fun: closeConnection --- --- step: complete_close_connection --- variable: step = 1/1
+2026-01-26 11:34:58.898---INFO--- fun: cleanupAllConnections --- --- step: complete_cleanup_all_connections --- variable: step = 3/3
+2026-01-26 11:34:58.898---INFO--- fun: ~MainWindow --- --- step: database_connections_cleaned --- variable: step = 4/6
+2026-01-26 11:34:58.898---INFO--- fun: ~MainWindow --- --- step: cleanup_ui_components --- variable: step = 5/6
+2026-01-26 11:34:58.898---INFO--- fun: ~MainWindow --- --- step: complete_mainwindow_destruction --- variable: step = 6/6
+2026-01-26 11:34:58.898---INFO--- fun: Dialog Destroyed --- --- step: Configuration dialog destroyed
+2026-01-26 11:34:58.899---INFO--- fun: Dialog Destroyed --- --- step: Configuration dialog destroyed
+2026-01-26 11:34:58.901---INFO--- fun: closeConnection --- --- step: start_close_connection --- variable: connection_type = Temporary
+2026-01-26 11:34:58.901---INFO--- fun: closeConnection --- --- step: complete_close_connection --- variable: step = 1/1
+2026-01-26 11:34:58.901---INFO--- fun: closeConnection --- --- step: start_close_connection --- variable: connection_type = Temporary
+2026-01-26 11:34:58.901---INFO--- fun: closeConnection --- --- step: complete_close_connection --- variable: step = 1/1
+2026-01-26 11:34:58.901---INFO--- fun: closeConnection --- --- step: start_close_connection --- variable: connection_type = Temporary
+2026-01-26 11:34:58.901---INFO--- fun: closeConnection --- --- step: complete_close_connection --- variable: step = 1/1
+2026-01-26 11:34:58.901---INFO--- fun: closeConnection --- --- step: start_close_connection --- variable: connection_type = Temporary
+2026-01-26 11:34:58.901---INFO--- fun: closeConnection --- --- step: complete_close_connection --- variable: step = 1/1
+2026-01-26 11:34:58.901---INFO--- fun: ~db_mysql_mng --- --- step: start_destruction --- variable: step = 1/4
+2026-01-26 11:34:58.902---INFO--- fun: ~db_mysql_mng --- --- step: cleanup_temporary_connections --- variable: step = 2/4
+2026-01-26 11:34:58.902---INFO--- fun: closeAllTemporaryConnections --- --- step: start_close_all_temporary --- variable: step = 1/2
+2026-01-26 11:34:58.902---INFO--- fun: closeAllTemporaryConnections --- --- step: complete_close_all_temporary --- variable: step = 2/2
+2026-01-26 11:34:58.902---INFO--- fun: ~db_mysql_mng --- --- step: close_persistent_connection --- variable: step = 3/4
+2026-01-26 11:34:58.902---INFO--- fun: closeConnection --- --- step: start_close_connection --- variable: connection_type = Persistent
+2026-01-26 11:34:58.902---INFO--- fun: closeConnection --- --- step: complete_close_connection --- variable: step = 1/1
+2026-01-26 11:34:58.902---INFO--- fun: closeConnection --- --- step: start_close_connection --- variable: connection_type = Temporary
+2026-01-26 11:34:58.902---INFO--- fun: closeConnection --- --- step: complete_close_connection --- variable: step = 1/1
+2026-01-26 11:34:58.902---INFO--- fun: ~db_mysql_mng --- --- step: complete_destruction --- variable: step = 4/4
+
+=== Application Log Ended ===
+Time: 2026-01-26 11:34:58
+==============================

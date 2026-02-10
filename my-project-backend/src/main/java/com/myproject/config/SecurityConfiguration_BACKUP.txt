@@ -1,0 +1,44 @@
+// ============================================
+// 这是正确的Spring Security配置
+// 创建完管理员用户后，请将此配置恢复到SecurityConfiguration.java
+// ============================================
+
+@Bean
+public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+
+    return http
+            .authorizeHttpRequests(auth -> auth
+                    .requestMatchers("/api/user/**").permitAll()    // 允许用户管理接口访问
+                    .requestMatchers("/api/permission/**").permitAll() // 允许权限管理接口访问
+                    .requestMatchers("/api/menu/**").permitAll()    // 允许菜单接口访问
+                    .requestMatchers("/api/power/**").permitAll()   // 允许功率数据接口访问
+                    .requestMatchers("/api/weather/**").permitAll() // 允许天气数据接口访问
+                    .requestMatchers("/api/solar-asset/**").permitAll() // 允许太阳能资产接口访问
+                    .requestMatchers("/api/extreme-weather/**").permitAll() // 允许极端天气接口访问
+                    .requestMatchers("/api/simulation/**").permitAll() // 允许仿真平台接口访问
+                    .requestMatchers("/api/simulation-execution/**").permitAll() // 允许仿真执行流程接口访问
+                    .requestMatchers("/hello").permitAll()
+                    .requestMatchers("/forecastPower").permitAll()
+                    .anyRequest().authenticated()
+            )
+            // 表单登录配置 - 只用于/api/auth/login
+            .formLogin(login -> login
+                    .loginProcessingUrl("/api/auth/login")
+                    .successHandler(this::onAuthenticationSuccess)
+                    .failureHandler(this::onAuthenticationFailure)
+            )
+            .logout(logout -> logout
+                    .logoutUrl("/api/auth/logout")
+                    .logoutSuccessHandler(this::onAuthenticationSuccess)
+            )
+           // .userDetailsService(myauthorizeService)
+            .csrf(csrf -> csrf.disable())
+            .cors(cors -> cors
+                    .configurationSource(this.corsConfigurationSource())
+            )
+            .exceptionHandling(exception -> exception
+                    .authenticationEntryPoint(this::onAuthenticationFailure)
+
+            )
+            .build();
+}

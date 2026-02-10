@@ -1,0 +1,19 @@
+{
+    "calculate_sum_algorithm": "Measured Value _Previous One",
+    "calculate_sum_base": "",
+    "calculate_sum_tables": "",
+    "http_api": "11111",
+    "inverter_state_algorithm": "Measured Value _Previous One",
+    "inverter_state_base": "",
+    "inverter_state_tables": "1111",
+    "measure_power_algorithm": "Measured Value _Previous One",
+    "measure_power_base": "",
+    "measure_power_tables": "2222",
+    "run_mode": 0,
+    "start_capacity_algorithm": "Measured Value _Previous One",
+    "start_capacity_base": "",
+    "start_capacity_tables": "",
+    "weather_algorithm": "Measured Value _Previous One",
+    "weather_base": "",
+    "weather_tables": ""
+}

@@ -1,0 +1,18 @@
+{
+    "auto_time1": "2025-10-24 19:54:19",
+    "auto_time2": "2025-10-24 20:54:19",
+    "db_end_time": "2026-01-09 19:54:19",
+    "db_start_time": "2026-01-01 19:54:19",
+    "db_table": "front_forecast_weather_bzh",
+    "file_middle": "sun-",
+    "file_prefix": "INTDYTH-",
+    "file_suffix": "20.txt",
+    "ftp_end_time": "2026-01-09 19:54:19",
+    "ftp_password": "int",
+    "ftp_path": "D:/QtPrj/debugpvf_tool/ftpserver_files",
+    "ftp_port": "21",
+    "ftp_server": "192.168.9.58",
+    "ftp_start_time": "2026-01-09 19:54:19",
+    "ftp_user": "int",
+    "run_mode": 0
+}

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.myproject.mapper.StationMapper">
+    
+    <select id="selectAllStations" resultType="com.myproject.entity.StationBasicInfo">
+        SELECT * FROM station_basic_info ORDER BY created_at DESC
+    </select>
+    
+    <select id="selectStationById" resultType="com.myproject.entity.StationBasicInfo">
+        SELECT * FROM station_basic_info WHERE station_id = #{stationId}
+    </select>
+    
+    <insert id="insertStation">
+        INSERT INTO station_basic_info (station_id, station_name, station_code, region, capacity, 
+            grid_connection_date, longitude, latitude, altitude, climate_type, contact_person, contact_phone, status)
+        VALUES (#{stationId}, #{stationName}, #{stationCode}, #{region}, #{capacity}, 
+            #{gridConnectionDate}, #{longitude}, #{latitude}, #{altitude}, #{climateType}, 
+            #{contactPerson}, #{contactPhone}, #{status})
+    </insert>
+    
+    <update id="updateStation">
+        UPDATE station_basic_info SET
+            station_name = #{stationName}, station_code = #{stationCode}, region = #{region},
+            capacity = #{capacity}, grid_connection_date = #{gridConnectionDate},
+            longitude = #{longitude}, latitude = #{latitude}, altitude = #{altitude},
+            climate_type = #{climateType}, contact_person = #{contactPerson},
+            contact_phone = #{contactPhone}, status = #{status}
+        WHERE station_id = #{stationId}
+    </update>
+    
+    <delete id="deleteStation">
+        DELETE FROM station_basic_info WHERE station_id = #{stationId}
+    </delete>
+    
+    <select id="selectAllRegions" resultType="string">
+        SELECT DISTINCT region FROM station_basic_info WHERE region IS NOT NULL ORDER BY region
+    </select>
+    
+</mapper>

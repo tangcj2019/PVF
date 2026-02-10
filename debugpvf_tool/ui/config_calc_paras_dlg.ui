@@ -1,0 +1,1049 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>config_calc_paras_dlg</class>
+ <widget class="QDialog" name="config_calc_paras_dlg">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>900</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1200</width>
+    <height>900</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>计算参数配置系统</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+/* Main window style */
+QDialog {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #f0f2f5, stop: 1 #e1e5eb);
+    font-family: &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif;
+}
+
+/* Group box style */
+QWidget[native=&quot;true&quot;] {
+    background: white;
+    border-radius: 8px;
+    margin: 5px;
+    padding: 10px;
+    border: 1px solid #d1d9e6;
+}
+
+/* Label style */
+QLabel {
+    color: #2c3e50;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 2px;
+    min-height: 30px;
+}
+
+QLabel[label_title] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 1, y1: 0,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px;
+    border-radius: 6px;
+    margin: 5px;
+}
+
+/* Button base style */
+QPushButton {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 12px;
+    min-height: 30px;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3cb0fd, stop: 1 #3498db);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #2980b9, stop: 1 #21618c);
+}
+
+/* Special button styles */
+QPushButton[name=&quot;apply_btn&quot;] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #27ae60, stop: 1 #229954);
+}
+
+QPushButton[name=&quot;default_btn&quot;] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #95a5a6, stop: 1 #7f8c8d);
+}
+
+QPushButton[name=&quot;test_btn&quot;] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #f39c12, stop: 1 #e67e22);
+}
+
+/* Input field style */
+QLineEdit {
+    border: 2px solid #dce4ec;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    background: white;
+    selection-background-color: #3498db;
+    min-height: 30px;
+}
+
+QLineEdit:focus {
+    border-color: #3498db;
+    background: #f8f9fa;
+}
+
+QLineEdit[placeholderText]:focus {
+    border-color: #3498db;
+}
+
+/* Splitter style */
+QSplitter::handle {
+    background: #bdc3c7;
+    margin: 2px;
+}
+
+QSplitter::handle:horizontal {
+    width: 4px;
+    image: none;
+    border-left: 1px solid #95a5a6;
+    border-right: 1px solid #95a5a6;
+}
+
+QSplitter::handle:vertical {
+    height: 4px;
+    image: none;
+    border-top: 1px solid #95a5a6;
+    border-bottom: 1px solid #95a5a6;
+}
+
+QSplitter::handle:hover {
+    background: #3498db;
+}
+
+/* Text edit style */
+QTextEdit {
+    border: 2px solid #dce4ec;
+    border-radius: 8px;
+    padding: 10px;
+    background: #f8f9fa;
+    font-family: &quot;Consolas&quot;, &quot;Monaco&quot;, monospace;
+    font-size: 11px;
+    selection-background-color: #3498db;
+}
+
+QTextEdit:focus {
+    border-color: #3498db;
+    background: white;
+}
+
+/* Form layout spacing */
+QFormLayout {
+    margin: 10px;
+    spacing: 8px;
+}
+
+/* Horizontal layout */
+QHBoxLayout {
+    spacing: 10px;
+    margin: 5px;
+}
+
+/* Vertical layout */
+QVBoxLayout {
+    spacing: 8px;
+    margin: 5px;
+}
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QSplitter" name="main_splitter">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="handleWidth">
+      <number>4</number>
+     </property>
+     <widget class="QWidget" name="top_widget" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout_top">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_title">
+         <item>
+          <spacer name="horizontalSpacer_left">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_title">
+           <property name="styleSheet">
+            <string notr="true">background: qlineargradient(x1: 0, y1: 0, x2: 1, y1: 0,
+                              stop: 0 #3498db, stop: 1 #2980b9);
+color: white; font-size: 16px; font-weight: bold; padding: 12px; border-radius: 8px;</string>
+           </property>
+           <property name="text">
+            <string>⚙️ 计算参数配置系统</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_right">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_database_status">
+         <item>
+          <spacer name="horizontalSpacer_db_left">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QLabel" name="database_status_label">
+           <property name="styleSheet">
+            <string notr="true">background: #ecf0f1; color: #e74c3c; font-weight: bold; padding: 6px 12px; border-radius: 4px; border: 1px solid #bdc3c7;</string>
+           </property>
+           <property name="text">
+            <string> Database Disconnected</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="test_database_btn">
+           <property name="styleSheet">
+            <string notr="true">background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                              stop: 0 #f39c12, stop: 1 #e67e22);
+color: white; font-weight: bold; padding: 6px 12px;</string>
+           </property>
+           <property name="text">
+            <string> Test Database Connection</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_db_right">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="middle_widget" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout_middle">
+       <item>
+        <widget class="QSplitter" name="params_splitter">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="handleWidth">
+          <number>4</number>
+         </property>
+         <widget class="QWidget" name="illumination_widget" native="true">
+          <layout class="QVBoxLayout" name="verticalLayout_illumination">
+           <item>
+            <widget class="QLabel" name="label_illumination_title">
+             <property name="styleSheet">
+              <string notr="true">background: qlineargradient(x1: 0, y1: 0, x2: 1, y1: 0,
+                                stop: 0 #e67e22, stop: 1 #d35400);
+color: white; font-size: 14px; font-weight: bold; padding: 8px; border-radius: 6px;</string>
+             </property>
+             <property name="text">
+              <string>☀️ 计算辐照度参数</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QScrollArea" name="illumination_scroll">
+             <property name="widgetResizable">
+              <bool>true</bool>
+             </property>
+             <widget class="QWidget" name="illumination_scroll_content">
+              <property name="geometry">
+               <rect>
+                <x>0</x>
+                <y>-360</y>
+                <width>358</width>
+                <height>1156</height>
+               </rect>
+              </property>
+              <layout class="QFormLayout" name="formLayout_illumination">
+               <item row="0" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_phi">
+                 <property name="text">
+                  <string>地理纬度 φ：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_phi"/>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="label_geographic_longitude">
+                 <property name="text">
+                  <string>地理经度：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QLineEdit" name="geographic_longitude"/>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_pvmodule_beta">
+                 <property name="text">
+                  <string>光伏板倾角 β：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_pvmodule_beta"/>
+               </item>
+               <item row="3" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_pvmodule_gamma">
+                 <property name="text">
+                  <string>光伏板方位角 γ：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_pvmodule_gamma"/>
+               </item>
+               <item row="4" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_h">
+                 <property name="text">
+                  <string>太阳高度角 h：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_h"/>
+               </item>
+               <item row="5" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_gamma">
+                 <property name="text">
+                  <string>太阳方位角 γ：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="5" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_gamma"/>
+               </item>
+               <item row="6" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_theta_z">
+                 <property name="text">
+                  <string>天顶角 θz：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="6" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_theta_z"/>
+               </item>
+               <item row="7" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_theta">
+                 <property name="text">
+                  <string>入射角 Θ：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="7" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_theta"/>
+               </item>
+               <item row="8" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_delta">
+                 <property name="text">
+                  <string>赤纬角 δ：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="8" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_delta"/>
+               </item>
+               <item row="9" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_omega">
+                 <property name="text">
+                  <string>时角 ω：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="9" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_omega"/>
+               </item>
+               <item row="10" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_dayyear">
+                 <property name="text">
+                  <string>年日数：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="10" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_dayyear"/>
+               </item>
+               <item row="11" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_ai">
+                 <property name="text">
+                  <string>大气系数 ai：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="11" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_ai"/>
+               </item>
+               <item row="12" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_bif">
+                 <property name="text">
+                  <string>散射系数 bif：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="12" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_bif"/>
+               </item>
+               <item row="13" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_hi">
+                 <property name="text">
+                  <string>水平辐照度 Hi：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="13" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_Hi"/>
+               </item>
+               <item row="14" column="0">
+                <widget class="QLabel" name="label_coefficient_a">
+                 <property name="text">
+                  <string>系数 A：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="14" column="1">
+                <widget class="QLineEdit" name="coefficient_a"/>
+               </item>
+               <item row="15" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_a">
+                 <property name="text">
+                  <string>系数 a：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="15" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_a"/>
+               </item>
+               <item row="16" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_b">
+                 <property name="text">
+                  <string>系数 b：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="16" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_b"/>
+               </item>
+               <item row="17" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_c">
+                 <property name="text">
+                  <string>系数 c：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="17" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_c"/>
+               </item>
+               <item row="18" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_fn_1">
+                 <property name="text">
+                  <string>函数参数 1：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="18" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_fn_1"/>
+               </item>
+               <item row="19" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_fn_2">
+                 <property name="text">
+                  <string>函数参数 2：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="19" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_fn_2"/>
+               </item>
+               <item row="20" column="0">
+                <widget class="QLabel" name="label_cal_ill_m_fn_3">
+                 <property name="text">
+                  <string>函数参数 3：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="20" column="1">
+                <widget class="QLineEdit" name="cal_ill_m_fn_3"/>
+               </item>
+               <item row="21" column="0">
+                <widget class="QLabel" name="label_cal_ill_type">
+                 <property name="text">
+                  <string>计算类型：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="21" column="1">
+                <widget class="QLineEdit" name="cal_ill_type"/>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_ill_buttons">
+             <item>
+              <widget class="QPushButton" name="ill_apply_btn">
+               <property name="text">
+                <string>✅ 设置</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="ill_default_btn">
+               <property name="text">
+                <string>🔄 设定为默认值</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="power_widget" native="true">
+          <layout class="QVBoxLayout" name="verticalLayout_power">
+           <item>
+            <widget class="QLabel" name="label_power_title">
+             <property name="styleSheet">
+              <string notr="true">background: qlineargradient(x1: 0, y1: 0, x2: 1, y1: 0,
+                                stop: 0 #27ae60, stop: 1 #229954);
+color: white; font-size: 14px; font-weight: bold; padding: 8px; border-radius: 6px;</string>
+             </property>
+             <property name="text">
+              <string>⚡ 计算功率参数</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QScrollArea" name="power_scroll">
+             <property name="widgetResizable">
+              <bool>true</bool>
+             </property>
+             <widget class="QWidget" name="power_scroll_content">
+              <property name="geometry">
+               <rect>
+                <x>0</x>
+                <y>0</y>
+                <width>331</width>
+                <height>844</height>
+               </rect>
+              </property>
+              <layout class="QFormLayout" name="formLayout_power">
+               <item row="0" column="0">
+                <widget class="QLabel" name="label_cal_power_DEFAULT_INI_m_count">
+                 <property name="text">
+                  <string>逆变器数量：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="cal_power_DEFAULT_INI_m_count"/>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="label_irradiance_utilization">
+                 <property name="text">
+                  <string>辐照度利用率：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QLineEdit" name="irradiance_utilization"/>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="label_cal_power_DEFAULT_AGING_LOSS">
+                 <property name="text">
+                  <string>老化损耗：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QLineEdit" name="cal_power_DEFAULT_AGING_LOSS"/>
+               </item>
+               <item row="3" column="0">
+                <widget class="QLabel" name="label_cal_power_DEFAULT_MISMATCH_LOSS">
+                 <property name="text">
+                  <string>失配损耗：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1">
+                <widget class="QLineEdit" name="cal_power_DEFAULT_MISMATCH_LOSS"/>
+               </item>
+               <item row="4" column="0">
+                <widget class="QLabel" name="label_cal_power_DEFAULT_DUST_LOSS">
+                 <property name="text">
+                  <string>灰尘损耗：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="1">
+                <widget class="QLineEdit" name="cal_power_DEFAULT_DUST_LOSS"/>
+               </item>
+               <item row="5" column="0">
+                <widget class="QLabel" name="label_cal_power_DEFAULT_LINE_LOSS">
+                 <property name="text">
+                  <string>线路损耗：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="5" column="1">
+                <widget class="QLineEdit" name="cal_power_DEFAULT_LINE_LOSS"/>
+               </item>
+               <item row="6" column="0">
+                <widget class="QLabel" name="label_cal_power_DEFAULT_STATION_LOSS">
+                 <property name="text">
+                  <string>电站损耗：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="6" column="1">
+                <widget class="QLineEdit" name="cal_power_DEFAULT_STATION_LOSS"/>
+               </item>
+               <item row="7" column="0">
+                <widget class="QLabel" name="label_cal_power_DEFAULT_INI_f_n1">
+                 <property name="text">
+                  <string>函数参数 n1：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="7" column="1">
+                <widget class="QLineEdit" name="cal_power_DEFAULT_INI_f_n1"/>
+               </item>
+               <item row="8" column="0">
+                <widget class="QLabel" name="label_cal_power_DEFAULT_INI_f_n2">
+                 <property name="text">
+                  <string>函数参数 n2：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="8" column="1">
+                <widget class="QLineEdit" name="cal_power_DEFAULT_INI_f_n2"/>
+               </item>
+               <item row="9" column="0">
+                <widget class="QLabel" name="label_cal_power_DEFAULT_INI_f_n3">
+                 <property name="text">
+                  <string>函数参数 n3：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="9" column="1">
+                <widget class="QLineEdit" name="cal_power_DEFAULT_INI_f_n3"/>
+               </item>
+               <item row="10" column="0">
+                <widget class="QLabel" name="label_cal_power_DEFAULT_INI_f_A">
+                 <property name="text">
+                  <string>函数参数 A：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="10" column="1">
+                <widget class="QLineEdit" name="cal_power_DEFAULT_INI_f_A"/>
+               </item>
+               <item row="11" column="0">
+                <widget class="QLabel" name="label_cal_power_DEFAULT_INI_f_Ta">
+                 <property name="text">
+                  <string>环境温度参数：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="11" column="1">
+                <widget class="QLineEdit" name="cal_power_DEFAULT_INI_f_Ta"/>
+               </item>
+               <item row="12" column="0">
+                <widget class="QLabel" name="label_cal_power_DEFAULT_INI_f_Tw">
+                 <property name="text">
+                  <string>风速参数：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="12" column="1">
+                <widget class="QLineEdit" name="cal_power_DEFAULT_INI_f_Tw"/>
+               </item>
+               <item row="13" column="0">
+                <widget class="QLabel" name="label_rated_power">
+                 <property name="text">
+                  <string>额定功率：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="13" column="1">
+                <widget class="QLineEdit" name="rated_power"/>
+               </item>
+               <item row="14" column="0">
+                <widget class="QLabel" name="label_component_count">
+                 <property name="text">
+                  <string>组件数量：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="14" column="1">
+                <widget class="QLineEdit" name="component_count"/>
+               </item>
+               <item row="15" column="0">
+                <widget class="QLabel" name="label_inverter_efficiency">
+                 <property name="text">
+                  <string>逆变器效率：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="15" column="1">
+                <widget class="QLineEdit" name="inverter_efficiency"/>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_power_buttons">
+             <item>
+              <widget class="QPushButton" name="power_apply_btn">
+               <property name="text">
+                <string>✅ 设置</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="power_default_btn">
+               <property name="text">
+                <string>🔄 设定为默认值</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="factor_widget" native="true">
+          <layout class="QVBoxLayout" name="verticalLayout_factor">
+           <item>
+            <widget class="QLabel" name="label_factor_title">
+             <property name="styleSheet">
+              <string notr="true">background: qlineargradient(x1: 0, y1: 0, x2: 1, y1: 0,
+                                stop: 0 #9b59b6, stop: 1 #8e44ad);
+color: white; font-size: 14px; font-weight: bold; padding: 8px; border-radius: 6px;</string>
+             </property>
+             <property name="text">
+              <string>📊 影响因子</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_weather_factor_subtitle">
+             <property name="styleSheet">
+              <string notr="true">font-weight: bold; color: #2c3e50; background: #ecf0f1; padding: 4px; border-radius: 4px;</string>
+             </property>
+             <property name="text">
+              <string>🌤️ 气象影响因子</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QScrollArea" name="factor_scroll">
+             <property name="widgetResizable">
+              <bool>true</bool>
+             </property>
+             <widget class="QWidget" name="factor_scroll_content">
+              <property name="geometry">
+               <rect>
+                <x>0</x>
+                <y>0</y>
+                <width>348</width>
+                <height>576</height>
+               </rect>
+              </property>
+              <layout class="QFormLayout" name="formLayout_factor">
+               <item row="0" column="0">
+                <widget class="QLabel" name="label_temperature_coe">
+                 <property name="text">
+                  <string>温度影响因子：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QLineEdit" name="temperature_coef"/>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="label_airpressure_coe">
+                 <property name="text">
+                  <string>气压影响因子：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QLineEdit" name="airpressure_coef"/>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="label_humidity_coe">
+                 <property name="text">
+                  <string>湿度影响因子：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QLineEdit" name="humidity_coef"/>
+               </item>
+               <item row="3" column="0">
+                <widget class="QLabel" name="label_winddirection_coe">
+                 <property name="text">
+                  <string>风向影响因子：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1">
+                <widget class="QLineEdit" name="winddirection_coef"/>
+               </item>
+               <item row="4" column="0">
+                <widget class="QLabel" name="label_windspeed_coe">
+                 <property name="text">
+                  <string>风速影响因子：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="1">
+                <widget class="QLineEdit" name="windspeed_coef"/>
+               </item>
+               <item row="5" column="0">
+                <widget class="QLabel" name="label_rainfall_coe">
+                 <property name="text">
+                  <string>降雨量影响因子：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="5" column="1">
+                <widget class="QLineEdit" name="rainfall_coef"/>
+               </item>
+               <item row="6" column="0">
+                <widget class="QLabel" name="label_cloud_coe">
+                 <property name="text">
+                  <string>云量影响因子：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="6" column="1">
+                <widget class="QLineEdit" name="cloud_coef"/>
+               </item>
+               <item row="7" column="0">
+                <widget class="QLabel" name="label_radiation_coe">
+                 <property name="text">
+                  <string>辐照度影响因子：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="7" column="1">
+                <widget class="QLineEdit" name="radiation_coef"/>
+               </item>
+               <item row="8" column="0" colspan="2">
+                <widget class="QLabel" name="label_power_factor_subtitle">
+                 <property name="styleSheet">
+                  <string notr="true">font-weight: bold; color: #2c3e50; background: #ecf0f1; padding: 4px; border-radius: 4px;</string>
+                 </property>
+                 <property name="text">
+                  <string>⚡ 功率影响因子</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="9" column="0">
+                <widget class="QLabel" name="label_power_coe">
+                 <property name="text">
+                  <string>功率影响因子：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="9" column="1">
+                <widget class="QLineEdit" name="power_coef"/>
+               </item>
+               <item row="10" column="0">
+                <widget class="QLabel" name="label_meteorological_coe">
+                 <property name="text">
+                  <string>气象影响因子：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="10" column="1">
+                <widget class="QLineEdit" name="meteorological_coef"/>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_factor_buttons">
+             <item>
+              <widget class="QPushButton" name="factor_apply_btn">
+               <property name="text">
+                <string>✅ 设置</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="factor_default_btn">
+               <property name="text">
+                <string>🔄 设定为默认值</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="bottom_widget" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout_bottom">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_bottom_buttons">
+         <item>
+          <spacer name="horizontalSpacer_bottom_left">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="save_all_btn">
+           <property name="styleSheet">
+            <string notr="true">background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                              stop: 0 #27ae60, stop: 1 #229954);
+color: white; font-weight: bold; padding: 8px 16px; font-size: 13px;</string>
+           </property>
+           <property name="text">
+            <string>💾 保存所有设置</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="reset_all_btn">
+           <property name="styleSheet">
+            <string notr="true">background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                              stop: 0 #e74c3c, stop: 1 #c0392b);
+color: white; font-weight: bold; padding: 8px 16px; font-size: 13px;</string>
+           </property>
+           <property name="text">
+            <string>🔄 重置所有参数</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="close_btn">
+           <property name="styleSheet">
+            <string notr="true">background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                              stop: 0 #95a5a6, stop: 1 #7f8c8d);
+color: white; font-weight: bold; padding: 8px 16px; font-size: 13px;</string>
+           </property>
+           <property name="text">
+            <string>❌ 关闭</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_bottom_right">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

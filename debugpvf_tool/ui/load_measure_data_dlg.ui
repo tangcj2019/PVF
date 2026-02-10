@@ -1,0 +1,1131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>load_measure_data_dlg</class>
+ <widget class="QDialog" name="load_measure_data_dlg">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1400</width>
+    <height>1000</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1400</width>
+    <height>1000</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>实采数据载入系统</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+/* 主窗口样式 */
+QDialog {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #f0f2f5, stop: 1 #e1e5eb);
+    font-family: &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif;
+}
+
+/* 分组框样式 */
+QWidget[native=&quot;true&quot;] {
+    background: white;
+    border-radius: 8px;
+    margin: 5px;
+    padding: 10px;
+    border: 1px solid #d1d9e6;
+}
+
+/* 标签样式 */
+QLabel {
+    color: #2c3e50;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 2px;
+    min-height: 30px;
+}
+
+QLabel[label_inverter_data],
+QLabel[label_weather_data] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 1, y1: 0,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px;
+    border-radius: 6px;
+    margin: 5px;
+}
+
+/* 按钮基础样式 */
+QPushButton {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 12px;
+    min-height: 30px;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3cb0fd, stop: 1 #3498db);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #2980b9, stop: 1 #21618c);
+}
+
+/* 特殊按钮样式 */
+QPushButton[name=&quot;auto_run_btn&quot;] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #27ae60, stop: 1 #229954);
+}
+
+QPushButton[name=&quot;stop_auto_run_btn&quot;] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #e74c3c, stop: 1 #c0392b);
+}
+
+QPushButton[name=&quot;save_config_btn&quot;] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #f39c12, stop: 1 #e67e22);
+}
+
+QPushButton[name=&quot;load_config_btn&quot;] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #9b59b6, stop: 1 #8e44ad);
+}
+
+/* 去重按钮样式 */
+QPushButton[name*=&quot;dedup&quot;] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #e67e22, stop: 1 #d35400);
+}
+
+/* 输入框样式 */
+QLineEdit, QDateTimeEdit {
+    border: 2px solid #dce4ec;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    background: white;
+    selection-background-color: #3498db;
+    min-height: 30px;
+}
+
+QLineEdit:focus, QDateTimeEdit:focus {
+    border-color: #3498db;
+    background: #f8f9fa;
+}
+
+QLineEdit[placeholderText]:focus {
+    border-color: #3498db;
+}
+
+/* 下拉框样式 */
+QComboBox {
+    border: 2px solid #dce4ec;
+    border-radius: 6px;
+    padding: 6px 12px;
+    background: white;
+    font-size: 12px;
+    min-width: 120px;
+    min-height: 30px;
+}
+
+QComboBox:focus {
+    border-color: #3498db;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 20px;
+}
+
+QComboBox::down-arrow {
+    image: none;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #7f8c8d;
+    width: 0px;
+    height: 0px;
+}
+
+QComboBox QAbstractItemView {
+    border: 1px solid #dce4ec;
+    border-radius: 6px;
+    background: white;
+    selection-background-color: #3498db;
+    selection-color: white;
+}
+
+/* 分割器样式 */
+QSplitter::handle {
+    background: #bdc3c7;
+    margin: 2px;
+}
+
+QSplitter::handle:horizontal {
+    width: 4px;
+    image: none;
+    border-left: 1px solid #95a5a6;
+    border-right: 1px solid #95a5a6;
+}
+
+QSplitter::handle:vertical {
+    height: 4px;
+    image: none;
+    border-top: 1px solid #95a5a6;
+    border-bottom: 1px solid #95a5a6;
+}
+
+QSplitter::handle:hover {
+    background: #3498db;
+}
+
+/* 文本编辑框样式 */
+QTextEdit {
+    border: 2px solid #dce4ec;
+    border-radius: 8px;
+    padding: 10px;
+    background: #f8f9fa;
+    font-family: &quot;Consolas&quot;, &quot;Monaco&quot;, monospace;
+    font-size: 11px;
+    selection-background-color: #3498db;
+}
+
+QTextEdit:focus {
+    border-color: #3498db;
+    background: white;
+}
+
+/* 表单布局间距 */
+QFormLayout {
+    margin: 10px;
+    spacing: 8px;
+}
+
+/* 水平布局 */
+QHBoxLayout {
+    spacing: 10px;
+    margin: 5px;
+}
+
+/* 垂直布局 */
+QVBoxLayout {
+    spacing: 8px;
+    margin: 5px;
+}
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QSplitter" name="main_splitter">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="handleWidth">
+      <number>4</number>
+     </property>
+     <property name="childrenCollapsible">
+      <bool>false</bool>
+     </property>
+     <widget class="QWidget" name="top_widget" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout_top">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_auto_run">
+         <item>
+          <widget class="QLabel" name="label_auto_run_start">
+           <property name="text">
+            <string>自动运行开始日期时间：</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QDateTimeEdit" name="auto_run_start_datetime">
+           <property name="displayFormat">
+            <string>yyyy-MM-dd HH:mm:ss</string>
+           </property>
+           <property name="calendarPopup">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_auto_run_end">
+           <property name="text">
+            <string>自动运行结束日期时间：</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QDateTimeEdit" name="auto_run_end_datetime">
+           <property name="displayFormat">
+            <string>yyyy-MM-dd HH:mm:ss</string>
+           </property>
+           <property name="calendarPopup">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="auto_run_btn">
+           <property name="minimumSize">
+            <size>
+             <width>120</width>
+             <height>42</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>🚀 自动运行</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="stop_auto_run_btn">
+           <property name="minimumSize">
+            <size>
+             <width>120</width>
+             <height>42</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>⏹️ 停止自动运行</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_api">
+         <item>
+          <widget class="QLabel" name="label_http_api">
+           <property name="text">
+            <string>🌐 HTTP API参数配置：</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="http_api_edit">
+           <property name="minimumSize">
+            <size>
+             <width>400</width>
+             <height>46</height>
+            </size>
+           </property>
+           <property name="placeholderText">
+            <string>请输入HTTP API地址</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_api">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="middle_widget" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QSplitter" name="middle_splitter">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="handleWidth">
+          <number>4</number>
+         </property>
+         <property name="childrenCollapsible">
+          <bool>false</bool>
+         </property>
+         <widget class="QWidget" name="left_middle_widget" native="true">
+          <layout class="QVBoxLayout" name="verticalLayout_left">
+           <item>
+            <widget class="QLabel" name="label_inverter_data">
+             <property name="text">
+              <string>⚡ 实采逆变器补数据</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_inverter_time">
+             <item>
+              <widget class="QLabel" name="label_inverter_start_time">
+               <property name="text">
+                <string>📅 开始日期时间：</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QDateTimeEdit" name="inverter_start_datetime">
+               <property name="displayFormat">
+                <string>yyyy-MM-dd HH:mm:ss</string>
+               </property>
+               <property name="calendarPopup">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_inverter_end_time">
+               <property name="text">
+                <string>📅 结束日期时间：</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QDateTimeEdit" name="inverter_end_datetime">
+               <property name="displayFormat">
+                <string>yyyy-MM-dd HH:mm:ss</string>
+               </property>
+               <property name="calendarPopup">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QSplitter" name="inverter_data_splitter">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="childrenCollapsible">
+              <bool>false</bool>
+             </property>
+             <widget class="QWidget" name="inverter_state_widget" native="true">
+              <layout class="QVBoxLayout" name="verticalLayout_inverter_state">
+               <item>
+                <widget class="QLabel" name="label_inverter_state">
+                 <property name="styleSheet">
+                  <string notr="true">background: #3498db; color: white; padding: 5px; border-radius: 4px;</string>
+                 </property>
+                 <property name="text">
+                  <string>📋 逆变器状态</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_inverter_state_tables">
+                 <property name="text">
+                  <string>表名：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="inverter_state_tables">
+                 <property name="placeholderText">
+                  <string>多个表名用逗号分隔</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_inverter_state_algorithm">
+                 <property name="text">
+                  <string>🔧 补数据算法：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QComboBox" name="inverter_state_algorithm"/>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_inverter_state_base">
+                 <property name="text">
+                  <string>📊 基础数据：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="inverter_state_base">
+                 <property name="placeholderText">
+                  <string>输入基础数据值</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_inverter_state">
+                 <item>
+                  <widget class="QPushButton" name="inverter_state_execute">
+                   <property name="text">
+                    <string>🚀 执行补数据</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="inverter_state_dedup">
+                   <property name="text">
+                    <string>🧹 去重数据</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QWidget" name="measure_power_widget" native="true">
+              <layout class="QVBoxLayout" name="verticalLayout_measure_power">
+               <item>
+                <widget class="QLabel" name="label_measure_power">
+                 <property name="styleSheet">
+                  <string notr="true">background: #e74c3c; color: white; padding: 5px; border-radius: 4px;</string>
+                 </property>
+                 <property name="text">
+                  <string>📋 实测功率</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_measure_power_tables">
+                 <property name="text">
+                  <string>表名：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="measure_power_tables">
+                 <property name="placeholderText">
+                  <string>多个表名用逗号分隔</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_measure_power_algorithm">
+                 <property name="text">
+                  <string>🔧 补数据算法：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QComboBox" name="measure_power_algorithm"/>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_measure_power_base">
+                 <property name="text">
+                  <string>📊 基础数据：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="measure_power_base">
+                 <property name="placeholderText">
+                  <string>输入基础数据值</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_measure_power">
+                 <item>
+                  <widget class="QPushButton" name="measure_power_execute">
+                   <property name="text">
+                    <string>🚀 执行补数据</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="measure_power_dedup">
+                   <property name="text">
+                    <string>🧹 去重数据</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QWidget" name="start_capacity_widget" native="true">
+              <layout class="QVBoxLayout" name="verticalLayout_start_capacity">
+               <item>
+                <widget class="QLabel" name="label_start_capacity">
+                 <property name="styleSheet">
+                  <string notr="true">background: #f39c12; color: white; padding: 5px; border-radius: 4px;</string>
+                 </property>
+                 <property name="text">
+                  <string>📋 开机容量</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_start_capacity_tables">
+                 <property name="text">
+                  <string>表名：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="start_capacity_tables">
+                 <property name="placeholderText">
+                  <string>多个表名用逗号分隔</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_start_capacity_algorithm">
+                 <property name="text">
+                  <string>🔧 补数据算法：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QComboBox" name="start_capacity_algorithm"/>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_start_capacity_base">
+                 <property name="text">
+                  <string>📊 基础数据：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="start_capacity_base">
+                 <property name="placeholderText">
+                  <string>输入基础数据值</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_start_capacity">
+                 <item>
+                  <widget class="QPushButton" name="start_capacity_execute">
+                   <property name="text">
+                    <string>🚀 执行补数据</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="start_capacity_dedup">
+                   <property name="text">
+                    <string>🧹 去重数据</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="center_middle_widget" native="true">
+          <layout class="QVBoxLayout" name="verticalLayout_center">
+           <item>
+            <widget class="QSplitter" name="center_data_splitter">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="childrenCollapsible">
+              <bool>false</bool>
+             </property>
+             <widget class="QWidget" name="calculate_sum_widget" native="true">
+              <layout class="QVBoxLayout" name="verticalLayout_calculate_sum">
+               <item>
+                <widget class="QLabel" name="label_calculate_sum">
+                 <property name="styleSheet">
+                  <string notr="true">background: #9b59b6; color: white; padding: 5px; border-radius: 4px;</string>
+                 </property>
+                 <property name="text">
+                  <string>📋 计算总和</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_calculate_sum_tables">
+                 <property name="text">
+                  <string>表名：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="calculate_sum_tables">
+                 <property name="placeholderText">
+                  <string>多个表名用逗号分隔</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_calculate_sum_algorithm">
+                 <property name="text">
+                  <string>🔧 补数据算法：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QComboBox" name="calculate_sum_algorithm"/>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_calculate_sum_base">
+                 <property name="text">
+                  <string>📊 基础数据：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="calculate_sum_base">
+                 <property name="placeholderText">
+                  <string>输入基础数据值</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_calculate_sum">
+                 <item>
+                  <widget class="QPushButton" name="calculate_sum_execute">
+                   <property name="text">
+                    <string>🚀 执行补数据</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="calculate_sum_dedup">
+                   <property name="text">
+                    <string>🧹 去重数据</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QWidget" name="total_e_widget" native="true">
+              <layout class="QVBoxLayout" name="verticalLayout_total_e">
+               <item>
+                <widget class="QLabel" name="label_total_e">
+                 <property name="styleSheet">
+                  <string notr="true">background: #27ae60; color: white; padding: 5px; border-radius: 4px;</string>
+                 </property>
+                 <property name="text">
+                  <string>📋 Total E</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_total_e_tables">
+                 <property name="text">
+                  <string>表名：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="total_e_tables">
+                 <property name="placeholderText">
+                  <string>多个表名用逗号分隔</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_total_e_algorithm">
+                 <property name="text">
+                  <string>🔧 补数据算法：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QComboBox" name="total_e_algorithm"/>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_total_e_base">
+                 <property name="text">
+                  <string>📊 基础数据：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="total_e_base">
+                 <property name="placeholderText">
+                  <string>输入基础数据值</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_total_e">
+                 <item>
+                  <widget class="QPushButton" name="total_e_execute">
+                   <property name="text">
+                    <string>🚀 执行补数据</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="total_e_dedup">
+                   <property name="text">
+                    <string>🧹 去重数据</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QWidget" name="total_p_widget" native="true">
+              <layout class="QVBoxLayout" name="verticalLayout_total_p">
+               <item>
+                <widget class="QLabel" name="label_total_p">
+                 <property name="styleSheet">
+                  <string notr="true">background: #e67e22; color: white; padding: 5px; border-radius: 4px;</string>
+                 </property>
+                 <property name="text">
+                  <string>📋 Total P</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_total_p_tables">
+                 <property name="text">
+                  <string>表名：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="total_p_tables">
+                 <property name="placeholderText">
+                  <string>多个表名用逗号分隔</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_total_p_algorithm">
+                 <property name="text">
+                  <string>🔧 补数据算法：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QComboBox" name="total_p_algorithm"/>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_total_p_base">
+                 <property name="text">
+                  <string>📊 基础数据：</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLineEdit" name="total_p_base">
+                 <property name="placeholderText">
+                  <string>输入基础数据值</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="horizontalLayout_total_p">
+                 <item>
+                  <widget class="QPushButton" name="total_p_execute">
+                   <property name="text">
+                    <string>🚀 执行补数据</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="total_p_dedup">
+                   <property name="text">
+                    <string>🧹 去重数据</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="right_middle_widget" native="true">
+          <layout class="QVBoxLayout" name="verticalLayout_right">
+           <item>
+            <widget class="QLabel" name="label_weather_data">
+             <property name="text">
+              <string>🌤️ 实采气象补数据</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_weather_time">
+             <item>
+              <widget class="QLabel" name="label_weather_start_time">
+               <property name="text">
+                <string>📅 开始日期时间：</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QDateTimeEdit" name="weather_start_datetime">
+               <property name="displayFormat">
+                <string>yyyy-MM-dd HH:mm:ss</string>
+               </property>
+               <property name="calendarPopup">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_weather_end_time">
+               <property name="text">
+                <string>📅 结束日期时间：</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QDateTimeEdit" name="weather_end_datetime">
+               <property name="displayFormat">
+                <string>yyyy-MM-dd HH:mm:ss</string>
+               </property>
+               <property name="calendarPopup">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_weather_tables">
+             <property name="text">
+              <string>📋 实采气象表名：</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="weather_tables">
+             <property name="placeholderText">
+              <string>多个表名用逗号分隔</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_weather_algorithm">
+             <property name="text">
+              <string>🔧 补数据算法：</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="weather_algorithm"/>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_weather_base">
+             <property name="text">
+              <string>📊 基础数据：</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="weather_base">
+             <property name="placeholderText">
+              <string>输入基础数据值</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_weather">
+             <item>
+              <widget class="QPushButton" name="weather_execute_btn">
+               <property name="text">
+                <string>🚀 执行实采气象补数据</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="weather_dedup_btn">
+               <property name="text">
+                <string>🧹 执行实采气象去重数据</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <spacer name="verticalSpacer_weather">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>40</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_total_kjrl">
+             <property name="styleSheet">
+              <string notr="true">background: #ffffff; color: black; padding: 5px; border-radius: 4px;</string>
+             </property>
+             <property name="text">
+              <string>📋 Total KJRL</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_total_kjrl_tables">
+             <property name="text">
+              <string>表名：</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="total_kjrl_tables">
+             <property name="placeholderText">
+              <string>多个表名用逗号分隔</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_total_kjrl_algorithm">
+             <property name="text">
+              <string>🔧 补数据算法：</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="total_kjrl_algorithm"/>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_total_kjrl_base">
+             <property name="text">
+              <string>📊 基础数据：</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLineEdit" name="total_kjrl_base">
+             <property name="placeholderText">
+              <string>输入基础数据值</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_total_kjrl">
+             <item>
+              <widget class="QPushButton" name="total_kjrl_execute">
+               <property name="text">
+                <string>🚀 执行补数据</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="total_kjrl_dedup">
+               <property name="text">
+                <string>🧹 去重数据</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="bottom_widget" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout_bottom">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_control">
+         <item>
+          <widget class="QPushButton" name="save_config_btn">
+           <property name="minimumSize">
+            <size>
+             <width>120</width>
+             <height>42</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>💾 保存配置</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="load_config_btn">
+           <property name="minimumSize">
+            <size>
+             <width>120</width>
+             <height>42</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>📥 读取配置</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_control">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTextEdit" name="log_text_edit">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>200</height>
+          </size>
+         </property>
+         <property name="placeholderText">
+          <string>系统运行日志将显示在这里...</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

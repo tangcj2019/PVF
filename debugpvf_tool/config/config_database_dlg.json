@@ -1,0 +1,11 @@
+{
+    "history_db_name": "",
+    "history_db_type": "MySQL",
+    "history_host": "111",
+    "history_password": "",
+    "history_user": "",
+    "realtime_db_name": "",
+    "realtime_host": "",
+    "realtime_password": "",
+    "realtime_user": ""
+}

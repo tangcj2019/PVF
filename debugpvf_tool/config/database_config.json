@@ -1,0 +1,8 @@
+{
+    "db_type": "MySQL",
+    "dbname": "pvf_realtime",
+    "host": "localhost",
+    "password": "",
+    "port": "3306",
+    "user": "root"
+}

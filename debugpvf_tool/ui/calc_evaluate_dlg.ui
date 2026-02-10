@@ -1,0 +1,1068 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>calc_evaluate_dlg</class>
+ <widget class="QDialog" name="calc_evaluate_dlg">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1400</width>
+    <height>1000</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1400</width>
+    <height>1000</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>光伏功率预测评估系统</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+/* 主窗口样式 */
+QDialog {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #f0f2f5, stop: 1 #e1e5eb);
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+/* 分组框样式 */
+QWidget[native="true"] {
+    background: white;
+    border-radius: 8px;
+    margin: 5px;
+    padding: 10px;
+    border: 1px solid #d1d9e6;
+}
+
+/* 标签样式 */
+QLabel {
+    color: #2c3e50;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 2px;
+    min-height: 30px;
+}
+
+QLabel#label_auto_run_title,
+QLabel#label_weather_title,
+QLabel#label_power_title {
+    background: qlineargradient(x1: 0, y1: 0, x2: 1, y1: 0,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px;
+    border-radius: 6px;
+    margin: 5px;
+}
+
+/* 按钮基础样式 - 统一为蓝色 */
+QPushButton {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 12px;
+    min-height: 30px;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3cb0fd, stop: 1 #3498db);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #2980b9, stop: 1 #21618c);
+}
+
+/* 输入框样式 */
+QLineEdit, QDateTimeEdit {
+    border: 2px solid #dce4ec;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    background: white;
+    selection-background-color: #3498db;
+    min-height: 30px;
+}
+
+QLineEdit:focus, QDateTimeEdit:focus {
+    border-color: #3498db;
+    background: #f8f9fa;
+}
+
+QLineEdit[placeholderText]:focus {
+    border-color: #3498db;
+}
+
+/* 下拉框样式 */
+QComboBox {
+    border: 2px solid #dce4ec;
+    border-radius: 6px;
+    padding: 6px 12px;
+    background: white;
+    font-size: 12px;
+    min-width: 120px;
+    min-height: 30px;
+}
+
+QComboBox:focus {
+    border-color: #3498db;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 20px;
+}
+
+QComboBox::down-arrow {
+    image: none;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #7f8c8d;
+    width: 0px;
+    height: 0px;
+}
+
+QComboBox QAbstractItemView {
+    border: 1px solid #dce4ec;
+    border-radius: 6px;
+    background: white;
+    selection-background-color: #3498db;
+    selection-color: white;
+}
+
+/* 分割器样式 */
+QSplitter::handle {
+    background: #bdc3c7;
+    margin: 2px;
+}
+
+QSplitter::handle:horizontal {
+    width: 4px;
+    image: none;
+    border-left: 1px solid #95a5a6;
+    border-right: 1px solid #95a5a6;
+}
+
+QSplitter::handle:vertical {
+    height: 4px;
+    image: none;
+    border-top: 1px solid #95a5a6;
+    border-bottom: 1px solid #95a5a6;
+}
+
+QSplitter::handle:hover {
+    background: #3498db;
+}
+
+/* 文本编辑框样式 */
+QTextEdit {
+    border: 2px solid #dce4ec;
+    border-radius: 8px;
+    padding: 10px;
+    background: #f8f9fa;
+    font-family: "Consolas", "Monaco", monospace;
+    font-size: 11px;
+    selection-background-color: #3498db;
+}
+
+QTextEdit:focus {
+    border-color: #3498db;
+    background: white;
+}
+
+/* 表单布局间距 */
+QFormLayout {
+    margin: 10px;
+    spacing: 8px;
+}
+
+/* 水平布局 */
+QHBoxLayout {
+    spacing: 10px;
+    margin: 5px;
+}
+
+/* 垂直布局 */
+QVBoxLayout {
+    spacing: 8px;
+    margin: 5px;
+}
+
+/* 结果显示标签 */
+QLabel[objectName*="result"] {
+    background: #ecf0f1;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-weight: normal;
+    color: #2c3e50;
+}
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QSplitter" name="main_splitter">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="handleWidth">
+      <number>4</number>
+     </property>
+     <widget class="QWidget" name="top_widget" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout_4">
+       <item>
+        <widget class="QLabel" name="label_auto_run_title">
+         <property name="text">
+          <string>🤖 自动运行配置</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_auto_run">
+         <item>
+          <widget class="QLabel" name="label_auto_start">
+           <property name="text">
+            <string>📅 开始时间：</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QDateTimeEdit" name="auto_start_datetime">
+           <property name="calendarPopup">
+            <bool>true</bool>
+           </property>
+           <property name="displayFormat">
+            <string>yyyy-MM-dd HH:mm:ss</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_auto_end">
+           <property name="text">
+            <string>📅 结束时间：</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QDateTimeEdit" name="auto_end_datetime">
+           <property name="calendarPopup">
+            <bool>true</bool>
+           </property>
+           <property name="displayFormat">
+            <string>yyyy-MM-dd HH:mm:ss</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_station_id">
+           <property name="text">
+            <string>🏭 站点ID：</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="station_id_edit">
+           <property name="placeholderText">
+            <string>station_001</string>
+           </property>
+           <property name="maxLength">
+            <number>50</number>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="auto_run_start_btn">
+           <property name="text">
+            <string>🚀 启动自动运行</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="auto_run_stop_btn">
+           <property name="text">
+            <string>⏹️ 停止自动运行</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="middle_widget" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QSplitter" name="middle_splitter">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="handleWidth">
+          <number>4</number>
+         </property>
+         <widget class="QWidget" name="left_weather_widget" native="true">
+          <layout class="QVBoxLayout" name="verticalLayout_weather">
+           <item>
+            <widget class="QLabel" name="label_weather_title">
+             <property name="text">
+              <string>🌤️ 气象评估指标计算</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QFormLayout" name="formLayout_weather">
+             <item row="0" column="0">
+              <widget class="QLabel" name="label_weather_start">
+               <property name="text">
+                <string>📅 起始日期时间：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QDateTimeEdit" name="weather_start_datetime">
+               <property name="calendarPopup">
+                <bool>true</bool>
+               </property>
+               <property name="displayFormat">
+                <string>yyyy-MM-dd HH:mm:ss</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="label_weather_end">
+               <property name="text">
+                <string>📅 结束日期时间：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QDateTimeEdit" name="weather_end_datetime">
+               <property name="calendarPopup">
+                <bool>true</bool>
+               </property>
+               <property name="displayFormat">
+                <string>yyyy-MM-dd HH:mm:ss</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QLabel" name="label_weather_data_type">
+               <property name="text">
+                <string>📊 气象数据类型：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QComboBox" name="weather_data_type_combo"/>
+             </item>
+            </layout>
+           </item>
+           <!-- 气象相关表名输入区域 -->
+           <item>
+            <layout class="QFormLayout" name="formLayout_weather_tables">
+             <item row="0" column="0">
+              <widget class="QLabel" name="label_measure_weather_table">
+               <property name="text">
+                <string>实测气象表：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QLineEdit" name="measure_weather_table_edit">
+               <property name="placeholderText">
+                <string>输入实测气象表名</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="label_forecast_weather_table">
+               <property name="text">
+                <string>预测气象表：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QLineEdit" name="forecast_weather_table_edit">
+               <property name="placeholderText">
+                <string>输入预测气象表名</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QLabel" name="label_weather_tables">
+               <property name="text">
+                <string>评估气象表：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QLineEdit" name="weather_tables_edit">
+               <property name="placeholderText">
+                <string>evaluate_weather</string>
+               </property>
+               <property name="toolTip">
+                <string>多个表名用逗号分隔</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QPushButton" name="weather_evaluate_btn">
+             <property name="text">
+              <string>📈 执行气象评估指标计算</string>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>40</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_weather_chart">
+             <property name="text">
+              <string>📊 气象数据曲线图显示区域</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+             <property name="frameShape">
+              <enum>QFrame::Box</enum>
+             </property>
+             <property name="frameShadow">
+              <enum>QFrame::Sunken</enum>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">background: #f8f9fa; color: #7f8c8d; min-height: 200px;</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="right_power_widget" native="true">
+          <layout class="QVBoxLayout" name="verticalLayout_power">
+           <item>
+            <widget class="QLabel" name="label_power_title">
+             <property name="text">
+              <string>⚡ 功率指标评估计算</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QFormLayout" name="formLayout_power_time">
+             <item row="0" column="0">
+              <widget class="QLabel" name="label_power_start">
+               <property name="text">
+                <string>📅 起始日期时间：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QDateTimeEdit" name="power_start_datetime">
+               <property name="calendarPopup">
+                <bool>true</bool>
+               </property>
+               <property name="displayFormat">
+                <string>yyyy-MM-dd HH:mm:ss</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="label_power_end">
+               <property name="text">
+                <string>📅 结束日期时间：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QDateTimeEdit" name="power_end_datetime">
+               <property name="calendarPopup">
+                <bool>true</bool>
+               </property>
+               <property name="displayFormat">
+                <string>yyyy-MM-dd HH:mm:ss</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <!-- 功率相关表名输入区域 -->
+           <item>
+            <widget class="QSplitter" name="power_tables_splitter">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <widget class="QWidget" name="left_power_tables" native="true">
+              <layout class="QVBoxLayout" name="verticalLayout_left_power">
+               <item>
+                <layout class="QFormLayout" name="formLayout_short_power">
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="label_measure_power_table">
+                   <property name="text">
+                    <string>实测功率表：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QLineEdit" name="measure_power_table_edit">
+                   <property name="placeholderText">
+                    <string>输入实测功率表名</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="label_forecast_power_table">
+                   <property name="text">
+                    <string>预测功率表：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QLineEdit" name="forecast_power_table_edit">
+                   <property name="placeholderText">
+                    <string>输入预测功率表名</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="0">
+                  <widget class="QLabel" name="label_short_forecast_power_table">
+                   <property name="text">
+                    <string>短期预测功率表：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="1">
+                  <widget class="QLineEdit" name="short_forecast_power_table_edit">
+                   <property name="placeholderText">
+                    <string>输入短期预测功率表名</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QWidget" name="right_power_tables" native="true">
+              <layout class="QVBoxLayout" name="verticalLayout_right_power">
+               <item>
+                <layout class="QFormLayout" name="formLayout_ultra_short_power">
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="label_station_config_table">
+                   <property name="text">
+                    <string>电站配置表：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QLineEdit" name="station_config_table_edit">
+                   <property name="placeholderText">
+                    <string>输入电站配置表名</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="label_fit1_parameters_table">
+                   <property name="text">
+                    <string>fit1参数表：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QLineEdit" name="fit1_parameters_table_edit">
+                   <property name="placeholderText">
+                    <string>输入fit1参数表名</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="0">
+                  <widget class="QLabel" name="label_fit2_parameters_table">
+                   <property name="text">
+                    <string>fit2参数表：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="1">
+                  <widget class="QLineEdit" name="fit2_parameters_table_edit">
+                   <property name="placeholderText">
+                    <string>输入fit2参数表名</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="0">
+                  <widget class="QLabel" name="label_fit3_parameters_table">
+                   <property name="text">
+                    <string>fit3参数表：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="1">
+                  <widget class="QLineEdit" name="fit3_parameters_table_edit">
+                   <property name="placeholderText">
+                    <string>输入fit3参数表名</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </item>
+           <!-- 功率评估结果表配置 -->
+           <item>
+            <layout class="QFormLayout" name="formLayout_power_eval_tables">
+             <item row="0" column="0">
+              <widget class="QLabel" name="label_power_day_tables">
+               <property name="text">
+                <string>功率日评估表：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QLineEdit" name="power_day_tables_edit">
+               <property name="placeholderText">
+                <string>evaluate_power_day</string>
+               </property>
+               <property name="toolTip">
+                <string>多个表名用逗号分隔</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="label_power_month_tables">
+               <property name="text">
+                <string>功率月评估表：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QLineEdit" name="power_month_tables_edit">
+               <property name="placeholderText">
+                <string>evaluate_power_month</string>
+               </property>
+               <property name="toolTip">
+                <string>多个表名用逗号分隔</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QLabel" name="label_power_year_tables">
+               <property name="text">
+                <string>功率年评估表：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QLineEdit" name="power_year_tables_edit">
+               <property name="placeholderText">
+                <string>evaluate_power_year</string>
+               </property>
+               <property name="toolTip">
+                <string>多个表名用逗号分隔</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QPushButton" name="power_evaluate_btn">
+             <property name="text">
+              <string>📊 执行功率指标评估计算</string>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>40</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QGridLayout" name="gridLayout_results">
+             <item row="0" column="0">
+              <widget class="QLabel" name="label_completeness">
+               <property name="text">
+                <string>完整率：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QLabel" name="completeness_result">
+               <property name="text">
+                <string>0.0000</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="label_rmse_capacity">
+               <property name="text">
+                <string>均方根误差(容量)：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QLabel" name="rmse_capacity_result">
+               <property name="text">
+                <string>0.0000</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QLabel" name="label_rmse_power">
+               <property name="text">
+                <string>均方根误差(功率)：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QLabel" name="rmse_power_result">
+               <property name="text">
+                <string>0.0000</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="0">
+              <widget class="QLabel" name="label_mae">
+               <property name="text">
+                <string>平均绝对误差：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="1">
+              <widget class="QLabel" name="mae_result">
+               <property name="text">
+                <string>0.0000</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item row="4" column="0">
+              <widget class="QLabel" name="label_correlation">
+               <property name="text">
+                <string>相关系数：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="4" column="1">
+              <widget class="QLabel" name="correlation_result">
+               <property name="text">
+                <string>0.0000</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="2">
+              <widget class="QLabel" name="label_accuracy_capacity">
+               <property name="text">
+                <string>准确率(容量)：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="3">
+              <widget class="QLabel" name="accuracy_capacity_result">
+               <property name="text">
+                <string>0.0000</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="2">
+              <widget class="QLabel" name="label_accuracy_power">
+               <property name="text">
+                <string>准确率(功率)：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="3">
+              <widget class="QLabel" name="accuracy_power_result">
+               <property name="text">
+                <string>0.0000</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="2">
+              <widget class="QLabel" name="label_qualification">
+               <property name="text">
+                <string>合格率：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="3">
+              <widget class="QLabel" name="qualification_result">
+               <property name="text">
+                <string>0.0000</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="2">
+              <widget class="QLabel" name="label_noon_peak">
+               <property name="text">
+                <string>午峰准确率：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="3">
+              <widget class="QLabel" name="noon_peak_result">
+               <property name="text">
+                <string>0.0000</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item row="4" column="2">
+              <widget class="QLabel" name="label_percentile">
+               <property name="text">
+                <string>95%分位数偏差率：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="4" column="3">
+              <widget class="QLabel" name="percentile_result">
+               <property name="text">
+                <string>0.0000 / 0.0000</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_parameters_title">
+             <property name="text">
+              <string>⚙️ 参数设定</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">font-weight: bold; color: #2c3e50; font-size: 13px;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QGridLayout" name="gridLayout_parameters">
+             <item row="0" column="0">
+              <widget class="QLabel" name="label_max_error_rmse_capacity">
+               <property name="text">
+                <string>最大误差阈值(容量均方根)：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QLineEdit" name="max_error_rmse_capacity_edit">
+               <property name="placeholderText">
+                <string>0.00 - 1.00</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignRight</set>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="label_max_error_rmse_power">
+               <property name="text">
+                <string>最大误差阈值(功率均方根)：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QLineEdit" name="max_error_rmse_power_edit">
+               <property name="placeholderText">
+                <string>0.00 - 1.00</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignRight</set>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QLabel" name="label_max_error_mae">
+               <property name="text">
+                <string>最大误差阈值(平均绝对)：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QLineEdit" name="max_error_mae_edit">
+               <property name="placeholderText">
+                <string>0.00 - 1.00</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignRight</set>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="2">
+              <widget class="QLabel" name="label_max_error_accuracy_capacity">
+               <property name="text">
+                <string>最大误差阈值(容量准确率)：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="3">
+              <widget class="QLineEdit" name="max_error_accuracy_capacity_edit">
+               <property name="placeholderText">
+                <string>0.00 - 1.00</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignRight</set>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="2">
+              <widget class="QLabel" name="label_max_error_accuracy_power">
+               <property name="text">
+                <string>最大误差阈值(功率准确率)：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="3">
+              <widget class="QLineEdit" name="max_error_accuracy_power_edit">
+               <property name="placeholderText">
+                <string>0.00 - 1.00</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignRight</set>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="2">
+              <widget class="QLabel" name="label_learning_rate">
+               <property name="text">
+                <string>学习率：</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="3">
+              <widget class="QLineEdit" name="learning_rate_edit">
+               <property name="placeholderText">
+                <string>0.000 - 1.000</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignRight</set>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QPushButton" name="parameter_set_btn">
+             <property name="text">
+              <string>💾 设定参数</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="bottom_widget" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout_3">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_config">
+         <item>
+          <widget class="QPushButton" name="save_config_btn">
+           <property name="text">
+            <string>💾 保存配置</string>
+           </property>
+           <property name="toolTip">
+            <string>保存当前界面配置到文件</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="load_config_btn">
+           <property name="text">
+            <string>📥 加载配置</string>
+           </property>
+           <property name="toolTip">
+            <string>从文件加载界面配置</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QLabel">
+           <property name="text">
+            <string>🔍 系统日志：</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">font-weight: bold; color: #2c3e50;</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTextEdit" name="log_textedit">
+         <property name="placeholderText">
+          <string>系统运行日志将显示在这里...</string>
+         </property>
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

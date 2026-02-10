@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.myproject.mapper.SimulationMapper">
+
+    <!-- Scenario Templates -->
+    <select id="selectAllScenarios" resultType="com.myproject.entity.ScenarioTemplate">
+        SELECT * FROM scenario_templates 
+        WHERE is_active = 1 
+        ORDER BY sort_order, template_id
+    </select>
+    
+    <select id="selectScenarioById" resultType="com.myproject.entity.ScenarioTemplate">
+        SELECT * FROM scenario_templates WHERE template_id = #{templateId}
+    </select>
+    
+    <select id="selectScenarioParameters" resultType="com.myproject.entity.ScenarioParameter">
+        SELECT * FROM scenario_parameters 
+        WHERE template_id = #{templateId} 
+        ORDER BY display_order
+    </select>
+    
+    <!-- Event Types -->
+    <select id="selectRootEventTypes" resultType="com.myproject.entity.EventType">
+        SELECT * FROM event_types 
+        WHERE parent_id IS NULL AND is_active = 1 
+        ORDER BY type_id
+    </select>
+    
+    <select id="selectEventTypesByParentId" resultType="com.myproject.entity.EventType">
+        SELECT * FROM event_types 
+        WHERE parent_id = #{parentId} AND is_active = 1 
+        ORDER BY type_id
+    </select>
+    
+    <select id="selectEventTypeById" resultType="com.myproject.entity.EventType">
+        SELECT * FROM event_types WHERE type_id = #{typeId}
+    </select>
+    
+    <select id="selectEventParameters" resultType="com.myproject.entity.EventParameter">
+        SELECT * FROM event_parameters 
+        WHERE type_id = #{typeId} 
+        ORDER BY display_order
+    </select>
+    
+    <!-- Simulation Runs -->
+    <insert id="insertSimulationRun">
+        INSERT INTO simulation_runs (
+            run_id, run_name, template_id, station_id,
+            start_time, end_time, time_step, speed_factor,
+            scenario_params, status, progress, created_by, created_at, started_at
+        ) VALUES (
+            #{runId}, #{runName}, #{templateId}, #{stationId},
+            #{startTime}, #{endTime}, #{timeStep}, #{speedFactor},
+            #{scenarioParams}, #{status}, #{progress}, #{createdBy}, #{createdAt}, #{startedAt}
+        )
+    </insert>
+    
+    <update id="updateSimulationRun">
+        UPDATE simulation_runs SET
+            status = #{status},
+            progress = #{progress},
+            completed_at = #{completedAt}
+        WHERE run_id = #{runId}
+    </update>
+    
+    <select id="selectSimulationRunById" resultType="com.myproject.entity.SimulationRun">
+        SELECT * FROM simulation_runs WHERE run_id = #{runId}
+    </select>
+    
+    <update id="updateRunStatus">
+        UPDATE simulation_runs SET
+            status = #{status},
+            progress = #{progress},
+            completed_at = #{completedAt}
+        WHERE run_id = #{runId}
+    </update>
+    
+    <!-- Event Instances -->
+    <insert id="insertEventInstance">
+        INSERT INTO event_instances (
+            instance_id, run_id, type_id, event_name,
+            trigger_time, duration, priority, parameters, status, created_at
+        ) VALUES (
+            #{instanceId}, #{runId}, #{typeId}, #{eventName},
+            #{triggerTime}, #{duration}, #{priority}, #{parameters}, #{status}, #{createdAt}
+        )
+    </insert>
+    
+    <select id="selectEventInstancesByRunId" resultType="com.myproject.entity.EventInstance">
+        SELECT * FROM event_instances 
+        WHERE run_id = #{runId} 
+        ORDER BY trigger_time
+    </select>
+    
+    <update id="updateEventInstanceStatus">
+        UPDATE event_instances SET status = #{status} WHERE instance_id = #{instanceId}
+    </update>
+    
+    <!-- Event Logs -->
+    <insert id="insertEventLog">
+        INSERT INTO event_logs (
+            instance_id, log_time, actual_trigger_time,
+            pre_event_power, post_event_power, power_impact, energy_loss, impact_metrics
+        ) VALUES (
+            #{instance_id}, #{log_time}, #{actual_trigger_time},
+            #{pre_event_power}, #{post_event_power}, #{power_impact}, #{energy_loss}, #{impact_metrics}
+        )
+    </insert>
+    
+    <select id="selectEventLogsByRunId" resultType="map">
+        SELECT el.*, ei.event_name, ei.type_id
+        FROM event_logs el
+        JOIN event_instances ei ON el.instance_id = ei.instance_id
+        WHERE ei.run_id = #{runId}
+        ORDER BY el.log_time
+    </select>
+    
+    <!-- Power Data -->
+    <insert id="insertPowerData">
+        INSERT INTO power_data (
+            data_id, run_id, timestamp,
+            theoretical_power, actual_power, predicted_power, created_at
+        ) VALUES (
+            #{data_id}, #{run_id}, #{timestamp},
+            #{theoretical_power}, #{actual_power}, #{predicted_power}, #{created_at}
+        )
+    </insert>
+    
+    <select id="selectPowerDataByRunId" resultType="map">
+        SELECT * FROM power_data 
+        WHERE run_id = #{runId} 
+        ORDER BY timestamp
+    </select>
+    
+    <delete id="deletePowerDataByRunId">
+        DELETE FROM power_data WHERE run_id = #{runId}
+    </delete>
+    
+    <!-- Calculation Parameters -->
+    <select id="selectCalcParasByRunId" resultType="map">
+        SELECT * FROM cal_paras WHERE run_id = #{runId}
+    </select>
+    
+    <insert id="insertCalcParas">
+        INSERT INTO cal_paras (run_id, template_id) VALUES (#{run_id}, #{template_id})
+    </insert>
+    
+    <update id="updateCalcParas">
+        UPDATE cal_paras SET template_id = #{template_id} WHERE run_id = #{run_id}
+    </update>
+    
+    <!-- Simulation Records -->
+    <insert id="insertSimulationRecord">
+        INSERT INTO simulation_records (
+            record_id, run_id, record_name, template_id,
+            scenario_params, saved_at, notes
+        ) VALUES (
+            #{record_id}, #{run_id}, #{record_name}, #{template_id},
+            #{scenario_params}, #{saved_at}, #{notes}
+        )
+    </insert>
+    
+    <select id="selectLatestRecordByRunId" resultType="map">
+        SELECT * FROM simulation_records 
+        WHERE run_id = #{runId} 
+        ORDER BY saved_at DESC 
+        LIMIT 1
+    </select>
+    
+    <select id="selectAllRecords" resultType="map">
+        SELECT * FROM simulation_records ORDER BY saved_at DESC
+    </select>
+    
+    <!-- Weather Data -->
+    <select id="selectLatestWeatherData" resultType="map">
+        SELECT * FROM front_measure_weather 
+        WHERE station_id = #{stationId} 
+        AND curtime &lt;= #{timestamp}
+        ORDER BY curtime DESC 
+        LIMIT 1
+    </select>
+    
+    <!-- Power Stations -->
+    <select id="selectPowerStationById" resultType="map">
+        SELECT * FROM power_stations WHERE station_id = #{stationId}
+    </select>
+
+</mapper>

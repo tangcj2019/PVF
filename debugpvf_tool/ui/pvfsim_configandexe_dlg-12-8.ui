@@ -1,0 +1,1880 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>pvfsim_configandexe_dlg</class>
+ <widget class="QDialog" name="pvfsim_configandexe_dlg">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1800</width>
+    <height>1200</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>光伏功率预测仿真系统 v1.0</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QDialog {
+    background-color: #f5f5f5;
+}
+
+QGroupBox {
+    border: 2px solid #3498db;
+    border-radius: 5px;
+    margin-top: 1ex;
+    font-weight: bold;
+    padding-top: 10px;
+    background-color: white;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top center;
+    padding: 0 10px;
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+QPushButton {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: #2980b9;
+}
+
+QPushButton:pressed {
+    background-color: #21618c;
+}
+
+QPushButton:disabled {
+    background-color: #95a5a6;
+    color: #ecf0f1;
+}
+
+QComboBox, QSpinBox, QDoubleSpinBox, QDateTimeEdit {
+    padding: 6px;
+    border: 1px solid #bdc3c7;
+    border-radius: 3px;
+    background-color: white;
+    min-height: 25px;
+}
+
+QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus, QDateTimeEdit:focus {
+    border: 2px solid #3498db;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 30px;
+}
+
+QTabWidget::pane {
+    border: 1px solid #bdc3c7;
+    background-color: white;
+    border-radius: 3px;
+    top: -1px;
+}
+
+QTabBar::tab {
+    background-color: #ecf0f1;
+    color: #2c3e50;
+    padding: 10px 20px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    margin-right: 2px;
+    border: 1px solid #bdc3c7;
+    border-bottom: none;
+}
+
+QTabBar::tab:selected {
+    background-color: white;
+    color: #3498db;
+    font-weight: bold;
+    border-bottom: 2px solid white;
+}
+
+QTabBar::tab:hover:!selected {
+    background-color: #d5dbdb;
+}
+
+QTextEdit#textLogs {
+    background-color: white;
+    color: #2c3e50;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 11px;
+    border: 1px solid #bdc3c7;
+    border-radius: 3px;
+}
+
+QProgressBar {
+    border: 1px solid #bdc3c7;
+    border-radius: 3px;
+    text-align: center;
+    background-color: #ecf0f1;
+    height: 25px;
+}
+
+QProgressBar::chunk {
+    background-color: #3498db;
+    border-radius: 2px;
+}
+
+QTableWidget {
+    background-color: white;
+    gridline-color: #dfe6e9;
+    border: 1px solid #bdc3c7;
+    border-radius: 3px;
+}
+
+QTableWidget::item {
+    padding: 5px;
+}
+
+QTableWidget::item:selected {
+    background-color: #3498db;
+    color: white;
+}
+
+QHeaderView::section {
+    background-color: #34495e;
+    color: white;
+    padding: 8px;
+    border: none;
+    font-weight: bold;
+}
+
+QScrollArea {
+    border: none;
+    background-color: white;
+}
+
+QScrollBar:vertical {
+    border: none;
+    background-color: #ecf0f1;
+    width: 12px;
+    border-radius: 6px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #95a5a6;
+    border-radius: 6px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #7f8c8d;
+}
+
+QLabel {
+    color: #2c3e50;
+}
+
+QCheckBox {
+    color: #2c3e50;
+    spacing: 5px;
+}
+
+QCheckBox::indicator {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #bdc3c7;
+    border-radius: 3px;
+    background-color: white;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #3498db;
+    border-color: #3498db;
+}
+
+QSplitter::handle {
+    background-color: #bdc3c7;
+}
+
+QSplitter::handle:horizontal {
+    width: 3px;
+}
+
+QSplitter::handle:vertical {
+    height: 3px;
+}
+
+QSplitter::handle:hover {
+    background-color: #3498db;
+}
+
+/* 3D视图容器样式 */
+QWidget#3DViewContainer {
+    background-color: #2d2d2d;
+    border: 1px solid #3498db;
+    border-radius: 3px;
+}
+
+/* 事件注入相关样式 */
+QGroupBox#groupEventInjection {
+    border: 2px solid #e74c3c;
+}
+
+QGroupBox#groupEventInjection::title {
+    color: #c0392b;
+}
+
+QGroupBox#groupEventParams {
+    border: 2px solid #e74c3c;
+}
+
+QGroupBox#groupEventParams::title {
+    color: #c0392b;
+}
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1601</width>
+     <height>1097</height>
+    </rect>
+   </property>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <property name="spacing">
+     <number>10</number>
+    </property>
+    <property name="leftMargin">
+     <number>10</number>
+    </property>
+    <property name="topMargin">
+     <number>10</number>
+    </property>
+    <property name="rightMargin">
+     <number>10</number>
+    </property>
+    <property name="bottomMargin">
+     <number>10</number>
+    </property>
+    <item>
+     <widget class="QSplitter" name="splitterMain">
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <property name="childrenCollapsible">
+       <bool>false</bool>
+      </property>
+      <widget class="QWidget" name="widgetTop" native="true">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>400</height>
+        </size>
+       </property>
+       <layout class="QVBoxLayout" name="verticalLayout_top">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QSplitter" name="splitterTop">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="childrenCollapsible">
+           <bool>false</bool>
+          </property>
+          <widget class="QGroupBox" name="groupScenario">
+           <property name="minimumSize">
+            <size>
+             <width>350</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="title">
+            <string>典型场景选择</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayout_2">
+            <property name="spacing">
+             <number>10</number>
+            </property>
+            <property name="leftMargin">
+             <number>10</number>
+            </property>
+            <property name="topMargin">
+             <number>10</number>
+            </property>
+            <property name="rightMargin">
+             <number>10</number>
+            </property>
+            <property name="bottomMargin">
+             <number>10</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="labelScenarioTitle">
+              <property name="styleSheet">
+               <string notr="true">
+QLabel {
+    font-weight: bold;
+    font-size: 12px;
+    color: #2c3e50;
+}
+               </string>
+              </property>
+              <property name="text">
+               <string>场景类型：</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="comboScenario">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>39</height>
+               </size>
+              </property>
+              <property name="font">
+               <font>
+                <pointsize>10</pointsize>
+               </font>
+              </property>
+              <item>
+               <property name="text">
+                <string>场景1：晴朗天气标准运行</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>场景2：单片云遮挡影响</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>场景3：多云间歇遮挡</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>场景4：雾霾天气影响</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>场景5：高温环境运行</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>场景6：降雨天气影响</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>场景7：组件污染场景</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>场景8：设备故障场景</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>场景9：电网调度场景</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>场景10：综合复杂场景</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="labelScenarioDesc">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>100</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>120</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">
+QLabel {
+    background-color: #ecf0f1;
+    padding: 10px;
+    border-radius: 4px;
+    color: #34495e;
+    font-size: 11px;
+    line-height: 1.5;
+}
+               </string>
+              </property>
+              <property name="text">
+               <string>📝 场景说明：
+请从上方下拉列表选择仿真场景
+
+💡 场景描述将在此处显示</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="groupTime">
+              <property name="styleSheet">
+               <string notr="true">
+QGroupBox {
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    margin-top: 1ex;
+    font-weight: bold;
+    padding-top: 10px;
+    background-color: #ffffff;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 0 8px;
+    color: #2c3e50;
+    font-size: 12px;
+}
+               </string>
+              </property>
+              <property name="title">
+               <string>⏱️ 时间驱动配置</string>
+              </property>
+              <layout class="QFormLayout" name="formLayout">
+               <property name="horizontalSpacing">
+                <number>10</number>
+               </property>
+               <property name="verticalSpacing">
+                <number>10</number>
+               </property>
+               <property name="leftMargin">
+                <number>10</number>
+               </property>
+               <property name="topMargin">
+                <number>10</number>
+               </property>
+               <property name="rightMargin">
+                <number>10</number>
+               </property>
+               <property name="bottomMargin">
+                <number>10</number>
+               </property>
+               <item row="0" column="0">
+                <widget class="QLabel" name="labelStartTime">
+                 <property name="styleSheet">
+                  <string notr="true">
+QLabel {
+    font-weight: normal;
+    font-size: 11px;
+    color: #2c3e50;
+}
+                  </string>
+                 </property>
+                 <property name="text">
+                  <string>开始时间：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QDateTimeEdit" name="dateTimeStart">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>37</height>
+                  </size>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">
+QDateTimeEdit {
+    padding: 5px;
+    border: 1px solid #bdc3c7;
+    border-radius: 3px;
+    background-color: white;
+    font-size: 11px;
+}
+
+QDateTimeEdit:focus {
+    border: 2px solid #3498db;
+}
+
+QDateTimeEdit::drop-down {
+    border: none;
+    width: 20px;
+}
+
+QDateTimeEdit::down-arrow {
+    width: 12px;
+    height: 12px;
+}
+                  </string>
+                 </property>
+                 <property name="dateTime">
+                  <datetime>
+                   <hour>6</hour>
+                   <minute>0</minute>
+                   <second>0</second>
+                   <year>2025</year>
+                   <month>6</month>
+                   <day>15</day>
+                  </datetime>
+                 </property>
+                 <property name="displayFormat">
+                  <string>yyyy-MM-dd HH:mm</string>
+                 </property>
+                 <property name="calendarPopup">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="labelEndTime">
+                 <property name="styleSheet">
+                  <string notr="true">
+QLabel {
+    font-weight: normal;
+    font-size: 11px;
+    color: #2c3e50;
+}
+                  </string>
+                 </property>
+                 <property name="text">
+                  <string>结束时间：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QDateTimeEdit" name="dateTimeEnd">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>37</height>
+                  </size>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">
+QDateTimeEdit {
+    padding: 5px;
+    border: 1px solid #bdc3c7;
+    border-radius: 3px;
+    background-color: white;
+    font-size: 11px;
+}
+
+QDateTimeEdit:focus {
+    border: 2px solid #3498db;
+}
+
+QDateTimeEdit::drop-down {
+    border: none;
+    width: 20px;
+}
+
+QDateTimeEdit::down-arrow {
+    width: 12px;
+    height: 12px;
+}
+                  </string>
+                 </property>
+                 <property name="dateTime">
+                  <datetime>
+                   <hour>18</hour>
+                   <minute>0</minute>
+                   <second>0</second>
+                   <year>2025</year>
+                   <month>6</month>
+                   <day>15</day>
+                  </datetime>
+                 </property>
+                 <property name="displayFormat">
+                  <string>yyyy-MM-dd HH:mm</string>
+                 </property>
+                 <property name="calendarPopup">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="labelTimeStep">
+                 <property name="styleSheet">
+                  <string notr="true">
+QLabel {
+    font-weight: normal;
+    font-size: 11px;
+    color: #2c3e50;
+}
+                  </string>
+                 </property>
+                 <property name="text">
+                  <string>时间步长：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QSpinBox" name="spinTimeStep">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>37</height>
+                  </size>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">
+QSpinBox {
+    padding: 5px;
+    border: 1px solid #bdc3c7;
+    border-radius: 3px;
+    background-color: white;
+    font-size: 11px;
+}
+
+QSpinBox:focus {
+    border: 2px solid #3498db;
+}
+
+QSpinBox::up-button {
+    border: none;
+    width: 16px;
+}
+
+QSpinBox::down-button {
+    border: none;
+    width: 16px;
+}
+                  </string>
+                 </property>
+                 <property name="suffix">
+                  <string> 秒</string>
+                 </property>
+                 <property name="minimum">
+                  <number>1</number>
+                 </property>
+                 <property name="maximum">
+                  <number>3600</number>
+                 </property>
+                 <property name="value">
+                  <number>60</number>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="0">
+                <widget class="QLabel" name="labelSpeedFactor">
+                 <property name="styleSheet">
+                  <string notr="true">
+QLabel {
+    font-weight: normal;
+    font-size: 11px;
+    color: #2c3e50;
+}
+                  </string>
+                 </property>
+                 <property name="text">
+                  <string>动画倍速：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1">
+                <widget class="QSpinBox" name="spinSpeedFactor">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>37</height>
+                  </size>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">
+QSpinBox {
+    padding: 5px;
+    border: 1px solid #bdc3c7;
+    border-radius: 3px;
+    background-color: white;
+    font-size: 11px;
+}
+
+QSpinBox:focus {
+    border: 2px solid #3498db;
+}
+
+QSpinBox::up-button {
+    border: none;
+    width: 16px;
+}
+
+QSpinBox::down-button {
+    border: none;
+    width: 16px;
+}
+                  </string>
+                 </property>
+                 <property name="suffix">
+                  <string> x</string>
+                 </property>
+                 <property name="minimum">
+                  <number>1</number>
+                 </property>
+                 <property name="maximum">
+                  <number>1000</number>
+                 </property>
+                 <property name="value">
+                  <number>100</number>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <spacer name="verticalSpacer_left">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>40</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QGroupBox" name="groupParams">
+           <property name="minimumSize">
+            <size>
+             <width>350</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="title">
+            <string>场景参数配置</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayout_3">
+            <item>
+             <widget class="QScrollArea" name="scrollArea">
+              <property name="widgetResizable">
+               <bool>true</bool>
+              </property>
+              <widget class="QWidget" name="scrollAreaWidgetContents">
+               <property name="geometry">
+                <rect>
+                 <x>0</x>
+                 <y>0</y>
+                 <width>500</width>
+                 <height>403</height>
+                </rect>
+               </property>
+               <layout class="QVBoxLayout" name="verticalLayout_4">
+                <item>
+                 <widget class="QWidget" name="widgetParamsContainer" native="true">
+                  <layout class="QFormLayout" name="formLayoutParams">
+                   <property name="horizontalSpacing">
+                    <number>15</number>
+                   </property>
+                   <property name="verticalSpacing">
+                    <number>10</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>10</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>10</number>
+                   </property>
+                  </layout>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_2">
+              <item>
+               <widget class="QPushButton" name="btnStart">
+                <property name="minimumSize">
+                 <size>
+                  <width>120</width>
+                  <height>40</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>▶️ 启动仿真</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnStop">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>120</width>
+                  <height>40</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>⏸️ 停止仿真</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnLoadConfig">
+                <property name="minimumSize">
+                 <size>
+                  <width>120</width>
+                  <height>40</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>📂 加载配置</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnSaveConfig">
+                <property name="minimumSize">
+                 <size>
+                  <width>120</width>
+                  <height>40</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>💾 保存配置</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnOpenReport">
+                <property name="minimumSize">
+                 <size>
+                  <width>120</width>
+                  <height>40</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>📖 打开报告</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnExportReport">
+                <property name="minimumSize">
+                 <size>
+                  <width>120</width>
+                  <height>40</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>📊 导出报告</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QGroupBox" name="groupEventInjection">
+           <property name="minimumSize">
+            <size>
+             <width>350</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="title">
+            <string>⚡ 事件注入选择</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayout_event">
+            <property name="spacing">
+             <number>10</number>
+            </property>
+            <property name="leftMargin">
+             <number>10</number>
+            </property>
+            <property name="topMargin">
+             <number>10</number>
+            </property>
+            <property name="rightMargin">
+             <number>10</number>
+            </property>
+            <property name="bottomMargin">
+             <number>10</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="labelEventCategory">
+              <property name="styleSheet">
+               <string notr="true">
+QLabel {
+    font-weight: bold;
+    font-size: 12px;
+    color: #2c3e50;
+}
+               </string>
+              </property>
+              <property name="text">
+               <string>事件大类：</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="comboEventCategory">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>39</height>
+               </size>
+              </property>
+              <property name="font">
+               <font>
+                <pointsize>10</pointsize>
+               </font>
+              </property>
+              <item>
+               <property name="text">
+                <string>请选择事件大类</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="labelEventSubCategory">
+              <property name="styleSheet">
+               <string notr="true">
+QLabel {
+    font-weight: bold;
+    font-size: 12px;
+    color: #2c3e50;
+}
+               </string>
+              </property>
+              <property name="text">
+               <string>事件子类：</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="comboEventSubCategory">
+              <property name="enabled">
+               <bool>false</bool>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>39</height>
+               </size>
+              </property>
+              <property name="font">
+               <font>
+                <pointsize>10</pointsize>
+               </font>
+              </property>
+              <item>
+               <property name="text">
+                <string>请先选择事件大类</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="labelEventType">
+              <property name="styleSheet">
+               <string notr="true">
+QLabel {
+    font-weight: bold;
+    font-size: 12px;
+    color: #2c3e50;
+}
+               </string>
+              </property>
+              <property name="text">
+               <string>具体事件：</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="comboEventType">
+              <property name="enabled">
+               <bool>false</bool>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>39</height>
+               </size>
+              </property>
+              <property name="font">
+               <font>
+                <pointsize>10</pointsize>
+               </font>
+              </property>
+              <item>
+               <property name="text">
+                <string>请先选择事件子类</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="labelEventDesc">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>80</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>100</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">
+QLabel {
+    background-color: #ecf0f1;
+    padding: 10px;
+    border-radius: 4px;
+    color: #34495e;
+    font-size: 11px;
+    line-height: 1.5;
+}
+               </string>
+              </property>
+              <property name="text">
+               <string>📝 事件说明：
+请从上方下拉列表选择注入的事件类型
+
+💡 事件描述将在此处显示</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="groupEventTime">
+              <property name="styleSheet">
+               <string notr="true">
+QGroupBox {
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    margin-top: 1ex;
+    font-weight: bold;
+    padding-top: 10px;
+    background-color: #ffffff;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 0 8px;
+    color: #2c3e50;
+    font-size: 12px;
+}
+               </string>
+              </property>
+              <property name="title">
+               <string>⏰ 事件注入时间</string>
+              </property>
+              <layout class="QFormLayout" name="formLayoutEventTime">
+               <property name="horizontalSpacing">
+                <number>10</number>
+               </property>
+               <property name="verticalSpacing">
+                <number>10</number>
+               </property>
+               <property name="leftMargin">
+                <number>10</number>
+               </property>
+               <property name="topMargin">
+                <number>10</number>
+               </property>
+               <property name="rightMargin">
+                <number>10</number>
+               </property>
+               <property name="bottomMargin">
+                <number>10</number>
+               </property>
+               <item row="0" column="0">
+                <widget class="QLabel" name="labelEventStartTime">
+                 <property name="styleSheet">
+                  <string notr="true">
+QLabel {
+    font-weight: normal;
+    font-size: 11px;
+    color: #2c3e50;
+}
+                  </string>
+                 </property>
+                 <property name="text">
+                  <string>触发时间：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QDateTimeEdit" name="dateTimeEventStart">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>37</height>
+                  </size>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">
+QDateTimeEdit {
+    padding: 5px;
+    border: 1px solid #bdc3c7;
+    border-radius: 3px;
+    background-color: white;
+    font-size: 11px;
+}
+
+QDateTimeEdit:focus {
+    border: 2px solid #3498db;
+}
+
+QDateTimeEdit::drop-down {
+    border: none;
+    width: 20px;
+}
+
+QDateTimeEdit::down-arrow {
+    width: 12px;
+    height: 12px;
+}
+                  </string>
+                 </property>
+                 <property name="dateTime">
+                  <datetime>
+                   <hour>10</hour>
+                   <minute>0</minute>
+                   <second>0</second>
+                   <year>2025</year>
+                   <month>12</month>
+                   <day>7</day>
+                  </datetime>
+                 </property>
+                 <property name="displayFormat">
+                  <string>yyyy-MM-dd HH:mm</string>
+                 </property>
+                 <property name="calendarPopup">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="labelEventDuration">
+                 <property name="styleSheet">
+                  <string notr="true">
+QLabel {
+    font-weight: normal;
+    font-size: 11px;
+    color: #2c3e50;
+}
+                  </string>
+                 </property>
+                 <property name="text">
+                  <string>持续时间：</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <layout class="QHBoxLayout" name="horizontalLayoutDuration">
+                 <item>
+                  <widget class="QSpinBox" name="spinEventDuration">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>37</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">
+QSpinBox {
+    padding: 5px;
+    border: 1px solid #bdc3c7;
+    border-radius: 3px;
+    background-color: white;
+    font-size: 11px;
+}
+
+QSpinBox:focus {
+    border: 2px solid #3498db;
+}
+
+QSpinBox::up-button {
+    border: none;
+    width: 16px;
+}
+
+QSpinBox::down-button {
+    border: none;
+    width: 16px;
+}
+                    </string>
+                   </property>
+                   <property name="minimum">
+                    <number>1</number>
+                   </property>
+                   <property name="maximum">
+                    <number>86400</number>
+                   </property>
+                   <property name="value">
+                    <number>600</number>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QComboBox" name="comboDurationUnit">
+                   <property name="minimumSize">
+                    <size>
+                     <width>80</width>
+                     <height>37</height>
+                    </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">
+QComboBox {
+    padding: 5px;
+    border: 1px solid #bdc3c7;
+    border-radius: 3px;
+    background-color: white;
+    font-size: 11px;
+}
+                    </string>
+                   </property>
+                   <item>
+                    <property name="text">
+                     <string>秒</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>分钟</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>小时</string>
+                    </property>
+                   </item>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <spacer name="verticalSpacer_event">
+              <property name="orientation">
+               <enum>Qt::Vertical</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QGroupBox" name="groupEventParams">
+           <property name="minimumSize">
+            <size>
+             <width>350</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="title">
+            <string>⚙️ 事件注入配置参数</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayout_eventParams">
+            <item>
+             <widget class="QTabWidget" name="tabEventConfig">
+              <property name="currentIndex">
+               <number>0</number>
+              </property>
+              <widget class="QWidget" name="tabEventParams">
+               <attribute name="title">
+                <string>📝 事件参数</string>
+               </attribute>
+               <layout class="QVBoxLayout" name="verticalLayout_eventTab1">
+                <item>
+                 <widget class="QScrollArea" name="scrollAreaEvent">
+                  <property name="widgetResizable">
+                   <bool>true</bool>
+                  </property>
+                  <widget class="QWidget" name="scrollAreaWidgetContentsEvent">
+                   <property name="geometry">
+                    <rect>
+                     <x>0</x>
+                     <y>0</y>
+                     <width>308</width>
+                     <height>306</height>
+                    </rect>
+                   </property>
+                   <layout class="QVBoxLayout" name="verticalLayout_eventParamsContainer">
+                    <item>
+                     <widget class="QWidget" name="widgetEventParamsContainer" native="true">
+                      <layout class="QFormLayout" name="formLayoutEventParams">
+                       <property name="horizontalSpacing">
+                        <number>15</number>
+                       </property>
+                       <property name="verticalSpacing">
+                        <number>10</number>
+                       </property>
+                       <property name="leftMargin">
+                        <number>10</number>
+                       </property>
+                       <property name="rightMargin">
+                        <number>10</number>
+                       </property>
+                      </layout>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </widget>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="horizontalLayout_addEvent">
+                  <item>
+                   <spacer name="horizontalSpacer_eventLeft">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>40</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="btnEventAdd">
+                    <property name="minimumSize">
+                     <size>
+                      <width>120</width>
+                      <height>35</height>
+                     </size>
+                    </property>
+                    <property name="text">
+                     <string>➕ 添加当前事件</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="horizontalSpacer_eventRight">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>40</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
+                </item>
+               </layout>
+              </widget>
+              <widget class="QWidget" name="tabConfiguredEvents">
+               <attribute name="title">
+                <string>📋 已配置事件</string>
+               </attribute>
+               <layout class="QVBoxLayout" name="verticalLayout_eventTab2">
+                <item>
+                 <widget class="QTableWidget" name="tableConfiguredEvents">
+                  <property name="alternatingRowColors">
+                   <bool>true</bool>
+                  </property>
+                  <property name="selectionMode">
+                   <enum>QAbstractItemView::SingleSelection</enum>
+                  </property>
+                  <property name="selectionBehavior">
+                   <enum>QAbstractItemView::SelectRows</enum>
+                  </property>
+                  <property name="showGrid">
+                   <bool>true</bool>
+                  </property>
+                  <property name="gridStyle">
+                   <enum>Qt::SolidLine</enum>
+                  </property>
+                  <property name="cornerButtonEnabled">
+                   <bool>true</bool>
+                  </property>
+                  <attribute name="horizontalHeaderVisible">
+                   <bool>false</bool>
+                  </attribute>
+                  <attribute name="horizontalHeaderStretchLastSection">
+                   <bool>true</bool>
+                  </attribute>
+                  <attribute name="verticalHeaderVisible">
+                   <bool>false</bool>
+                  </attribute>
+                  <column>
+                   <property name="text">
+                    <string>序号</string>
+                   </property>
+                  </column>
+                  <column>
+                   <property name="text">
+                    <string>事件名称</string>
+                   </property>
+                  </column>
+                  <column>
+                   <property name="text">
+                    <string>触发时间</string>
+                   </property>
+                  </column>
+                  <column>
+                   <property name="text">
+                    <string>持续时间</string>
+                   </property>
+                  </column>
+                  <column>
+                   <property name="text">
+                    <string>状态</string>
+                   </property>
+                  </column>
+                 </widget>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="horizontalLayout_eventActions">
+                  <item>
+                   <widget class="QPushButton" name="btnEventEdit">
+                    <property name="enabled">
+                     <bool>false</bool>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>80</width>
+                      <height>30</height>
+                     </size>
+                    </property>
+                    <property name="text">
+                     <string>✏️ 编辑</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="btnEventRemoveSelected">
+                    <property name="enabled">
+                     <bool>false</bool>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>80</width>
+                      <height>30</height>
+                     </size>
+                    </property>
+                    <property name="text">
+                     <string>🗑️ 移除</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="btnEventClearList">
+                    <property name="minimumSize">
+                     <size>
+                      <width>80</width>
+                      <height>30</height>
+                     </size>
+                    </property>
+                    <property name="text">
+                     <string>🧹 清空</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="horizontalSpacer_eventActions">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>40</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                 </layout>
+                </item>
+               </layout>
+              </widget>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_eventButtons">
+              <item>
+               <widget class="QPushButton" name="btnEventLoadConfig">
+                <property name="minimumSize">
+                 <size>
+                  <width>100</width>
+                  <height>40</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>📂 加载配置</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnEventSaveConfig">
+                <property name="minimumSize">
+                 <size>
+                  <width>100</width>
+                  <height>40</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>💾 保存配置</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnEventClearAll">
+                <property name="minimumSize">
+                 <size>
+                  <width>100</width>
+                  <height>40</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>🗑️ 清空事件</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnEventApply">
+                <property name="minimumSize">
+                 <size>
+                  <width>100</width>
+                  <height>40</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>✅ 事件应用</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QGroupBox" name="groupResults">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>300</height>
+        </size>
+       </property>
+       <property name="title">
+        <string>📈 仿真结果</string>
+       </property>
+       <layout class="QVBoxLayout" name="verticalLayout_5">
+        <item>
+         <widget class="QTabWidget" name="tabResults">
+          <property name="currentIndex">
+           <number>2</number>
+          </property>
+          <widget class="QWidget" name="tabPowerCurve">
+           <attribute name="title">
+            <string>⚡ 功率曲线</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayout_6">
+            <item>
+             <widget class="QWidget" name="widgetPowerChart" native="true">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>200</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="tabMetrics">
+           <attribute name="title">
+            <string>📊 关键指标</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayout_7">
+            <item>
+             <widget class="QTableWidget" name="tableMetrics">
+              <property name="alternatingRowColors">
+               <bool>true</bool>
+              </property>
+              <property name="selectionBehavior">
+               <enum>QAbstractItemView::SelectRows</enum>
+              </property>
+              <attribute name="horizontalHeaderStretchLastSection">
+               <bool>true</bool>
+              </attribute>
+              <column>
+               <property name="text">
+                <string>指标名称</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>理论值</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>仿真值</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>偏差</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>单位</string>
+               </property>
+              </column>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="tabEvents">
+           <attribute name="title">
+            <string>🎯 事件影响</string>
+           </attribute>
+           <layout class="QVBoxLayout" name="verticalLayout_8">
+            <item>
+             <widget class="QTableWidget" name="tableEvents">
+              <property name="alternatingRowColors">
+               <bool>true</bool>
+              </property>
+              <property name="selectionBehavior">
+               <enum>QAbstractItemView::SelectRows</enum>
+              </property>
+              <attribute name="horizontalHeaderStretchLastSection">
+               <bool>true</bool>
+              </attribute>
+              <column>
+               <property name="text">
+                <string>触发时间</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>事件类型</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>持续时间</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>功率损失</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>能量损失</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>状态</string>
+               </property>
+              </column>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="tab3DView">
+           <attribute name="title">
+            <string>🎬 3D仿真</string>
+           </attribute>
+          </widget>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_3">
+          <item>
+           <widget class="QLabel" name="labelProgress">
+            <property name="text">
+             <string>仿真进度：</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QProgressBar" name="progressBar">
+            <property name="value">
+             <number>0</number>
+            </property>
+            <property name="format">
+             <string>%p% - 准备就绪</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="labelStatus">
+            <property name="minimumSize">
+             <size>
+              <width>300</width>
+              <height>30</height>
+             </size>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">
+QLabel {
+    background-color: #2ecc71;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 12px;
+}
+             </string>
+            </property>
+            <property name="text">
+             <string>● 就绪 | 等待启动...</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QGroupBox" name="groupLogs">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>180</height>
+        </size>
+       </property>
+       <property name="title">
+        <string>📋 仿真日志</string>
+       </property>
+       <layout class="QVBoxLayout" name="verticalLayout_10">
+        <item>
+         <widget class="QTextEdit" name="textLogs">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+          <property name="html">
+           <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'Consolas','Courier New','monospace'; font-size:11px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Consolas'; font-size:11pt; color:#2ecc71;&quot;&gt;[INFO]&lt;/span&gt;&lt;span style=&quot; font-family:'Consolas'; font-size:11pt;&quot;&gt; &lt;/span&gt;&lt;span style=&quot; font-family:'Consolas'; font-size:11pt; color:#2c3e50;&quot;&gt;系统初始化完成&lt;/span&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Consolas'; font-size:11pt; color:#3498db;&quot;&gt;[DEBUG]&lt;/span&gt;&lt;span style=&quot; font-family:'Consolas'; font-size:11pt;&quot;&gt; &lt;/span&gt;&lt;span style=&quot; font-family:'Consolas'; font-size:11pt; color:#2c3e50;&quot;&gt;加载场景配置...&lt;/span&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:'Consolas'; font-size:11pt; color:#2ecc71;&quot;&gt;[INFO]&lt;/span&gt;&lt;span style=&quot; font-family:'Consolas'; font-size:11pt;&quot;&gt; &lt;/span&gt;&lt;span style=&quot; font-family:'Consolas'; font-size:11pt; color:#2c3e50;&quot;&gt;准备就绪，等待用户操作...&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_4">
+          <item>
+           <widget class="QPushButton" name="btnClearLogs">
+            <property name="maximumSize">
+             <size>
+              <width>100</width>
+              <height>16777215</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>清空日志</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="checkAutoScroll">
+            <property name="text">
+             <string>自动滚动</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>3</width>
+     <height>18</height>
+    </rect>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

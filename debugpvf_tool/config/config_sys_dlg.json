@@ -1,0 +1,15 @@
+{
+    "config_version": "1.0",
+    "history_db_name": "pvfforecast",
+    "history_db_type": "MySQL",
+    "history_host": "192.168.9.73",
+    "history_password": "INT@4001093999",
+    "history_port": "3306",
+    "history_user": "root",
+    "last_modified": "2025-10-29 15:32:12",
+    "realtime_db_name": "pvf_realtime",
+    "realtime_host": "localhost",
+    "realtime_password": "",
+    "realtime_port": "3306",
+    "realtime_user": "root"
+}

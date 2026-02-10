@@ -1,0 +1,8 @@
+=== Application Log Started ===
+Time: 2026-01-26 11:17:29
+================================
+2026-01-26 11:17:29.007---INFO--- fun: Logger --- --- step: logger_initialized --- variable: log_file = D:/QtPrj/debugpvf_tool/log/20260126___11_17_29.log
+2026-01-26 11:17:29.037---INFO--- fun: MainWindow --- --- step: start_mainwindow_construction --- variable: step = 1/8
+2026-01-26 11:17:29.037---INFO--- fun: setLogger --- --- step: logger_injected --- variable: step = 1/1
+2026-01-26 11:17:29.037---INFO--- fun: MainWindow --- --- step: logger_injected_to_db_manager --- variable: step = 2/8
+2026-01-26 11:17:29.037---INFO--- fun: setup_ui --- --- step: start_ui_setup --- variable: step = 1/3

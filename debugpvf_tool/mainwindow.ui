@@ -1,0 +1,218 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>900</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1200</width>
+    <height>900</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>PVFDebugTool</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+/* Main window style */
+QMainWindow {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #f0f2f5, stop: 1 #e1e5eb);
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+/* Left navigation bar style - remove background to avoid double background */
+QWidget#left_widget {
+    background: transparent;
+    margin: 5px;
+    padding: 0px;
+    border: none;
+}
+
+/* Tree widget style - make it full height with original button colors */
+QTreeWidget {
+    background: white;
+    border: 1px solid #d1d9e6;
+    border-radius: 8px;
+    outline: none;
+    font-size: 12px;
+}
+
+QTreeWidget::item {
+    height: 40px;
+    padding: 5px 10px;
+    border: none;
+    margin: 2px;
+}
+
+QTreeWidget::item:selected {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+    border-radius: 6px;
+}
+
+QTreeWidget::item:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3cb0fd, stop: 1 #3498db);
+    color: white;
+    border-radius: 6px;
+}
+
+/* First level items - section headers with original button style */
+QTreeWidget::item:has-children {
+    font-weight: bold;
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+    border-radius: 6px;
+    border: none;
+}
+
+QTreeWidget::item:has-children:selected {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #2980b9, stop: 1 #21618c);
+    color: white;
+}
+
+/* Second level items with original button style */
+QTreeWidget::item:!has-children {
+    padding-left: 25px;
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+    border-radius: 6px;
+    border: none;
+}
+
+QTreeWidget::item:!has-children:selected {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #2980b9, stop: 1 #21618c);
+    color: white;
+}
+
+QTreeWidget::item:!has-children:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3cb0fd, stop: 1 #3498db);
+    color: white;
+}
+
+/* Right content area */
+QWidget#right_widget {
+    background: transparent;
+    margin: 5px;
+}
+
+/* Splitter style */
+QSplitter::handle {
+    background: #bdc3c7;
+    margin: 2px;
+    border-radius: 2px;
+}
+
+QSplitter::handle:horizontal {
+    width: 4px;
+}
+
+QSplitter::handle:hover {
+    background: #3498db;
+}
+
+/* Log text edit style */
+QTextEdit#log_textedit {
+    background: white;
+    border: 1px solid #d1d9e6;
+    border-radius: 4px;
+    padding: 5px;
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+}
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout">
+    <item>
+     <widget class="QSplitter" name="splitter">
+      <property name="orientation">
+       <enum>Qt::Horizontal</enum>
+      </property>
+      <property name="handleWidth">
+       <number>4</number>
+      </property>
+      <property name="childrenCollapsible">
+       <bool>false</bool>
+      </property>
+     <widget class="QWidget" name="left_widget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QLabel" name="label">
+      <property name="styleSheet">
+       <string notr="true">font-weight: bold; font-size: 14px; color: #2c3e50; background: #ecf0f1; padding: 8px; border-radius: 4px;</string>
+      </property>
+      <property name="text">
+       <string>🌐 功能导航</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTreeWidget" name="nav_tree">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="headerHidden">
+       <bool>true</bool>
+      </property>
+      <property name="indentation">
+       <number>20</number>
+      </property>
+      <property name="rootIsDecorated">
+       <bool>true</bool>
+      </property>
+      <property name="expandsOnDoubleClick">
+       <bool>false</bool>
+      </property>
+      <property name="animated">
+       <bool>true</bool>
+      </property>
+      <property name="allColumnsShowFocus">
+       <bool>true</bool>
+      </property>
+      <column>
+       <property name="text">
+        <string notr="true">1</string>
+       </property>
+      </column>
+     </widget>
+    </item>
+    <!-- Spacer removed to allow tree widget to expand fully -->
+   </layout>
+</widget>
+
+
+
+
+      <widget class="QWidget" name="right_widget">
+       <layout class="QVBoxLayout" name="verticalLayout_2"/>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusBar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

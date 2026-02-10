@@ -1,0 +1,955 @@
+=== Application Log Started ===
+Time: 2026-02-07 08:59:55
+================================
+2026-02-07 08:59:55.117---INFO--- fun: Logger --- --- step: logger_initialized --- variable: log_file = D:/QtPrj/debugpvf_tool/log/20260207___08_59_55.log
+2026-02-07 08:59:55.144---INFO--- fun: MainWindow --- --- step: start_mainwindow_construction --- variable: step = 1/8
+2026-02-07 08:59:55.144---INFO--- fun: setLogger --- --- step: logger_injected --- variable: step = 1/1
+2026-02-07 08:59:55.144---INFO--- fun: MainWindow --- --- step: logger_injected_to_db_manager --- variable: step = 2/8
+2026-02-07 08:59:55.144---INFO--- fun: setup_ui --- --- step: start_ui_setup --- variable: step = 1/3
+2026-02-07 08:59:55.313---INFO--- fun: initialize_navigation_tree --- --- step: initialize_navigation_tree --- variable: step = 1/1
+2026-02-07 08:59:55.314---INFO--- fun: setup_ui --- --- step: complete_ui_setup --- variable: step = 3/3
+2026-02-07 08:59:55.314---INFO--- fun: setup_connections --- --- step: start_connection_setup --- variable: step = 1/2
+2026-02-07 08:59:55.314---INFO--- fun: setup_connections --- --- step: complete_connection_setup --- variable: step = 2/2
+2026-02-07 08:59:55.314---INFO--- fun: setup_database_connections --- --- step: start_database_connection_setup --- variable: step = 1/3
+2026-02-07 08:59:55.314---INFO--- fun: setup_database_connections --- --- step: complete_database_connection_setup --- variable: step = 3/3
+2026-02-07 08:59:55.314---INFO--- fun: initializeDatabase --- --- step: start_database_initialization --- variable: step = 1/5
+2026-02-07 08:59:55.314---INFO--- fun: initializeDatabase --- --- step: load_system_config --- variable: step = 2/5
+2026-02-07 08:59:55.314---INFO--- fun: loadSystemConfig --- --- step: load_system_config_file --- variable: config_file = config_sys_dlg.json
+2026-02-07 08:59:55.337---INFO--- fun: loadSystemConfig --- --- step: parse_system_config --- variable: status = success
+2026-02-07 08:59:55.337---INFO--- fun: initializeDatabase --- --- step: load_global_database_config --- variable: step = 3/5
+2026-02-07 08:59:55.337---INFO--- fun: initializeDatabase --- --- step: apply_database_config --- variable: step = 4/5
+2026-02-07 08:59:55.337---INFO--- fun: setConfig --- --- step: config_updated --- variable: config_details = host=192.168.9.73, port=3306, dbname=pvfforecast, user=root, password=INT@4001093999
+2026-02-07 08:59:55.337---INFO--- fun: initializeDatabase --- --- step: connect_database --- variable: step = 5/5
+2026-02-07 08:59:55.337---INFO--- fun: connectDB --- --- step: start_connect_db --- variable: connection_type = Temporary
+2026-02-07 08:59:57.075---ERROR--- fun: setupDatabaseConnection --- --- step: connection_failed --- variable: connection_type = OK
+2026-02-07 08:59:57.075---INFO--- fun: setupDatabaseConnection --- --- step: connection_established --- variable: connection_type = Temporary
+2026-02-07 08:59:57.075---INFO--- fun: connectDB --- --- step: complete_connect_db --- variable: result = success
+2026-02-07 08:59:57.075---INFO--- fun: initializeDatabase --- --- step: database_connection_result --- variable: status = success
+2026-02-07 08:59:57.075---INFO--- fun: MainWindow --- --- step: complete_mainwindow_construction --- variable: step = 8/8
+2026-02-07 09:08:28.502---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 17
+2026-02-07 09:08:28.503---INFO--- fun: create_config_scheduler_dialog --- --- step: create_config_scheduler_dialog --- variable: step = 1/1
+2026-02-07 09:08:28.519---INFO--- fun: UI Setup --- --- step: User interface setup completed
+2026-02-07 09:08:28.520---INFO--- fun: Connections Setup --- --- step: Signal-slot connections established
+2026-02-07 09:08:28.547---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.547---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.547---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.547---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.547---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.547---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.548---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.548---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.548---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.548---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.548---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.548---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.548---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.548---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.548---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.548---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.548---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.548---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.548---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.549---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.549---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.549---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.549---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.549---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.549---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.549---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.549---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.549---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.549---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.549---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.549---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.549---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.549---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.549---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.550---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.550---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.550---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.551---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.551---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.551---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.551---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.551---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.551---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.551---INFO--- fun: XML Load --- --- step: XML configuration file loaded successfully, 76 items parsed
+2026-02-07 09:08:28.580---INFO--- fun: JSON Load --- --- step: UI configuration loaded successfully
+2026-02-07 09:08:28.580---INFO--- fun: Dialog Initialized --- --- step: Configuration dialog created successfully
+2026-02-07 09:08:28.580---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_scheduler_dlg
+2026-02-07 09:08:28.616---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_scheduler_dlg
+2026-02-07 09:08:28.616---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 17
+2026-02-07 09:08:28.616---INFO--- fun: create_config_scheduler_dialog --- --- step: create_config_scheduler_dialog --- variable: step = 1/1
+2026-02-07 09:08:28.625---INFO--- fun: UI Setup --- --- step: User interface setup completed
+2026-02-07 09:08:28.625---INFO--- fun: Connections Setup --- --- step: Signal-slot connections established
+2026-02-07 09:08:28.625---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.625---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.625---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.625---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.626---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.626---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.626---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.626---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.626---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.626---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.626---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.626---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.626---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.626---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.626---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.626---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.626---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.627---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.628---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.628---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.628---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.628---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.628---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.628---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:08:28.628---INFO--- fun: XML Load --- --- step: XML configuration file loaded successfully, 76 items parsed
+2026-02-07 09:08:28.628---INFO--- fun: JSON Load --- --- step: UI configuration loaded successfully
+2026-02-07 09:08:28.628---INFO--- fun: Dialog Initialized --- --- step: Configuration dialog created successfully
+2026-02-07 09:08:28.628---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_scheduler_dlg
+2026-02-07 09:08:28.628---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = config_scheduler_dlg
+2026-02-07 09:08:28.628---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = config_scheduler_dlg
+2026-02-07 09:08:28.628---INFO--- fun: stop_dialog_operations --- --- step: stop_generic_operations --- variable: dialog = config_scheduler_dlg
+2026-02-07 09:08:28.654---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_scheduler_dlg
+2026-02-07 09:08:36.554---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 10
+2026-02-07 09:08:36.554---INFO--- fun: create_dispatch_upload_dialog --- --- step: create_dispatch_upload_dialog --- variable: step = 1/1
+2026-02-07 09:08:36.565---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;load_initial_database_config--;total_steps-3---current_step-1---;start_config_loading---;dispatch_upload_dlg---;loadInitialDatabaseConfig---;step---;1/3---
+2026-02-07 09:08:36.565---INFO--- fun: loadInitialDatabaseConfig --- --- step: start_config_loading --- variable: step = 1/3
+2026-02-07 09:08:36.565---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;load_initial_database_config--;total_steps-3---current_step-3---;load_global_config_fallback---;dispatch_upload_dlg---;loadGlobalConfig---;config_host---;192.168.9.73---
+2026-02-07 09:08:36.565---INFO--- fun: loadGlobalConfig --- --- step: load_global_config_fallback --- variable: config_host = 192.168.9.73
+2026-02-07 09:08:36.565---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_ui--;total_steps-6---current_step-1---;start_ui_setup---;dispatch_upload_dlg---;setup_ui---;step---;1/6---
+2026-02-07 09:08:36.565---INFO--- fun: setup_ui --- --- step: start_ui_setup --- variable: step = 1/6
+2026-02-07 09:08:36.571---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_ui--;total_steps-6---current_step-3---;initialize_datetime_controls---;dispatch_upload_dlg---;setup_ui---;datetime_controls_initialized---;true---
+2026-02-07 09:08:36.571---INFO--- fun: setup_ui --- --- step: initialize_datetime_controls --- variable: datetime_controls_initialized = true
+2026-02-07 09:08:36.571---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_ui--;total_steps-6---current_step-5---;initialize_auto_run_timer---;dispatch_upload_dlg---;setup_ui---;auto_run_timer_initialized---;true---
+2026-02-07 09:08:36.571---INFO--- fun: setup_ui --- --- step: initialize_auto_run_timer --- variable: auto_run_timer_initialized = true
+2026-02-07 09:08:36.571---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Dispatch upload system UI initialization completed
+2026-02-07 09:08:36.571---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_ui--;total_steps-6---current_step-6---;ui_setup_complete---;dispatch_upload_dlg---;setup_ui---;setup_result---;success---
+2026-02-07 09:08:36.572---INFO--- fun: setup_ui --- --- step: ui_setup_complete --- variable: setup_result = success
+2026-02-07 09:08:36.572---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-1---;start_connection_setup---;dispatch_upload_dlg---;setup_connections---;step---;1/10---
+2026-02-07 09:08:36.572---INFO--- fun: setup_connections --- --- step: start_connection_setup --- variable: step = 1/10
+2026-02-07 09:08:36.572---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-2---;connect_execution_buttons---;dispatch_upload_dlg---;setup_connections---;execution_buttons_connected---;true---
+2026-02-07 09:08:36.572---INFO--- fun: setup_connections --- --- step: connect_execution_buttons --- variable: execution_buttons_connected = true
+2026-02-07 09:08:36.572---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-3---;connect_config_buttons---;dispatch_upload_dlg---;setup_connections---;config_buttons_connected---;true---
+2026-02-07 09:08:36.572---INFO--- fun: setup_connections --- --- step: connect_config_buttons --- variable: config_buttons_connected = true
+2026-02-07 09:08:36.572---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-4---;connect_auto_run_buttons---;dispatch_upload_dlg---;setup_connections---;auto_run_buttons_connected---;true---
+2026-02-07 09:08:36.572---INFO--- fun: setup_connections --- --- step: connect_auto_run_buttons --- variable: auto_run_buttons_connected = true
+2026-02-07 09:08:36.572---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-5---;connect_datetime_controls---;dispatch_upload_dlg---;setup_connections---;datetime_controls_connected---;true---
+2026-02-07 09:08:36.572---INFO--- fun: setup_connections --- --- step: connect_datetime_controls --- variable: datetime_controls_connected = true
+2026-02-07 09:08:36.572---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-6---;connect_directory_controls---;dispatch_upload_dlg---;setup_connections---;directory_controls_connected---;true---
+2026-02-07 09:08:36.572---INFO--- fun: setup_connections --- --- step: connect_directory_controls --- variable: directory_controls_connected = true
+2026-02-07 09:08:36.572---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-7---;connect_table_controls---;dispatch_upload_dlg---;setup_connections---;table_controls_connected---;true---
+2026-02-07 09:08:36.572---INFO--- fun: setup_connections --- --- step: connect_table_controls --- variable: table_controls_connected = true
+2026-02-07 09:08:36.572---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-8---;connect_dispatch_controls---;dispatch_upload_dlg---;setup_connections---;dispatch_controls_connected---;true---
+2026-02-07 09:08:36.572---INFO--- fun: setup_connections --- --- step: connect_dispatch_controls --- variable: dispatch_controls_connected = true
+2026-02-07 09:08:36.572---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = All signal-slot connections established successfully
+2026-02-07 09:08:36.572---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-9---;connections_complete---;dispatch_upload_dlg---;setup_connections---;setup_result---;success---
+2026-02-07 09:08:36.572---INFO--- fun: setup_connections --- --- step: connections_complete --- variable: setup_result = success
+2026-02-07 09:08:36.572---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = ❌ Database manager not available
+2026-02-07 09:08:36.601---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Auto run start time updated: 2025-11-08 07:24:06
+2026-02-07 09:08:36.601---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Auto run end time updated: 2025-11-09 07:24:06
+2026-02-07 09:08:36.602---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Execution date updated: 2025-04-01
+2026-02-07 09:08:36.602---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Yesterday capacity generation time updated: 15:23:00
+2026-02-07 09:08:36.602---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Yesterday capacity output directory updated: D:\QtPrj\debugpvf_tool\upload_files\KJRL\
+2026-02-07 09:08:36.602---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 昨日开机容量数据表名更新: measure_power,
+2026-02-07 09:08:36.603---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 24h weather forecast generation time updated: 15:23:00
+2026-02-07 09:08:36.603---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 24h weather forecast output directory updated: D:\QtPrj\debugpvf_tool\upload_files\NWP24
+2026-02-07 09:08:36.603---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 24h天气预报数据表名更新: forecast_weather
+2026-02-07 09:08:36.603---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 72h weather forecast generation time updated: 15:23:00
+2026-02-07 09:08:36.603---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 72h weather forecast output directory updated: D:\QtPrj\debugpvf_tool\upload_files\NWP72
+2026-02-07 09:08:36.603---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 72h天气预报数据表名更新: forecast_weather
+2026-02-07 09:08:36.603---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Ultra-short term power forecast generation time updated: 15:23:00
+2026-02-07 09:08:36.603---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Ultra-short term power forecast output directory updated: D:\QtPrj\debugpvf_tool\upload_files\CDQ
+2026-02-07 09:08:36.603---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 超短期功率预测数据表名更新: forecast_ultrashortpower
+2026-02-07 09:08:36.603---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Short term power forecast generation time 1 updated: 15:23:00
+2026-02-07 09:08:36.603---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Short term power forecast generation time 2 updated: 15:23:00
+2026-02-07 09:08:36.603---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Short term power forecast output directory updated: D:\QtPrj\debugpvf_tool\upload_files\DQ\
+2026-02-07 09:08:36.603---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 短期功率预测数据表名更新: forecast_power
+2026-02-07 09:08:36.604---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Medium term power forecast generation time 1 updated: 15:23:00
+2026-02-07 09:08:36.604---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Medium term power forecast generation time 2 updated: 15:23:00
+2026-02-07 09:08:36.604---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Medium term power forecast output directory updated: D:\QtPrj\debugpvf_tool\upload_files\MDQ
+2026-02-07 09:08:36.604---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 中期功率预测数据表名更新: forecast_power
+2026-02-07 09:08:36.604---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Center name updated: INT
+2026-02-07 09:08:36.604---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Center code updated: 0000
+2026-02-07 09:08:36.604---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Upload protocol updated: FTP
+2026-02-07 09:08:36.604---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Server address updated: 192.168.9.58
+2026-02-07 09:08:36.604---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Server port updated: 21
+2026-02-07 09:08:36.604---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Username updated: int
+2026-02-07 09:08:36.604---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Password updated
+2026-02-07 09:08:36.604---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Configuration loaded from file successfully
+2026-02-07 09:08:36.604---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Dispatch upload system initialization completed
+2026-02-07 09:08:36.604---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = dispatch_upload_dlg
+2026-02-07 09:08:36.604---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = config_scheduler_dlg
+2026-02-07 09:08:36.604---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = config_scheduler_dlg
+2026-02-07 09:08:36.604---INFO--- fun: stop_dialog_operations --- --- step: stop_generic_operations --- variable: dialog = config_scheduler_dlg
+2026-02-07 09:08:36.604---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Database manager injected successfully
+2026-02-07 09:08:36.604---INFO--- fun: show_dialog --- --- step: inject_database_manager --- variable: dialog = dispatch_upload_dlg
+2026-02-07 09:08:36.636---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = dispatch_upload_dlg
+2026-02-07 09:08:36.637---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 10
+2026-02-07 09:08:36.637---INFO--- fun: create_dispatch_upload_dialog --- --- step: create_dispatch_upload_dialog --- variable: step = 1/1
+2026-02-07 09:08:36.645---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;load_initial_database_config--;total_steps-3---current_step-1---;start_config_loading---;dispatch_upload_dlg---;loadInitialDatabaseConfig---;step---;1/3---
+2026-02-07 09:08:36.645---INFO--- fun: loadInitialDatabaseConfig --- --- step: start_config_loading --- variable: step = 1/3
+2026-02-07 09:08:36.645---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;load_initial_database_config--;total_steps-3---current_step-3---;load_global_config_fallback---;dispatch_upload_dlg---;loadGlobalConfig---;config_host---;192.168.9.73---
+2026-02-07 09:08:36.645---INFO--- fun: loadGlobalConfig --- --- step: load_global_config_fallback --- variable: config_host = 192.168.9.73
+2026-02-07 09:08:36.646---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_ui--;total_steps-6---current_step-1---;start_ui_setup---;dispatch_upload_dlg---;setup_ui---;step---;1/6---
+2026-02-07 09:08:36.646---INFO--- fun: setup_ui --- --- step: start_ui_setup --- variable: step = 1/6
+2026-02-07 09:08:36.646---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_ui--;total_steps-6---current_step-3---;initialize_datetime_controls---;dispatch_upload_dlg---;setup_ui---;datetime_controls_initialized---;true---
+2026-02-07 09:08:36.646---INFO--- fun: setup_ui --- --- step: initialize_datetime_controls --- variable: datetime_controls_initialized = true
+2026-02-07 09:08:36.646---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_ui--;total_steps-6---current_step-5---;initialize_auto_run_timer---;dispatch_upload_dlg---;setup_ui---;auto_run_timer_initialized---;true---
+2026-02-07 09:08:36.646---INFO--- fun: setup_ui --- --- step: initialize_auto_run_timer --- variable: auto_run_timer_initialized = true
+2026-02-07 09:08:36.646---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Dispatch upload system UI initialization completed
+2026-02-07 09:08:36.646---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_ui--;total_steps-6---current_step-6---;ui_setup_complete---;dispatch_upload_dlg---;setup_ui---;setup_result---;success---
+2026-02-07 09:08:36.646---INFO--- fun: setup_ui --- --- step: ui_setup_complete --- variable: setup_result = success
+2026-02-07 09:08:36.646---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-1---;start_connection_setup---;dispatch_upload_dlg---;setup_connections---;step---;1/10---
+2026-02-07 09:08:36.646---INFO--- fun: setup_connections --- --- step: start_connection_setup --- variable: step = 1/10
+2026-02-07 09:08:36.646---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-2---;connect_execution_buttons---;dispatch_upload_dlg---;setup_connections---;execution_buttons_connected---;true---
+2026-02-07 09:08:36.646---INFO--- fun: setup_connections --- --- step: connect_execution_buttons --- variable: execution_buttons_connected = true
+2026-02-07 09:08:36.646---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-3---;connect_config_buttons---;dispatch_upload_dlg---;setup_connections---;config_buttons_connected---;true---
+2026-02-07 09:08:36.646---INFO--- fun: setup_connections --- --- step: connect_config_buttons --- variable: config_buttons_connected = true
+2026-02-07 09:08:36.646---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-4---;connect_auto_run_buttons---;dispatch_upload_dlg---;setup_connections---;auto_run_buttons_connected---;true---
+2026-02-07 09:08:36.646---INFO--- fun: setup_connections --- --- step: connect_auto_run_buttons --- variable: auto_run_buttons_connected = true
+2026-02-07 09:08:36.646---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-5---;connect_datetime_controls---;dispatch_upload_dlg---;setup_connections---;datetime_controls_connected---;true---
+2026-02-07 09:08:36.646---INFO--- fun: setup_connections --- --- step: connect_datetime_controls --- variable: datetime_controls_connected = true
+2026-02-07 09:08:36.646---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-6---;connect_directory_controls---;dispatch_upload_dlg---;setup_connections---;directory_controls_connected---;true---
+2026-02-07 09:08:36.646---INFO--- fun: setup_connections --- --- step: connect_directory_controls --- variable: directory_controls_connected = true
+2026-02-07 09:08:36.646---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-7---;connect_table_controls---;dispatch_upload_dlg---;setup_connections---;table_controls_connected---;true---
+2026-02-07 09:08:36.646---INFO--- fun: setup_connections --- --- step: connect_table_controls --- variable: table_controls_connected = true
+2026-02-07 09:08:36.646---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-8---;connect_dispatch_controls---;dispatch_upload_dlg---;setup_connections---;dispatch_controls_connected---;true---
+2026-02-07 09:08:36.646---INFO--- fun: setup_connections --- --- step: connect_dispatch_controls --- variable: dispatch_controls_connected = true
+2026-02-07 09:08:36.646---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = All signal-slot connections established successfully
+2026-02-07 09:08:36.646---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 2026-02-07 09:08:36;setup_connections--;total_steps-10---current_step-9---;connections_complete---;dispatch_upload_dlg---;setup_connections---;setup_result---;success---
+2026-02-07 09:08:36.646---INFO--- fun: setup_connections --- --- step: connections_complete --- variable: setup_result = success
+2026-02-07 09:08:36.646---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = ❌ Database manager not available
+2026-02-07 09:08:36.647---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Auto run start time updated: 2025-11-08 07:24:06
+2026-02-07 09:08:36.647---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Auto run end time updated: 2025-11-09 07:24:06
+2026-02-07 09:08:36.647---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Execution date updated: 2025-04-01
+2026-02-07 09:08:36.647---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Yesterday capacity generation time updated: 15:23:00
+2026-02-07 09:08:36.647---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Yesterday capacity output directory updated: D:\QtPrj\debugpvf_tool\upload_files\KJRL\
+2026-02-07 09:08:36.647---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 昨日开机容量数据表名更新: measure_power,
+2026-02-07 09:08:36.647---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 24h weather forecast generation time updated: 15:23:00
+2026-02-07 09:08:36.647---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 24h weather forecast output directory updated: D:\QtPrj\debugpvf_tool\upload_files\NWP24
+2026-02-07 09:08:36.647---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 24h天气预报数据表名更新: forecast_weather
+2026-02-07 09:08:36.647---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 72h weather forecast generation time updated: 15:23:00
+2026-02-07 09:08:36.647---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 72h weather forecast output directory updated: D:\QtPrj\debugpvf_tool\upload_files\NWP72
+2026-02-07 09:08:36.647---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 72h天气预报数据表名更新: forecast_weather
+2026-02-07 09:08:36.647---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Ultra-short term power forecast generation time updated: 15:23:00
+2026-02-07 09:08:36.647---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Ultra-short term power forecast output directory updated: D:\QtPrj\debugpvf_tool\upload_files\CDQ
+2026-02-07 09:08:36.647---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 超短期功率预测数据表名更新: forecast_ultrashortpower
+2026-02-07 09:08:36.648---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Short term power forecast generation time 1 updated: 15:23:00
+2026-02-07 09:08:36.648---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Short term power forecast generation time 2 updated: 15:23:00
+2026-02-07 09:08:36.648---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Short term power forecast output directory updated: D:\QtPrj\debugpvf_tool\upload_files\DQ\
+2026-02-07 09:08:36.648---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 短期功率预测数据表名更新: forecast_power
+2026-02-07 09:08:36.648---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Medium term power forecast generation time 1 updated: 15:23:00
+2026-02-07 09:08:36.648---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Medium term power forecast generation time 2 updated: 15:23:00
+2026-02-07 09:08:36.648---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Medium term power forecast output directory updated: D:\QtPrj\debugpvf_tool\upload_files\MDQ
+2026-02-07 09:08:36.648---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = 中期功率预测数据表名更新: forecast_power
+2026-02-07 09:08:36.648---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Center name updated: INT
+2026-02-07 09:08:36.648---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Center code updated: 0000
+2026-02-07 09:08:36.648---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Upload protocol updated: FTP
+2026-02-07 09:08:36.648---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Server address updated: 192.168.9.58
+2026-02-07 09:08:36.648---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Server port updated: 21
+2026-02-07 09:08:36.648---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Username updated: int
+2026-02-07 09:08:36.648---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Password updated
+2026-02-07 09:08:36.648---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Configuration loaded from file successfully
+2026-02-07 09:08:36.648---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Dispatch upload system initialization completed
+2026-02-07 09:08:36.648---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = dispatch_upload_dlg
+2026-02-07 09:08:36.648---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = dispatch_upload_dlg
+2026-02-07 09:08:36.648---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = dispatch_upload_dlg
+2026-02-07 09:08:36.648---INFO--- fun: stop_dialog_operations --- --- step: stop_dispatch_operations --- variable: dialog = dispatch_upload_dlg
+2026-02-07 09:08:36.648---INFO--- fun: stop_dialog_operations --- --- step: cleanup_database_connection --- variable: dialog = dispatch_upload_dlg
+2026-02-07 09:08:36.649---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Database manager injected successfully
+2026-02-07 09:08:36.649---INFO--- fun: show_dialog --- --- step: inject_database_manager --- variable: dialog = dispatch_upload_dlg
+2026-02-07 09:08:36.667---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = dispatch_upload_dlg
+2026-02-07 09:08:38.642---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Configuration saved successfully to file
+2026-02-07 09:08:38.642---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:08:38.643---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Configuration saved to database successfully
+2026-02-07 09:08:38.643---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:08:38.644---INFO--- fun: append_log --- --- step: append_log_message --- variable: message = Operation logged: save_config - success - 
+2026-02-07 09:08:45.415---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 16
+2026-02-07 09:08:45.415---INFO--- fun: create_config_ftp_http_dialog --- --- step: create_config_ftp_http_dialog --- variable: step = 1/1
+2026-02-07 09:08:45.422---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;setup_ui--;total_steps-5---current_step-1---;start_ui_setup---;config_ftp_http_dlg---;setup_ui---;step---;1/5---
+2026-02-07 09:08:45.422---INFO--- fun: setup_ui --- --- step: start_ui_setup --- variable: step = 1/5
+2026-02-07 09:08:45.422---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;setup_ui--;total_steps-5---current_step-2---;set_window_properties---;config_ftp_http_dlg---;setup_ui---;window_configured---;true---
+2026-02-07 09:08:45.422---INFO--- fun: setup_ui --- --- step: set_window_properties --- variable: window_configured = true
+2026-02-07 09:08:45.422---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;setup_ui--;total_steps-5---current_step-3---;initialize_auto_save_timer---;config_ftp_http_dlg---;setup_ui---;auto_save_timer_initialized---;true---
+2026-02-07 09:08:45.422---INFO--- fun: setup_ui --- --- step: initialize_auto_save_timer --- variable: auto_save_timer_initialized = true
+2026-02-07 09:08:45.422---INFO--- fun: append_log --- --- step: log_message --- variable: message = UI setup completed successfully
+2026-02-07 09:08:45.422---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;setup_ui--;total_steps-5---current_step-4---;ui_setup_complete---;config_ftp_http_dlg---;setup_ui---;setup_result---;success---
+2026-02-07 09:08:45.422---INFO--- fun: setup_ui --- --- step: ui_setup_complete --- variable: setup_result = success
+2026-02-07 09:08:45.422---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;setup_connections--;total_steps-6---current_step-1---;start_connection_setup---;config_ftp_http_dlg---;setup_connections---;step---;1/6---
+2026-02-07 09:08:45.422---INFO--- fun: setup_connections --- --- step: start_connection_setup --- variable: step = 1/6
+2026-02-07 09:08:45.422---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;setup_connections--;total_steps-6---current_step-2---;connect_config_buttons---;config_ftp_http_dlg---;setup_connections---;config_buttons_connected---;true---
+2026-02-07 09:08:45.422---INFO--- fun: setup_connections --- --- step: connect_config_buttons --- variable: config_buttons_connected = true
+2026-02-07 09:08:45.422---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;setup_connections--;total_steps-6---current_step-3---;setup_ftp_http_connections---;config_ftp_http_dlg---;setup_connections---;ftp_http_connections_setup---;true---
+2026-02-07 09:08:45.422---INFO--- fun: setup_connections --- --- step: setup_ftp_http_connections --- variable: ftp_http_connections_setup = true
+2026-02-07 09:08:45.422---INFO--- fun: append_log --- --- step: log_message --- variable: message = All signal-slot connections established successfully
+2026-02-07 09:08:45.422---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;setup_connections--;total_steps-6---current_step-4---;connections_complete---;config_ftp_http_dlg---;setup_connections---;setup_result---;success---
+2026-02-07 09:08:45.422---INFO--- fun: setup_connections --- --- step: connections_complete --- variable: setup_result = success
+2026-02-07 09:08:45.422---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;load_ftp_xml_config--;total_steps-6---current_step-1---;start_loading---;config_ftp_http_dlg---;load_ftp_config_from_xml---;config_path---;D:/QtPrj/debugpvf_tool/config_CSU/CSU_ftpdownloadfiles.config---
+2026-02-07 09:08:45.422---INFO--- fun: load_ftp_config_from_xml --- --- step: start_loading --- variable: config_path = D:/QtPrj/debugpvf_tool/config_CSU/CSU_ftpdownloadfiles.config
+2026-02-07 09:08:45.445---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP configuration loaded from XML successfully, 9 items loaded
+2026-02-07 09:08:45.445---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;load_ftp_xml_config--;total_steps-6---current_step-4---;load_successful---;config_ftp_http_dlg---;load_ftp_config_from_xml---;items_loaded---;9---
+2026-02-07 09:08:45.445---INFO--- fun: load_ftp_config_from_xml --- --- step: load_successful --- variable: items_loaded = 9
+2026-02-07 09:08:45.445---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;load_http_xml_config--;total_steps-6---current_step-1---;start_loading---;config_ftp_http_dlg---;load_http_config_from_xml---;config_path---;D:/QtPrj/debugpvf_tool/config_CSU/CSU_http2sqltable.config---
+2026-02-07 09:08:45.445---INFO--- fun: load_http_config_from_xml --- --- step: start_loading --- variable: config_path = D:/QtPrj/debugpvf_tool/config_CSU/CSU_http2sqltable.config
+2026-02-07 09:08:45.458---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP configuration loaded from XML successfully, 17 items loaded
+2026-02-07 09:08:45.458---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;load_http_xml_config--;total_steps-6---current_step-4---;load_successful---;config_ftp_http_dlg---;load_http_config_from_xml---;items_loaded---;17---
+2026-02-07 09:08:45.458---INFO--- fun: load_http_config_from_xml --- --- step: load_successful --- variable: items_loaded = 17
+2026-02-07 09:08:45.458---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;load_json_config--;total_steps-5---current_step-1---;start_loading---;config_ftp_http_dlg---;load_config---;config_path---;D:/QtPrj/debugpvf_tool/config/config_ftp_http_config.json---
+2026-02-07 09:08:45.458---INFO--- fun: load_config --- --- step: start_loading --- variable: config_path = D:/QtPrj/debugpvf_tool/config/config_ftp_http_config.json
+2026-02-07 09:08:45.473---INFO--- fun: append_log --- --- step: log_message --- variable: message = Configuration loaded from JSON successfully
+2026-02-07 09:08:45.473---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;load_json_config--;total_steps-5---current_step-4---;load_successful---;config_ftp_http_dlg---;load_config---;load_result---;success---
+2026-02-07 09:08:45.473---INFO--- fun: load_config --- --- step: load_successful --- variable: load_result = success
+2026-02-07 09:08:45.474---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP server updated: 192.168.9.58
+2026-02-07 09:08:45.474---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP port updated: 21
+2026-02-07 09:08:45.474---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP user updated: int
+2026-02-07 09:08:45.474---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP password updated
+2026-02-07 09:08:45.474---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP file prefix updated: INTDYTH-sun-
+2026-02-07 09:08:45.474---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP file suffix updated: 08.txt
+2026-02-07 09:08:45.474---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP download directory updated: D:\QtPrj\debugpvf_tool\download_files\
+2026-02-07 09:08:45.474---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP scan hour updated: 8
+2026-02-07 09:08:45.474---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP scan minute updated: 0
+2026-02-07 09:08:45.474---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB host updated: 192.168.9.73
+2026-02-07 09:08:45.474---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB port updated: 3306
+2026-02-07 09:08:45.474---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB user updated: root
+2026-02-07 09:08:45.474---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB password updated
+2026-02-07 09:08:45.474---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB name updated: pvfforecast
+2026-02-07 09:08:45.474---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB connection name updated: http2sqltable
+2026-02-07 09:08:45.474---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP frequency updated: 60
+2026-02-07 09:08:45.474---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP store queue updated: 30
+2026-02-07 09:08:45.475---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP URL for NBQZTS updated: http://api1.com/nbqzt,http://api2.com/nbqzt
+2026-02-07 09:08:45.475---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP URL for weathers updated: http://api1.com/weather,http://api2.com/weather
+2026-02-07 09:08:45.475---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP URL for powers updated: http://api1.com/power,http://api2.com/power
+2026-02-07 09:08:45.475---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP URL for KJRls updated: http://api1.com/kjrl,http://api2.com/kjrl
+2026-02-07 09:08:45.475---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP station IDs updated: INT
+2026-02-07 09:08:45.475---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP measure NBQZTs updated: measure_nbqzt,front_measure_nbqzt
+2026-02-07 09:08:45.475---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP measure weathers updated: measure_weather,front_measure_weather
+2026-02-07 09:08:45.475---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP measure powers updated: measure_power_15,front_measure_power_15
+2026-02-07 09:08:45.475---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP measure KJRls updated: measure_kjrl,front_measure_kjrl
+2026-02-07 09:08:45.475---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP/HTTP configuration dialog initialized successfully
+2026-02-07 09:08:45.475---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_ftp_http_dlg
+2026-02-07 09:08:45.475---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = dispatch_upload_dlg
+2026-02-07 09:08:45.475---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = dispatch_upload_dlg
+2026-02-07 09:08:45.475---INFO--- fun: stop_dialog_operations --- --- step: stop_dispatch_operations --- variable: dialog = dispatch_upload_dlg
+2026-02-07 09:08:45.475---INFO--- fun: stop_dialog_operations --- --- step: cleanup_database_connection --- variable: dialog = dispatch_upload_dlg
+2026-02-07 09:08:45.500---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_ftp_http_dlg
+2026-02-07 09:08:45.500---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 16
+2026-02-07 09:08:45.500---INFO--- fun: create_config_ftp_http_dialog --- --- step: create_config_ftp_http_dialog --- variable: step = 1/1
+2026-02-07 09:08:45.504---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;setup_ui--;total_steps-5---current_step-1---;start_ui_setup---;config_ftp_http_dlg---;setup_ui---;step---;1/5---
+2026-02-07 09:08:45.504---INFO--- fun: setup_ui --- --- step: start_ui_setup --- variable: step = 1/5
+2026-02-07 09:08:45.504---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;setup_ui--;total_steps-5---current_step-2---;set_window_properties---;config_ftp_http_dlg---;setup_ui---;window_configured---;true---
+2026-02-07 09:08:45.504---INFO--- fun: setup_ui --- --- step: set_window_properties --- variable: window_configured = true
+2026-02-07 09:08:45.504---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;setup_ui--;total_steps-5---current_step-3---;initialize_auto_save_timer---;config_ftp_http_dlg---;setup_ui---;auto_save_timer_initialized---;true---
+2026-02-07 09:08:45.504---INFO--- fun: setup_ui --- --- step: initialize_auto_save_timer --- variable: auto_save_timer_initialized = true
+2026-02-07 09:08:45.504---INFO--- fun: append_log --- --- step: log_message --- variable: message = UI setup completed successfully
+2026-02-07 09:08:45.504---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;setup_ui--;total_steps-5---current_step-4---;ui_setup_complete---;config_ftp_http_dlg---;setup_ui---;setup_result---;success---
+2026-02-07 09:08:45.504---INFO--- fun: setup_ui --- --- step: ui_setup_complete --- variable: setup_result = success
+2026-02-07 09:08:45.504---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;setup_connections--;total_steps-6---current_step-1---;start_connection_setup---;config_ftp_http_dlg---;setup_connections---;step---;1/6---
+2026-02-07 09:08:45.504---INFO--- fun: setup_connections --- --- step: start_connection_setup --- variable: step = 1/6
+2026-02-07 09:08:45.504---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;setup_connections--;total_steps-6---current_step-2---;connect_config_buttons---;config_ftp_http_dlg---;setup_connections---;config_buttons_connected---;true---
+2026-02-07 09:08:45.504---INFO--- fun: setup_connections --- --- step: connect_config_buttons --- variable: config_buttons_connected = true
+2026-02-07 09:08:45.504---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;setup_connections--;total_steps-6---current_step-3---;setup_ftp_http_connections---;config_ftp_http_dlg---;setup_connections---;ftp_http_connections_setup---;true---
+2026-02-07 09:08:45.504---INFO--- fun: setup_connections --- --- step: setup_ftp_http_connections --- variable: ftp_http_connections_setup = true
+2026-02-07 09:08:45.504---INFO--- fun: append_log --- --- step: log_message --- variable: message = All signal-slot connections established successfully
+2026-02-07 09:08:45.504---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;setup_connections--;total_steps-6---current_step-4---;connections_complete---;config_ftp_http_dlg---;setup_connections---;setup_result---;success---
+2026-02-07 09:08:45.504---INFO--- fun: setup_connections --- --- step: connections_complete --- variable: setup_result = success
+2026-02-07 09:08:45.504---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;load_ftp_xml_config--;total_steps-6---current_step-1---;start_loading---;config_ftp_http_dlg---;load_ftp_config_from_xml---;config_path---;D:/QtPrj/debugpvf_tool/config_CSU/CSU_ftpdownloadfiles.config---
+2026-02-07 09:08:45.504---INFO--- fun: load_ftp_config_from_xml --- --- step: start_loading --- variable: config_path = D:/QtPrj/debugpvf_tool/config_CSU/CSU_ftpdownloadfiles.config
+2026-02-07 09:08:45.505---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP configuration loaded from XML successfully, 9 items loaded
+2026-02-07 09:08:45.505---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;load_ftp_xml_config--;total_steps-6---current_step-4---;load_successful---;config_ftp_http_dlg---;load_ftp_config_from_xml---;items_loaded---;9---
+2026-02-07 09:08:45.505---INFO--- fun: load_ftp_config_from_xml --- --- step: load_successful --- variable: items_loaded = 9
+2026-02-07 09:08:45.505---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;load_http_xml_config--;total_steps-6---current_step-1---;start_loading---;config_ftp_http_dlg---;load_http_config_from_xml---;config_path---;D:/QtPrj/debugpvf_tool/config_CSU/CSU_http2sqltable.config---
+2026-02-07 09:08:45.505---INFO--- fun: load_http_config_from_xml --- --- step: start_loading --- variable: config_path = D:/QtPrj/debugpvf_tool/config_CSU/CSU_http2sqltable.config
+2026-02-07 09:08:45.505---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP configuration loaded from XML successfully, 17 items loaded
+2026-02-07 09:08:45.505---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;load_http_xml_config--;total_steps-6---current_step-4---;load_successful---;config_ftp_http_dlg---;load_http_config_from_xml---;items_loaded---;17---
+2026-02-07 09:08:45.505---INFO--- fun: load_http_config_from_xml --- --- step: load_successful --- variable: items_loaded = 17
+2026-02-07 09:08:45.505---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;load_json_config--;total_steps-5---current_step-1---;start_loading---;config_ftp_http_dlg---;load_config---;config_path---;D:/QtPrj/debugpvf_tool/config/config_ftp_http_config.json---
+2026-02-07 09:08:45.505---INFO--- fun: load_config --- --- step: start_loading --- variable: config_path = D:/QtPrj/debugpvf_tool/config/config_ftp_http_config.json
+2026-02-07 09:08:45.505---INFO--- fun: append_log --- --- step: log_message --- variable: message = Configuration loaded from JSON successfully
+2026-02-07 09:08:45.505---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:45;load_json_config--;total_steps-5---current_step-4---;load_successful---;config_ftp_http_dlg---;load_config---;load_result---;success---
+2026-02-07 09:08:45.505---INFO--- fun: load_config --- --- step: load_successful --- variable: load_result = success
+2026-02-07 09:08:45.505---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP server updated: 192.168.9.58
+2026-02-07 09:08:45.505---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP port updated: 21
+2026-02-07 09:08:45.505---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP user updated: int
+2026-02-07 09:08:45.505---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP password updated
+2026-02-07 09:08:45.505---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP file prefix updated: INTDYTH-sun-
+2026-02-07 09:08:45.505---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP file suffix updated: 08.txt
+2026-02-07 09:08:45.505---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP download directory updated: D:\QtPrj\debugpvf_tool\download_files\
+2026-02-07 09:08:45.505---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP scan hour updated: 8
+2026-02-07 09:08:45.505---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP scan minute updated: 0
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB host updated: 192.168.9.73
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB port updated: 3306
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB user updated: root
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB password updated
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB name updated: pvfforecast
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB connection name updated: http2sqltable
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP frequency updated: 60
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP store queue updated: 30
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP URL for NBQZTS updated: http://api1.com/nbqzt,http://api2.com/nbqzt
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP URL for weathers updated: http://api1.com/weather,http://api2.com/weather
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP URL for powers updated: http://api1.com/power,http://api2.com/power
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP URL for KJRls updated: http://api1.com/kjrl,http://api2.com/kjrl
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP station IDs updated: INT
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP measure NBQZTs updated: measure_nbqzt,front_measure_nbqzt
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP measure weathers updated: measure_weather,front_measure_weather
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP measure powers updated: measure_power_15,front_measure_power_15
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP measure KJRls updated: measure_kjrl,front_measure_kjrl
+2026-02-07 09:08:45.506---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP/HTTP configuration dialog initialized successfully
+2026-02-07 09:08:45.506---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_ftp_http_dlg
+2026-02-07 09:08:45.506---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = config_ftp_http_dlg
+2026-02-07 09:08:45.506---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = config_ftp_http_dlg
+2026-02-07 09:08:45.506---INFO--- fun: stop_dialog_operations --- --- step: stop_generic_operations --- variable: dialog = config_ftp_http_dlg
+2026-02-07 09:08:45.506---INFO--- fun: stop_dialog_operations --- --- step: stop_timer --- variable: timer_object = 1523051568
+2026-02-07 09:08:45.521---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_ftp_http_dlg
+2026-02-07 09:08:47.507---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:47;save_json_config--;total_steps-5---current_step-1---;start_saving---;config_ftp_http_dlg---;save_config---;config_path---;D:/QtPrj/debugpvf_tool/config/config_ftp_http_config.json---
+2026-02-07 09:08:47.507---INFO--- fun: save_config --- --- step: start_saving --- variable: config_path = D:/QtPrj/debugpvf_tool/config/config_ftp_http_config.json
+2026-02-07 09:08:47.509---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:47;save_ftp_xml_config--;total_steps-6---current_step-1---;start_saving---;config_ftp_http_dlg---;save_ftp_config_to_xml---;config_path---;D:/QtPrj/debugpvf_tool/config_CSU/CSU_ftpdownloadfiles.config---
+2026-02-07 09:08:47.509---INFO--- fun: save_ftp_config_to_xml --- --- step: start_saving --- variable: config_path = D:/QtPrj/debugpvf_tool/config_CSU/CSU_ftpdownloadfiles.config
+2026-02-07 09:08:47.513---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP configuration saved to XML successfully
+2026-02-07 09:08:47.514---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:47;save_ftp_xml_config--;total_steps-6---current_step-3---;save_successful---;config_ftp_http_dlg---;save_ftp_config_to_xml---;save_result---;success---
+2026-02-07 09:08:47.514---INFO--- fun: save_ftp_config_to_xml --- --- step: save_successful --- variable: save_result = success
+2026-02-07 09:08:47.514---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:47;save_http_xml_config--;total_steps-6---current_step-1---;start_saving---;config_ftp_http_dlg---;save_http_config_to_xml---;config_path---;D:/QtPrj/debugpvf_tool/config_CSU/CSU_http2sqltable.config---
+2026-02-07 09:08:47.514---INFO--- fun: save_http_config_to_xml --- --- step: start_saving --- variable: config_path = D:/QtPrj/debugpvf_tool/config_CSU/CSU_http2sqltable.config
+2026-02-07 09:08:47.516---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP configuration saved to XML successfully
+2026-02-07 09:08:47.516---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:47;save_http_xml_config--;total_steps-6---current_step-3---;save_successful---;config_ftp_http_dlg---;save_http_config_to_xml---;save_result---;success---
+2026-02-07 09:08:47.516---INFO--- fun: save_http_config_to_xml --- --- step: save_successful --- variable: save_result = success
+2026-02-07 09:08:47.516---INFO--- fun: append_log --- --- step: log_message --- variable: message = Configuration saved successfully to JSON and XML files
+2026-02-07 09:08:47.516---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:08:47;save_json_config--;total_steps-5---current_step-3---;save_successful---;config_ftp_http_dlg---;save_config---;save_result---;success---
+2026-02-07 09:08:47.516---INFO--- fun: save_config --- --- step: save_successful --- variable: save_result = success
+2026-02-07 09:08:58.732---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 15
+2026-02-07 09:08:58.733---INFO--- fun: create_config_sys_dialog --- --- step: create_config_sys_dialog --- variable: step = 1/1
+2026-02-07 09:08:58.735---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_sys_dlg
+2026-02-07 09:08:58.735---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = config_ftp_http_dlg
+2026-02-07 09:08:58.735---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = config_ftp_http_dlg
+2026-02-07 09:08:58.735---INFO--- fun: stop_dialog_operations --- --- step: stop_generic_operations --- variable: dialog = config_ftp_http_dlg
+2026-02-07 09:08:58.735---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:08:58.735---INFO--- fun: show_dialog --- --- step: inject_database_manager --- variable: dialog = config_sys_dlg
+2026-02-07 09:08:58.741---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_sys_dlg
+2026-02-07 09:08:58.741---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 15
+2026-02-07 09:08:58.741---INFO--- fun: create_config_sys_dialog --- --- step: create_config_sys_dialog --- variable: step = 1/1
+2026-02-07 09:08:58.743---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_sys_dlg
+2026-02-07 09:08:58.743---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = config_sys_dlg
+2026-02-07 09:08:58.743---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = config_sys_dlg
+2026-02-07 09:08:58.743---INFO--- fun: stop_dialog_operations --- --- step: stop_config_sys_operations --- variable: dialog = config_sys_dlg
+2026-02-07 09:08:58.743---INFO--- fun: stop_dialog_operations --- --- step: cleanup_database_connection --- variable: dialog = config_sys_dlg
+2026-02-07 09:08:58.743---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:08:58.743---INFO--- fun: show_dialog --- --- step: inject_database_manager --- variable: dialog = config_sys_dlg
+2026-02-07 09:08:58.745---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_sys_dlg
+2026-02-07 09:09:00.770---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 16
+2026-02-07 09:09:00.770---INFO--- fun: create_config_ftp_http_dialog --- --- step: create_config_ftp_http_dialog --- variable: step = 1/1
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;setup_ui--;total_steps-5---current_step-1---;start_ui_setup---;config_ftp_http_dlg---;setup_ui---;step---;1/5---
+2026-02-07 09:09:00.778---INFO--- fun: setup_ui --- --- step: start_ui_setup --- variable: step = 1/5
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;setup_ui--;total_steps-5---current_step-2---;set_window_properties---;config_ftp_http_dlg---;setup_ui---;window_configured---;true---
+2026-02-07 09:09:00.778---INFO--- fun: setup_ui --- --- step: set_window_properties --- variable: window_configured = true
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;setup_ui--;total_steps-5---current_step-3---;initialize_auto_save_timer---;config_ftp_http_dlg---;setup_ui---;auto_save_timer_initialized---;true---
+2026-02-07 09:09:00.778---INFO--- fun: setup_ui --- --- step: initialize_auto_save_timer --- variable: auto_save_timer_initialized = true
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = UI setup completed successfully
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;setup_ui--;total_steps-5---current_step-4---;ui_setup_complete---;config_ftp_http_dlg---;setup_ui---;setup_result---;success---
+2026-02-07 09:09:00.778---INFO--- fun: setup_ui --- --- step: ui_setup_complete --- variable: setup_result = success
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;setup_connections--;total_steps-6---current_step-1---;start_connection_setup---;config_ftp_http_dlg---;setup_connections---;step---;1/6---
+2026-02-07 09:09:00.778---INFO--- fun: setup_connections --- --- step: start_connection_setup --- variable: step = 1/6
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;setup_connections--;total_steps-6---current_step-2---;connect_config_buttons---;config_ftp_http_dlg---;setup_connections---;config_buttons_connected---;true---
+2026-02-07 09:09:00.778---INFO--- fun: setup_connections --- --- step: connect_config_buttons --- variable: config_buttons_connected = true
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;setup_connections--;total_steps-6---current_step-3---;setup_ftp_http_connections---;config_ftp_http_dlg---;setup_connections---;ftp_http_connections_setup---;true---
+2026-02-07 09:09:00.778---INFO--- fun: setup_connections --- --- step: setup_ftp_http_connections --- variable: ftp_http_connections_setup = true
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = All signal-slot connections established successfully
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;setup_connections--;total_steps-6---current_step-4---;connections_complete---;config_ftp_http_dlg---;setup_connections---;setup_result---;success---
+2026-02-07 09:09:00.778---INFO--- fun: setup_connections --- --- step: connections_complete --- variable: setup_result = success
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;load_ftp_xml_config--;total_steps-6---current_step-1---;start_loading---;config_ftp_http_dlg---;load_ftp_config_from_xml---;config_path---;D:/QtPrj/debugpvf_tool/config_CSU/CSU_ftpdownloadfiles.config---
+2026-02-07 09:09:00.778---INFO--- fun: load_ftp_config_from_xml --- --- step: start_loading --- variable: config_path = D:/QtPrj/debugpvf_tool/config_CSU/CSU_ftpdownloadfiles.config
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP configuration loaded from XML successfully, 9 items loaded
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;load_ftp_xml_config--;total_steps-6---current_step-4---;load_successful---;config_ftp_http_dlg---;load_ftp_config_from_xml---;items_loaded---;9---
+2026-02-07 09:09:00.778---INFO--- fun: load_ftp_config_from_xml --- --- step: load_successful --- variable: items_loaded = 9
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;load_http_xml_config--;total_steps-6---current_step-1---;start_loading---;config_ftp_http_dlg---;load_http_config_from_xml---;config_path---;D:/QtPrj/debugpvf_tool/config_CSU/CSU_http2sqltable.config---
+2026-02-07 09:09:00.778---INFO--- fun: load_http_config_from_xml --- --- step: start_loading --- variable: config_path = D:/QtPrj/debugpvf_tool/config_CSU/CSU_http2sqltable.config
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP configuration loaded from XML successfully, 17 items loaded
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;load_http_xml_config--;total_steps-6---current_step-4---;load_successful---;config_ftp_http_dlg---;load_http_config_from_xml---;items_loaded---;17---
+2026-02-07 09:09:00.778---INFO--- fun: load_http_config_from_xml --- --- step: load_successful --- variable: items_loaded = 17
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;load_json_config--;total_steps-5---current_step-1---;start_loading---;config_ftp_http_dlg---;load_config---;config_path---;D:/QtPrj/debugpvf_tool/config/config_ftp_http_config.json---
+2026-02-07 09:09:00.778---INFO--- fun: load_config --- --- step: start_loading --- variable: config_path = D:/QtPrj/debugpvf_tool/config/config_ftp_http_config.json
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = Configuration loaded from JSON successfully
+2026-02-07 09:09:00.778---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;load_json_config--;total_steps-5---current_step-4---;load_successful---;config_ftp_http_dlg---;load_config---;load_result---;success---
+2026-02-07 09:09:00.778---INFO--- fun: load_config --- --- step: load_successful --- variable: load_result = success
+2026-02-07 09:09:00.779---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP server updated: 192.168.9.58
+2026-02-07 09:09:00.779---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP port updated: 21
+2026-02-07 09:09:00.779---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP user updated: int
+2026-02-07 09:09:00.779---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP password updated
+2026-02-07 09:09:00.779---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP file prefix updated: INTDYTH-sun-
+2026-02-07 09:09:00.779---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP file suffix updated: 08.txt
+2026-02-07 09:09:00.779---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP download directory updated: D:\QtPrj\debugpvf_tool\download_files\
+2026-02-07 09:09:00.779---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP scan hour updated: 8
+2026-02-07 09:09:00.779---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP scan minute updated: 0
+2026-02-07 09:09:00.779---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB host updated: 192.168.9.73
+2026-02-07 09:09:00.779---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB port updated: 3306
+2026-02-07 09:09:00.779---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB user updated: root
+2026-02-07 09:09:00.779---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB password updated
+2026-02-07 09:09:00.780---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB name updated: pvfforecast
+2026-02-07 09:09:00.780---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB connection name updated: http2sqltable
+2026-02-07 09:09:00.780---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP frequency updated: 60
+2026-02-07 09:09:00.780---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP store queue updated: 30
+2026-02-07 09:09:00.780---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP URL for NBQZTS updated: http://api1.com/nbqzt,http://api2.com/nbqzt
+2026-02-07 09:09:00.780---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP URL for weathers updated: http://api1.com/weather,http://api2.com/weather
+2026-02-07 09:09:00.780---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP URL for powers updated: http://api1.com/power,http://api2.com/power
+2026-02-07 09:09:00.780---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP URL for KJRls updated: http://api1.com/kjrl,http://api2.com/kjrl
+2026-02-07 09:09:00.780---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP station IDs updated: INT
+2026-02-07 09:09:00.780---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP measure NBQZTs updated: measure_nbqzt,front_measure_nbqzt
+2026-02-07 09:09:00.780---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP measure weathers updated: measure_weather,front_measure_weather
+2026-02-07 09:09:00.780---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP measure powers updated: measure_power_15,front_measure_power_15
+2026-02-07 09:09:00.780---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP measure KJRls updated: measure_kjrl,front_measure_kjrl
+2026-02-07 09:09:00.780---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP/HTTP configuration dialog initialized successfully
+2026-02-07 09:09:00.780---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_ftp_http_dlg
+2026-02-07 09:09:00.780---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = config_sys_dlg
+2026-02-07 09:09:00.780---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = config_sys_dlg
+2026-02-07 09:09:00.780---INFO--- fun: stop_dialog_operations --- --- step: stop_config_sys_operations --- variable: dialog = config_sys_dlg
+2026-02-07 09:09:00.780---INFO--- fun: stop_dialog_operations --- --- step: cleanup_database_connection --- variable: dialog = config_sys_dlg
+2026-02-07 09:09:00.796---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_ftp_http_dlg
+2026-02-07 09:09:00.796---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 16
+2026-02-07 09:09:00.796---INFO--- fun: create_config_ftp_http_dialog --- --- step: create_config_ftp_http_dialog --- variable: step = 1/1
+2026-02-07 09:09:00.801---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;setup_ui--;total_steps-5---current_step-1---;start_ui_setup---;config_ftp_http_dlg---;setup_ui---;step---;1/5---
+2026-02-07 09:09:00.801---INFO--- fun: setup_ui --- --- step: start_ui_setup --- variable: step = 1/5
+2026-02-07 09:09:00.801---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;setup_ui--;total_steps-5---current_step-2---;set_window_properties---;config_ftp_http_dlg---;setup_ui---;window_configured---;true---
+2026-02-07 09:09:00.801---INFO--- fun: setup_ui --- --- step: set_window_properties --- variable: window_configured = true
+2026-02-07 09:09:00.801---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;setup_ui--;total_steps-5---current_step-3---;initialize_auto_save_timer---;config_ftp_http_dlg---;setup_ui---;auto_save_timer_initialized---;true---
+2026-02-07 09:09:00.801---INFO--- fun: setup_ui --- --- step: initialize_auto_save_timer --- variable: auto_save_timer_initialized = true
+2026-02-07 09:09:00.801---INFO--- fun: append_log --- --- step: log_message --- variable: message = UI setup completed successfully
+2026-02-07 09:09:00.801---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;setup_ui--;total_steps-5---current_step-4---;ui_setup_complete---;config_ftp_http_dlg---;setup_ui---;setup_result---;success---
+2026-02-07 09:09:00.801---INFO--- fun: setup_ui --- --- step: ui_setup_complete --- variable: setup_result = success
+2026-02-07 09:09:00.801---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;setup_connections--;total_steps-6---current_step-1---;start_connection_setup---;config_ftp_http_dlg---;setup_connections---;step---;1/6---
+2026-02-07 09:09:00.801---INFO--- fun: setup_connections --- --- step: start_connection_setup --- variable: step = 1/6
+2026-02-07 09:09:00.801---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;setup_connections--;total_steps-6---current_step-2---;connect_config_buttons---;config_ftp_http_dlg---;setup_connections---;config_buttons_connected---;true---
+2026-02-07 09:09:00.801---INFO--- fun: setup_connections --- --- step: connect_config_buttons --- variable: config_buttons_connected = true
+2026-02-07 09:09:00.801---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;setup_connections--;total_steps-6---current_step-3---;setup_ftp_http_connections---;config_ftp_http_dlg---;setup_connections---;ftp_http_connections_setup---;true---
+2026-02-07 09:09:00.801---INFO--- fun: setup_connections --- --- step: setup_ftp_http_connections --- variable: ftp_http_connections_setup = true
+2026-02-07 09:09:00.801---INFO--- fun: append_log --- --- step: log_message --- variable: message = All signal-slot connections established successfully
+2026-02-07 09:09:00.801---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;setup_connections--;total_steps-6---current_step-4---;connections_complete---;config_ftp_http_dlg---;setup_connections---;setup_result---;success---
+2026-02-07 09:09:00.801---INFO--- fun: setup_connections --- --- step: connections_complete --- variable: setup_result = success
+2026-02-07 09:09:00.801---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;load_ftp_xml_config--;total_steps-6---current_step-1---;start_loading---;config_ftp_http_dlg---;load_ftp_config_from_xml---;config_path---;D:/QtPrj/debugpvf_tool/config_CSU/CSU_ftpdownloadfiles.config---
+2026-02-07 09:09:00.801---INFO--- fun: load_ftp_config_from_xml --- --- step: start_loading --- variable: config_path = D:/QtPrj/debugpvf_tool/config_CSU/CSU_ftpdownloadfiles.config
+2026-02-07 09:09:00.802---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP configuration loaded from XML successfully, 9 items loaded
+2026-02-07 09:09:00.802---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;load_ftp_xml_config--;total_steps-6---current_step-4---;load_successful---;config_ftp_http_dlg---;load_ftp_config_from_xml---;items_loaded---;9---
+2026-02-07 09:09:00.802---INFO--- fun: load_ftp_config_from_xml --- --- step: load_successful --- variable: items_loaded = 9
+2026-02-07 09:09:00.802---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;load_http_xml_config--;total_steps-6---current_step-1---;start_loading---;config_ftp_http_dlg---;load_http_config_from_xml---;config_path---;D:/QtPrj/debugpvf_tool/config_CSU/CSU_http2sqltable.config---
+2026-02-07 09:09:00.802---INFO--- fun: load_http_config_from_xml --- --- step: start_loading --- variable: config_path = D:/QtPrj/debugpvf_tool/config_CSU/CSU_http2sqltable.config
+2026-02-07 09:09:00.802---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP configuration loaded from XML successfully, 17 items loaded
+2026-02-07 09:09:00.802---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;load_http_xml_config--;total_steps-6---current_step-4---;load_successful---;config_ftp_http_dlg---;load_http_config_from_xml---;items_loaded---;17---
+2026-02-07 09:09:00.802---INFO--- fun: load_http_config_from_xml --- --- step: load_successful --- variable: items_loaded = 17
+2026-02-07 09:09:00.802---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;load_json_config--;total_steps-5---current_step-1---;start_loading---;config_ftp_http_dlg---;load_config---;config_path---;D:/QtPrj/debugpvf_tool/config/config_ftp_http_config.json---
+2026-02-07 09:09:00.802---INFO--- fun: load_config --- --- step: start_loading --- variable: config_path = D:/QtPrj/debugpvf_tool/config/config_ftp_http_config.json
+2026-02-07 09:09:00.802---INFO--- fun: append_log --- --- step: log_message --- variable: message = Configuration loaded from JSON successfully
+2026-02-07 09:09:00.802---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:00;load_json_config--;total_steps-5---current_step-4---;load_successful---;config_ftp_http_dlg---;load_config---;load_result---;success---
+2026-02-07 09:09:00.802---INFO--- fun: load_config --- --- step: load_successful --- variable: load_result = success
+2026-02-07 09:09:00.802---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP server updated: 192.168.9.58
+2026-02-07 09:09:00.802---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP port updated: 21
+2026-02-07 09:09:00.802---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP user updated: int
+2026-02-07 09:09:00.802---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP password updated
+2026-02-07 09:09:00.802---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP file prefix updated: INTDYTH-sun-
+2026-02-07 09:09:00.802---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP file suffix updated: 08.txt
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP download directory updated: D:\QtPrj\debugpvf_tool\download_files\
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP scan hour updated: 8
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP scan minute updated: 0
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB host updated: 192.168.9.73
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB port updated: 3306
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB user updated: root
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB password updated
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB name updated: pvfforecast
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP DB connection name updated: http2sqltable
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP frequency updated: 60
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP store queue updated: 30
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP URL for NBQZTS updated: http://api1.com/nbqzt,http://api2.com/nbqzt
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP URL for weathers updated: http://api1.com/weather,http://api2.com/weather
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP URL for powers updated: http://api1.com/power,http://api2.com/power
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP URL for KJRls updated: http://api1.com/kjrl,http://api2.com/kjrl
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP station IDs updated: INT
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP measure NBQZTs updated: measure_nbqzt,front_measure_nbqzt
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP measure weathers updated: measure_weather,front_measure_weather
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP measure powers updated: measure_power_15,front_measure_power_15
+2026-02-07 09:09:00.803---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP measure KJRls updated: measure_kjrl,front_measure_kjrl
+2026-02-07 09:09:00.804---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP/HTTP configuration dialog initialized successfully
+2026-02-07 09:09:00.804---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_ftp_http_dlg
+2026-02-07 09:09:00.804---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = config_ftp_http_dlg
+2026-02-07 09:09:00.804---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = config_ftp_http_dlg
+2026-02-07 09:09:00.804---INFO--- fun: stop_dialog_operations --- --- step: stop_generic_operations --- variable: dialog = config_ftp_http_dlg
+2026-02-07 09:09:00.804---INFO--- fun: stop_dialog_operations --- --- step: stop_timer --- variable: timer_object = 1524889872
+2026-02-07 09:09:00.818---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_ftp_http_dlg
+2026-02-07 09:09:02.807---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:02;save_json_config--;total_steps-5---current_step-1---;start_saving---;config_ftp_http_dlg---;save_config---;config_path---;D:/QtPrj/debugpvf_tool/config/config_ftp_http_config.json---
+2026-02-07 09:09:02.807---INFO--- fun: save_config --- --- step: start_saving --- variable: config_path = D:/QtPrj/debugpvf_tool/config/config_ftp_http_config.json
+2026-02-07 09:09:02.809---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:02;save_ftp_xml_config--;total_steps-6---current_step-1---;start_saving---;config_ftp_http_dlg---;save_ftp_config_to_xml---;config_path---;D:/QtPrj/debugpvf_tool/config_CSU/CSU_ftpdownloadfiles.config---
+2026-02-07 09:09:02.809---INFO--- fun: save_ftp_config_to_xml --- --- step: start_saving --- variable: config_path = D:/QtPrj/debugpvf_tool/config_CSU/CSU_ftpdownloadfiles.config
+2026-02-07 09:09:02.812---INFO--- fun: append_log --- --- step: log_message --- variable: message = FTP configuration saved to XML successfully
+2026-02-07 09:09:02.812---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:02;save_ftp_xml_config--;total_steps-6---current_step-3---;save_successful---;config_ftp_http_dlg---;save_ftp_config_to_xml---;save_result---;success---
+2026-02-07 09:09:02.812---INFO--- fun: save_ftp_config_to_xml --- --- step: save_successful --- variable: save_result = success
+2026-02-07 09:09:02.813---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:02;save_http_xml_config--;total_steps-6---current_step-1---;start_saving---;config_ftp_http_dlg---;save_http_config_to_xml---;config_path---;D:/QtPrj/debugpvf_tool/config_CSU/CSU_http2sqltable.config---
+2026-02-07 09:09:02.813---INFO--- fun: save_http_config_to_xml --- --- step: start_saving --- variable: config_path = D:/QtPrj/debugpvf_tool/config_CSU/CSU_http2sqltable.config
+2026-02-07 09:09:02.814---INFO--- fun: append_log --- --- step: log_message --- variable: message = HTTP configuration saved to XML successfully
+2026-02-07 09:09:02.814---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:02;save_http_xml_config--;total_steps-6---current_step-3---;save_successful---;config_ftp_http_dlg---;save_http_config_to_xml---;save_result---;success---
+2026-02-07 09:09:02.814---INFO--- fun: save_http_config_to_xml --- --- step: save_successful --- variable: save_result = success
+2026-02-07 09:09:02.814---INFO--- fun: append_log --- --- step: log_message --- variable: message = Configuration saved successfully to JSON and XML files
+2026-02-07 09:09:02.814---INFO--- fun: append_log --- --- step: log_message --- variable: message = 2026-02-07 09:09:02;save_json_config--;total_steps-5---current_step-3---;save_successful---;config_ftp_http_dlg---;save_config---;save_result---;success---
+2026-02-07 09:09:02.814---INFO--- fun: save_config --- --- step: save_successful --- variable: save_result = success
+2026-02-07 09:10:43.527---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 15
+2026-02-07 09:10:43.527---INFO--- fun: create_config_sys_dialog --- --- step: create_config_sys_dialog --- variable: step = 1/1
+2026-02-07 09:10:43.529---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_sys_dlg
+2026-02-07 09:10:43.529---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = config_ftp_http_dlg
+2026-02-07 09:10:43.529---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = config_ftp_http_dlg
+2026-02-07 09:10:43.529---INFO--- fun: stop_dialog_operations --- --- step: stop_generic_operations --- variable: dialog = config_ftp_http_dlg
+2026-02-07 09:10:43.529---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:10:43.529---INFO--- fun: show_dialog --- --- step: inject_database_manager --- variable: dialog = config_sys_dlg
+2026-02-07 09:10:43.532---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_sys_dlg
+2026-02-07 09:10:43.532---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 15
+2026-02-07 09:10:43.532---INFO--- fun: create_config_sys_dialog --- --- step: create_config_sys_dialog --- variable: step = 1/1
+2026-02-07 09:10:43.534---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_sys_dlg
+2026-02-07 09:10:43.534---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = config_sys_dlg
+2026-02-07 09:10:43.534---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = config_sys_dlg
+2026-02-07 09:10:43.534---INFO--- fun: stop_dialog_operations --- --- step: stop_config_sys_operations --- variable: dialog = config_sys_dlg
+2026-02-07 09:10:43.534---INFO--- fun: stop_dialog_operations --- --- step: cleanup_database_connection --- variable: dialog = config_sys_dlg
+2026-02-07 09:10:43.534---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:10:43.534---INFO--- fun: show_dialog --- --- step: inject_database_manager --- variable: dialog = config_sys_dlg
+2026-02-07 09:10:43.536---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_sys_dlg
+2026-02-07 09:12:48.892---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 17
+2026-02-07 09:12:48.892---INFO--- fun: create_config_scheduler_dialog --- --- step: create_config_scheduler_dialog --- variable: step = 1/1
+2026-02-07 09:12:48.903---INFO--- fun: UI Setup --- --- step: User interface setup completed
+2026-02-07 09:12:48.903---INFO--- fun: Connections Setup --- --- step: Signal-slot connections established
+2026-02-07 09:12:48.903---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.903---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.903---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.903---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.903---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.904---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.904---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.904---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.904---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.904---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.904---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.904---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.904---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.904---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.904---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.904---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.904---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.905---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.906---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.906---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.906---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.906---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.906---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.906---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.906---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.906---INFO--- fun: XML Load --- --- step: XML configuration file loaded successfully, 76 items parsed
+2026-02-07 09:12:48.906---INFO--- fun: JSON Load --- --- step: UI configuration loaded successfully
+2026-02-07 09:12:48.907---INFO--- fun: Dialog Initialized --- --- step: Configuration dialog created successfully
+2026-02-07 09:12:48.907---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_scheduler_dlg
+2026-02-07 09:12:48.907---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = config_sys_dlg
+2026-02-07 09:12:48.907---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = config_sys_dlg
+2026-02-07 09:12:48.907---INFO--- fun: stop_dialog_operations --- --- step: stop_config_sys_operations --- variable: dialog = config_sys_dlg
+2026-02-07 09:12:48.907---INFO--- fun: stop_dialog_operations --- --- step: cleanup_database_connection --- variable: dialog = config_sys_dlg
+2026-02-07 09:12:48.932---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_scheduler_dlg
+2026-02-07 09:12:48.932---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 17
+2026-02-07 09:12:48.932---INFO--- fun: create_config_scheduler_dialog --- --- step: create_config_scheduler_dialog --- variable: step = 1/1
+2026-02-07 09:12:48.941---INFO--- fun: UI Setup --- --- step: User interface setup completed
+2026-02-07 09:12:48.941---INFO--- fun: Connections Setup --- --- step: Signal-slot connections established
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.942---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: Config Changed --- --- step: Configuration has been modified
+2026-02-07 09:12:48.943---INFO--- fun: XML Load --- --- step: XML configuration file loaded successfully, 76 items parsed
+2026-02-07 09:12:48.943---INFO--- fun: JSON Load --- --- step: UI configuration loaded successfully
+2026-02-07 09:12:48.943---INFO--- fun: Dialog Initialized --- --- step: Configuration dialog created successfully
+2026-02-07 09:12:48.944---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = config_scheduler_dlg
+2026-02-07 09:12:48.944---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = config_scheduler_dlg
+2026-02-07 09:12:48.944---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = config_scheduler_dlg
+2026-02-07 09:12:48.944---INFO--- fun: stop_dialog_operations --- --- step: stop_generic_operations --- variable: dialog = config_scheduler_dlg
+2026-02-07 09:12:48.971---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = config_scheduler_dlg
+2026-02-07 09:14:24.459---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 11
+2026-02-07 09:14:24.459---INFO--- fun: create_pvfsim_configandexe_dialog --- --- step: create_pvfsim_configandexe_dialog --- variable: step = 1/1
+2026-02-07 09:14:24.481---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = pvfsim_configandexe_dlg
+2026-02-07 09:14:24.481---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = config_scheduler_dlg
+2026-02-07 09:14:24.481---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = config_scheduler_dlg
+2026-02-07 09:14:24.481---INFO--- fun: stop_dialog_operations --- --- step: stop_generic_operations --- variable: dialog = config_scheduler_dlg
+2026-02-07 09:14:24.482---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:24.482---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:25.645---INFO--- fun:  --- --- step:  --- variable: 已加载 10 个场景模板 = 
+2026-02-07 09:14:25.646---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:25.681---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:25.833---INFO--- fun:  --- --- step:  --- variable: 已加载 5 个场景参数 = 
+2026-02-07 09:14:25.838---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.054---INFO--- fun:  --- --- step:  --- variable: 已加载上次保存的场景参数 = 
+2026-02-07 09:14:26.054---INFO--- fun:  --- --- step:  --- variable: 已选择场景: 01：晴朗天气标准运行 [SCENE_01] = 
+2026-02-07 09:14:26.054---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.253---INFO--- fun:  --- --- step:  --- variable: 加载事件类型完成，共 39 个事件类型 = 
+2026-02-07 09:14:26.253---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.304---INFO--- fun:  --- --- step:  --- variable: 加载事件参数完成，共 36 个参数 = 
+2026-02-07 09:14:26.305---INFO--- fun:  --- --- step:  --- variable: 数据库初始化完成 = 
+2026-02-07 09:14:26.305---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.307---INFO--- fun:  --- --- step:  --- variable: 已加载 10 个场景模板 = 
+2026-02-07 09:14:26.307---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.308---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.310---INFO--- fun:  --- --- step:  --- variable: 已加载 5 个场景参数 = 
+2026-02-07 09:14:26.312---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.313---INFO--- fun:  --- --- step:  --- variable: 已加载上次保存的场景参数 = 
+2026-02-07 09:14:26.313---INFO--- fun:  --- --- step:  --- variable: 已选择场景: 01：晴朗天气标准运行 [SCENE_01] = 
+2026-02-07 09:14:26.313---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.314---INFO--- fun:  --- --- step:  --- variable: 加载事件类型完成，共 39 个事件类型 = 
+2026-02-07 09:14:26.314---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.317---INFO--- fun:  --- --- step:  --- variable: 加载事件参数完成，共 36 个参数 = 
+2026-02-07 09:14:26.318---INFO--- fun:  --- --- step:  --- variable: 数据库管理器已注入并初始化 = 
+2026-02-07 09:14:26.318---INFO--- fun: show_dialog --- --- step: inject_database_manager --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.400---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.400---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 11
+2026-02-07 09:14:26.400---INFO--- fun: create_pvfsim_configandexe_dialog --- --- step: create_pvfsim_configandexe_dialog --- variable: step = 1/1
+2026-02-07 09:14:26.414---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.414---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.414---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.414---INFO--- fun: stop_dialog_operations --- --- step: stop_generic_operations --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.414---INFO--- fun: stop_dialog_operations --- --- step: cleanup_database_connection --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.414---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.414---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.415---INFO--- fun:  --- --- step:  --- variable: 已加载 10 个场景模板 = 
+2026-02-07 09:14:26.415---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.416---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.417---INFO--- fun:  --- --- step:  --- variable: 已加载 5 个场景参数 = 
+2026-02-07 09:14:26.418---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.419---INFO--- fun:  --- --- step:  --- variable: 已加载上次保存的场景参数 = 
+2026-02-07 09:14:26.419---INFO--- fun:  --- --- step:  --- variable: 已选择场景: 01：晴朗天气标准运行 [SCENE_01] = 
+2026-02-07 09:14:26.419---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.420---INFO--- fun:  --- --- step:  --- variable: 加载事件类型完成，共 39 个事件类型 = 
+2026-02-07 09:14:26.420---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.423---INFO--- fun:  --- --- step:  --- variable: 加载事件参数完成，共 36 个参数 = 
+2026-02-07 09:14:26.424---INFO--- fun:  --- --- step:  --- variable: 数据库初始化完成 = 
+2026-02-07 09:14:26.424---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.424---INFO--- fun:  --- --- step:  --- variable: 已加载 10 个场景模板 = 
+2026-02-07 09:14:26.424---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.425---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.426---INFO--- fun:  --- --- step:  --- variable: 已加载 5 个场景参数 = 
+2026-02-07 09:14:26.427---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.428---INFO--- fun:  --- --- step:  --- variable: 已加载上次保存的场景参数 = 
+2026-02-07 09:14:26.428---INFO--- fun:  --- --- step:  --- variable: 已选择场景: 01：晴朗天气标准运行 [SCENE_01] = 
+2026-02-07 09:14:26.428---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.429---INFO--- fun:  --- --- step:  --- variable: 加载事件类型完成，共 39 个事件类型 = 
+2026-02-07 09:14:26.429---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.432---INFO--- fun:  --- --- step:  --- variable: 加载事件参数完成，共 36 个参数 = 
+2026-02-07 09:14:26.432---INFO--- fun:  --- --- step:  --- variable: 数据库管理器已注入并初始化 = 
+2026-02-07 09:14:26.432---INFO--- fun: show_dialog --- --- step: inject_database_manager --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.482---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.588---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 11
+2026-02-07 09:14:26.588---INFO--- fun: create_pvfsim_configandexe_dialog --- --- step: create_pvfsim_configandexe_dialog --- variable: step = 1/1
+2026-02-07 09:14:26.602---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.602---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.602---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.602---INFO--- fun: stop_dialog_operations --- --- step: stop_generic_operations --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.602---INFO--- fun: stop_dialog_operations --- --- step: cleanup_database_connection --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.602---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.602---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.603---INFO--- fun:  --- --- step:  --- variable: 已加载 10 个场景模板 = 
+2026-02-07 09:14:26.603---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.604---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.604---INFO--- fun:  --- --- step:  --- variable: 已加载 5 个场景参数 = 
+2026-02-07 09:14:26.606---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.607---INFO--- fun:  --- --- step:  --- variable: 已加载上次保存的场景参数 = 
+2026-02-07 09:14:26.607---INFO--- fun:  --- --- step:  --- variable: 已选择场景: 01：晴朗天气标准运行 [SCENE_01] = 
+2026-02-07 09:14:26.607---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.608---INFO--- fun:  --- --- step:  --- variable: 加载事件类型完成，共 39 个事件类型 = 
+2026-02-07 09:14:26.608---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.611---INFO--- fun:  --- --- step:  --- variable: 加载事件参数完成，共 36 个参数 = 
+2026-02-07 09:14:26.611---INFO--- fun:  --- --- step:  --- variable: 数据库初始化完成 = 
+2026-02-07 09:14:26.611---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.612---INFO--- fun:  --- --- step:  --- variable: 已加载 10 个场景模板 = 
+2026-02-07 09:14:26.612---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.612---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.613---INFO--- fun:  --- --- step:  --- variable: 已加载 5 个场景参数 = 
+2026-02-07 09:14:26.615---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.615---INFO--- fun:  --- --- step:  --- variable: 已加载上次保存的场景参数 = 
+2026-02-07 09:14:26.615---INFO--- fun:  --- --- step:  --- variable: 已选择场景: 01：晴朗天气标准运行 [SCENE_01] = 
+2026-02-07 09:14:26.615---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.616---INFO--- fun:  --- --- step:  --- variable: 加载事件类型完成，共 39 个事件类型 = 
+2026-02-07 09:14:26.616---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.619---INFO--- fun:  --- --- step:  --- variable: 加载事件参数完成，共 36 个参数 = 
+2026-02-07 09:14:26.620---INFO--- fun:  --- --- step:  --- variable: 数据库管理器已注入并初始化 = 
+2026-02-07 09:14:26.620---INFO--- fun: show_dialog --- --- step: inject_database_manager --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.669---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.669---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 11
+2026-02-07 09:14:26.669---INFO--- fun: create_pvfsim_configandexe_dialog --- --- step: create_pvfsim_configandexe_dialog --- variable: step = 1/1
+2026-02-07 09:14:26.682---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.682---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.682---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.682---INFO--- fun: stop_dialog_operations --- --- step: stop_generic_operations --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.682---INFO--- fun: stop_dialog_operations --- --- step: cleanup_database_connection --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.683---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.683---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.683---INFO--- fun:  --- --- step:  --- variable: 已加载 10 个场景模板 = 
+2026-02-07 09:14:26.683---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.684---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.684---INFO--- fun:  --- --- step:  --- variable: 已加载 5 个场景参数 = 
+2026-02-07 09:14:26.686---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.687---INFO--- fun:  --- --- step:  --- variable: 已加载上次保存的场景参数 = 
+2026-02-07 09:14:26.687---INFO--- fun:  --- --- step:  --- variable: 已选择场景: 01：晴朗天气标准运行 [SCENE_01] = 
+2026-02-07 09:14:26.687---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.689---INFO--- fun:  --- --- step:  --- variable: 加载事件类型完成，共 39 个事件类型 = 
+2026-02-07 09:14:26.689---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.692---INFO--- fun:  --- --- step:  --- variable: 加载事件参数完成，共 36 个参数 = 
+2026-02-07 09:14:26.692---INFO--- fun:  --- --- step:  --- variable: 数据库初始化完成 = 
+2026-02-07 09:14:26.692---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.693---INFO--- fun:  --- --- step:  --- variable: 已加载 10 个场景模板 = 
+2026-02-07 09:14:26.693---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.694---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.694---INFO--- fun:  --- --- step:  --- variable: 已加载 5 个场景参数 = 
+2026-02-07 09:14:26.696---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.697---INFO--- fun:  --- --- step:  --- variable: 已加载上次保存的场景参数 = 
+2026-02-07 09:14:26.697---INFO--- fun:  --- --- step:  --- variable: 已选择场景: 01：晴朗天气标准运行 [SCENE_01] = 
+2026-02-07 09:14:26.697---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.698---INFO--- fun:  --- --- step:  --- variable: 加载事件类型完成，共 39 个事件类型 = 
+2026-02-07 09:14:26.698---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.701---INFO--- fun:  --- --- step:  --- variable: 加载事件参数完成，共 36 个参数 = 
+2026-02-07 09:14:26.702---INFO--- fun:  --- --- step:  --- variable: 数据库管理器已注入并初始化 = 
+2026-02-07 09:14:26.702---INFO--- fun: show_dialog --- --- step: inject_database_manager --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.751---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.802---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 11
+2026-02-07 09:14:26.802---INFO--- fun: create_pvfsim_configandexe_dialog --- --- step: create_pvfsim_configandexe_dialog --- variable: step = 1/1
+2026-02-07 09:14:26.815---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.815---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.815---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.815---INFO--- fun: stop_dialog_operations --- --- step: stop_generic_operations --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.815---INFO--- fun: stop_dialog_operations --- --- step: cleanup_database_connection --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.815---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.815---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.816---INFO--- fun:  --- --- step:  --- variable: 已加载 10 个场景模板 = 
+2026-02-07 09:14:26.816---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.817---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.818---INFO--- fun:  --- --- step:  --- variable: 已加载 5 个场景参数 = 
+2026-02-07 09:14:26.819---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.820---INFO--- fun:  --- --- step:  --- variable: 已加载上次保存的场景参数 = 
+2026-02-07 09:14:26.820---INFO--- fun:  --- --- step:  --- variable: 已选择场景: 01：晴朗天气标准运行 [SCENE_01] = 
+2026-02-07 09:14:26.820---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.821---INFO--- fun:  --- --- step:  --- variable: 加载事件类型完成，共 39 个事件类型 = 
+2026-02-07 09:14:26.821---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.823---INFO--- fun:  --- --- step:  --- variable: 加载事件参数完成，共 36 个参数 = 
+2026-02-07 09:14:26.824---INFO--- fun:  --- --- step:  --- variable: 数据库初始化完成 = 
+2026-02-07 09:14:26.824---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.825---INFO--- fun:  --- --- step:  --- variable: 已加载 10 个场景模板 = 
+2026-02-07 09:14:26.825---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.825---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.826---INFO--- fun:  --- --- step:  --- variable: 已加载 5 个场景参数 = 
+2026-02-07 09:14:26.827---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.828---INFO--- fun:  --- --- step:  --- variable: 已加载上次保存的场景参数 = 
+2026-02-07 09:14:26.828---INFO--- fun:  --- --- step:  --- variable: 已选择场景: 01：晴朗天气标准运行 [SCENE_01] = 
+2026-02-07 09:14:26.828---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.829---INFO--- fun:  --- --- step:  --- variable: 加载事件类型完成，共 39 个事件类型 = 
+2026-02-07 09:14:26.829---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.831---INFO--- fun:  --- --- step:  --- variable: 加载事件参数完成，共 36 个参数 = 
+2026-02-07 09:14:26.832---INFO--- fun:  --- --- step:  --- variable: 数据库管理器已注入并初始化 = 
+2026-02-07 09:14:26.832---INFO--- fun: show_dialog --- --- step: inject_database_manager --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.878---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.878---INFO--- fun: on_nav_tree_itemClicked --- --- step: tree_item_clicked --- variable: item_id = 11
+2026-02-07 09:14:26.878---INFO--- fun: create_pvfsim_configandexe_dialog --- --- step: create_pvfsim_configandexe_dialog --- variable: step = 1/1
+2026-02-07 09:14:26.890---INFO--- fun: show_dialog --- --- step: start_show_dialog --- variable: dialog_type = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.890---INFO--- fun: show_dialog --- --- step: close_current_dialog --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.890---INFO--- fun: stop_dialog_operations --- --- step: stop_dialog_operations --- variable: dialog_type = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.890---INFO--- fun: stop_dialog_operations --- --- step: stop_generic_operations --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.890---INFO--- fun: stop_dialog_operations --- --- step: cleanup_database_connection --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.890---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.890---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.892---INFO--- fun:  --- --- step:  --- variable: 已加载 10 个场景模板 = 
+2026-02-07 09:14:26.892---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.893---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.893---INFO--- fun:  --- --- step:  --- variable: 已加载 5 个场景参数 = 
+2026-02-07 09:14:26.895---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.896---INFO--- fun:  --- --- step:  --- variable: 已加载上次保存的场景参数 = 
+2026-02-07 09:14:26.896---INFO--- fun:  --- --- step:  --- variable: 已选择场景: 01：晴朗天气标准运行 [SCENE_01] = 
+2026-02-07 09:14:26.896---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.897---INFO--- fun:  --- --- step:  --- variable: 加载事件类型完成，共 39 个事件类型 = 
+2026-02-07 09:14:26.897---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.899---INFO--- fun:  --- --- step:  --- variable: 加载事件参数完成，共 36 个参数 = 
+2026-02-07 09:14:26.899---INFO--- fun:  --- --- step:  --- variable: 数据库初始化完成 = 
+2026-02-07 09:14:26.899---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.900---INFO--- fun:  --- --- step:  --- variable: 已加载 10 个场景模板 = 
+2026-02-07 09:14:26.900---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.901---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.901---INFO--- fun:  --- --- step:  --- variable: 已加载 5 个场景参数 = 
+2026-02-07 09:14:26.903---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.903---INFO--- fun:  --- --- step:  --- variable: 已加载上次保存的场景参数 = 
+2026-02-07 09:14:26.903---INFO--- fun:  --- --- step:  --- variable: 已选择场景: 01：晴朗天气标准运行 [SCENE_01] = 
+2026-02-07 09:14:26.903---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.904---INFO--- fun:  --- --- step:  --- variable: 加载事件类型完成，共 39 个事件类型 = 
+2026-02-07 09:14:26.904---DEBUG--- fun: isConnected --- --- step: check_connection_status --- variable: connected = true
+2026-02-07 09:14:26.907---INFO--- fun:  --- --- step:  --- variable: 加载事件参数完成，共 36 个参数 = 
+2026-02-07 09:14:26.913---INFO--- fun:  --- --- step:  --- variable: 数据库管理器已注入并初始化 = 
+2026-02-07 09:14:26.913---INFO--- fun: show_dialog --- --- step: inject_database_manager --- variable: dialog = pvfsim_configandexe_dlg
+2026-02-07 09:14:26.961---INFO--- fun: show_dialog --- --- step: complete_show_dialog --- variable: dialog = pvfsim_configandexe_dlg

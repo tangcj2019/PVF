@@ -1,0 +1,219 @@
+/* PVF_WEB深色主题样式 - 参考short-term-forecast */
+
+/* 深色主题变量定义 */
+:root {
+  /* 基础颜色 */
+  --pvf-background: #0a1628;
+  --pvf-foreground: #ffffff;
+  --pvf-card: #0d1f3c;
+  --pvf-card-foreground: #ffffff;
+  
+  /* 主要颜色 */
+  --pvf-primary: #3b82f6;
+  --pvf-primary-foreground: #ffffff;
+  --pvf-secondary: #1e3a5f;
+  --pvf-secondary-foreground: #ffffff;
+  
+  /* 强调色 */
+  --pvf-accent: #00d4ff;
+  --pvf-accent-foreground: #0a1628;
+  --pvf-cyan: #00d4ff;
+  --pvf-coral: #ff6b6b;
+  
+  /* 文字颜色 */
+  --pvf-muted: #1e3a5f;
+  --pvf-muted-foreground: #94a3b8;
+  
+  /* 边框和输入 */
+  --pvf-border: #1e3a5f;
+  --pvf-input: #1e3a5f;
+  
+  /* 侧边栏 */
+  --pvf-sidebar: #0d1f3c;
+  --pvf-sidebar-foreground: #ffffff;
+  --pvf-sidebar-primary: #5b8def;
+  --pvf-sidebar-accent: #1e3a5f;
+  --pvf-sidebar-border: #1e3a5f;
+  
+  /* 图表颜色 */
+  --pvf-chart-1: #00d4ff;
+  --pvf-chart-2: #3b82f6;
+  --pvf-chart-3: #10b981;
+  --pvf-chart-4: #f59e0b;
+  --pvf-chart-5: #ef4444;
+}
+
+/* 全局样式重写 */
+body {
+  background-color: var(--pvf-background) !important;
+  color: var(--pvf-foreground) !important;
+}
+
+/* Element Plus 组件样式重写 */
+.el-container {
+  background-color: var(--pvf-background) !important;
+}
+
+.el-header {
+  background-color: var(--pvf-card) !important;
+  border-bottom: 1px solid var(--pvf-border) !important;
+  color: var(--pvf-foreground) !important;
+}
+
+.el-aside {
+  background-color: var(--pvf-sidebar) !important;
+}
+
+.el-main {
+  background-color: var(--pvf-background) !important;
+  color: var(--pvf-foreground) !important;
+}
+
+.el-card {
+  background-color: var(--pvf-card) !important;
+  border: 1px solid var(--pvf-border) !important;
+  color: var(--pvf-card-foreground) !important;
+}
+
+.el-card__header {
+  background-color: var(--pvf-card) !important;
+  border-bottom: 1px solid var(--pvf-border) !important;
+  color: var(--pvf-foreground) !important;
+}
+
+.el-menu {
+  background-color: var(--pvf-sidebar) !important;
+  border-right: 1px solid var(--pvf-sidebar-border) !important;
+}
+
+.el-menu-item {
+  color: var(--pvf-muted-foreground) !important;
+}
+
+.el-menu-item:hover {
+  background-color: var(--pvf-sidebar-accent) !important;
+  color: var(--pvf-foreground) !important;
+}
+
+.el-menu-item.is-active {
+  background-color: var(--pvf-sidebar-primary) !important;
+  color: var(--pvf-sidebar-primary-foreground) !important;
+  border-left: 4px solid var(--pvf-accent) !important;
+}
+
+.el-sub-menu__title {
+  color: var(--pvf-muted-foreground) !important;
+}
+
+.el-sub-menu__title:hover {
+  background-color: var(--pvf-sidebar-accent) !important;
+  color: var(--pvf-foreground) !important;
+}
+
+.el-table {
+  background-color: var(--pvf-card) !important;
+  color: var(--pvf-card-foreground) !important;
+}
+
+.el-table th {
+  background-color: var(--pvf-secondary) !important;
+  color: var(--pvf-secondary-foreground) !important;
+  border-bottom: 1px solid var(--pvf-border) !important;
+}
+
+.el-table td {
+  border-bottom: 1px solid var(--pvf-border) !important;
+}
+
+.el-table tr {
+  background-color: var(--pvf-card) !important;
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td {
+  background-color: var(--pvf-secondary) !important;
+}
+
+.el-button--primary {
+  background-color: var(--pvf-primary) !important;
+  border-color: var(--pvf-primary) !important;
+  color: var(--pvf-primary-foreground) !important;
+}
+
+.el-button--primary:hover {
+  background-color: #4f46e5 !important;
+  border-color: #4f46e5 !important;
+}
+
+.el-input__wrapper {
+  background-color: var(--pvf-input) !important;
+  border: 1px solid var(--pvf-border) !important;
+}
+
+.el-input__inner {
+  background-color: transparent !important;
+  color: var(--pvf-foreground) !important;
+}
+
+.el-select .el-input__wrapper {
+  background-color: var(--pvf-input) !important;
+}
+
+.el-popper {
+  background-color: var(--pvf-card) !important;
+  border: 1px solid var(--pvf-border) !important;
+}
+
+.el-select-dropdown__item {
+  color: var(--pvf-foreground) !important;
+}
+
+.el-select-dropdown__item:hover {
+  background-color: var(--pvf-secondary) !important;
+}
+
+.el-date-editor .el-input__wrapper {
+  background-color: var(--pvf-input) !important;
+}
+
+/* 自定义组件样式 */
+.page-container {
+  background-color: var(--pvf-card) !important;
+  border: 1px solid var(--pvf-border) !important;
+  color: var(--pvf-card-foreground) !important;
+}
+
+.chart-container {
+  background-color: var(--pvf-card) !important;
+}
+
+.stat-card {
+  background-color: var(--pvf-card) !important;
+  border: 1px solid var(--pvf-border) !important;
+}
+
+.stat-value {
+  color: var(--pvf-accent) !important;
+}
+
+.stat-title {
+  color: var(--pvf-muted-foreground) !important;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pvf-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pvf-muted-foreground);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pvf-accent);
+}

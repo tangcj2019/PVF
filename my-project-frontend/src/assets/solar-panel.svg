@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- 面板框架 -->
+  <rect x="20" y="40" width="160" height="120" fill="#2c3e50" rx="5"/>
+  
+  <!-- 太阳能电池格子 -->
+  <g fill="#3498db">
+    <!-- 第一行 -->
+    <rect x="30" y="50" width="45" height="35"/>
+    <rect x="77.5" y="50" width="45" height="35"/>
+    <rect x="125" y="50" width="45" height="35"/>
+    
+    <!-- 第二行 -->
+    <rect x="30" y="87.5" width="45" height="35"/>
+    <rect x="77.5" y="87.5" width="45" height="35"/>
+    <rect x="125" y="87.5" width="45" height="35"/>
+    
+    <!-- 第三行 -->
+    <rect x="30" y="125" width="45" height="25"/>
+    <rect x="77.5" y="125" width="45" height="25"/>
+    <rect x="125" y="125" width="45" height="25"/>
+  </g>
+  
+  <!-- 反光效果 -->
+  <g fill="#ffffff" opacity="0.1">
+    <polygon points="30,50 75,50 30,95"/>
+    <polygon points="77.5,50 122.5,50 77.5,95"/>
+    <polygon points="125,50 170,50 125,95"/>
+  </g>
+  
+  <!-- 支架 -->
+  <path d="M80,160 L60,180 L140,180 L120,160" fill="#7f8c8d"/>
+</svg>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.myproject.mapper.RolePermissionMapper">
+
+    <select id="selectPermissionsByRole" resultType="com.myproject.entity.SysRolePermission">
+        SELECT * FROM sys_role_permission WHERE role = #{role} ORDER BY menu_id
+    </select>
+    
+    <select id="selectAllPermissions" resultType="com.myproject.entity.SysRolePermission">
+        SELECT * FROM sys_role_permission ORDER BY role, menu_id
+    </select>
+    
+    <insert id="insertPermission" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_role_permission (role, menu_id, permission, can_view, can_add, can_edit, can_delete)
+        VALUES (#{role}, #{menuId}, #{permission}, #{canView}, #{canAdd}, #{canEdit}, #{canDelete})
+    </insert>
+    
+    <update id="updatePermission">
+        UPDATE sys_role_permission SET
+            permission = #{permission},
+            can_view = #{canView},
+            can_add = #{canAdd},
+            can_edit = #{canEdit},
+            can_delete = #{canDelete}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="deletePermission">
+        DELETE FROM sys_role_permission WHERE id = #{id}
+    </delete>
+    
+    <delete id="deletePermissionsByRole">
+        DELETE FROM sys_role_permission WHERE role = #{role}
+    </delete>
+    
+    <select id="checkPermission" resultType="int">
+        SELECT COUNT(*) FROM sys_role_permission 
+        WHERE role = #{role} AND menu_id = #{menuId} AND can_view = 1
+    </select>
+
+</mapper>

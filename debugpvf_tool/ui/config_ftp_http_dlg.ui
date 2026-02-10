@@ -1,0 +1,770 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>config_ftp_http_dlg</class>
+ <widget class="QDialog" name="config_ftp_http_dlg">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1000</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>800</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>光伏预测系统 FTP/HTTP 配置</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+/* 主窗口样式 */
+QDialog {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #f0f2f5, stop: 1 #e1e5eb);
+    font-family: &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif;
+}
+
+/* 分组框样式 */
+QGroupBox {
+    font-weight: bold;
+    font-size: 14px;
+    border: 2px solid #3498db;
+    border-radius: 8px;
+    margin-top: 1ex;
+    padding-top: 10px;
+    background: white;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top center;
+    padding: 5px 10px;
+    background-color: #3498db;
+    color: white;
+    border-radius: 4px;
+}
+
+/* 标签样式 */
+QLabel {
+    color: #2c3e50;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 2px;
+}
+
+/* 输入框样式 */
+QLineEdit {
+    border: 2px solid #dce4ec;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    background: white;
+    min-height: 30px;
+}
+
+QLineEdit:focus {
+    border-color: #3498db;
+    background: #f8f9fa;
+}
+
+QLineEdit[placeholderText]:focus {
+    border-color: #3498db;
+}
+
+/* 按钮样式 */
+QPushButton {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 12px;
+    min-height: 35px;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3cb0fd, stop: 1 #3498db);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #2980b9, stop: 1 #21618c);
+}
+
+/* 特殊按钮样式 */
+QPushButton[name=&quot;save_config_btn&quot;] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #f39c12, stop: 1 #e67e22);
+}
+
+QPushButton[name=&quot;load_config_btn&quot;] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #9b59b6, stop: 1 #8e44ad);
+}
+
+/* 文本编辑框样式 */
+QTextEdit {
+    border: 2px solid #dce4ec;
+    border-radius: 8px;
+    padding: 10px;
+    background: #f8f9fa;
+    font-family: &quot;Consolas&quot;, &quot;Monaco&quot;, monospace;
+    font-size: 11px;
+    selection-background-color: #3498db;
+}
+
+QTextEdit:focus {
+    border-color: #3498db;
+    background: white;
+}
+
+/* 选项卡样式 */
+QTabWidget::pane {
+    border: 1px solid #dce4ec;
+    border-radius: 8px;
+    background: white;
+}
+
+QTabWidget::tab-bar {
+    alignment: center;
+}
+
+QTabBar::tab {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #ecf0f1, stop: 1 #bdc3c7);
+    border: 1px solid #dce4ec;
+    border-bottom: none;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    min-width: 120px;
+    padding: 8px 16px;
+    margin-right: 2px;
+}
+
+QTabBar::tab:selected {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+}
+
+QTabBar::tab:hover:!selected {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #d6dbdf, stop: 1 #a6acaf);
+}
+
+/* 表单布局间距 */
+QFormLayout {
+    margin: 10px;
+    spacing: 8px;
+}
+
+/* 水平布局 */
+QHBoxLayout {
+    spacing: 10px;
+    margin: 5px;
+}
+
+/* 垂直布局 */
+QVBoxLayout {
+    spacing: 8px;
+    margin: 5px;
+}
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QSplitter" name="main_splitter">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="handleWidth">
+      <number>4</number>
+     </property>
+     <widget class="QWidget" name="config_widget" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QTabWidget" name="config_tabs">
+         <property name="currentIndex">
+          <number>0</number>
+         </property>
+         <widget class="QWidget" name="ftp_tab">
+          <attribute name="title">
+           <string>📡 FTP 下载配置</string>
+          </attribute>
+          <layout class="QVBoxLayout" name="verticalLayout_3">
+           <item>
+            <widget class="QGroupBox" name="ftp_server_group">
+             <property name="title">
+              <string>FTP 服务器连接</string>
+             </property>
+             <layout class="QFormLayout" name="formLayout_ftp_server">
+              <item row="0" column="0">
+               <widget class="QLabel" name="label_ftp_server">
+                <property name="text">
+                 <string>🖥️ FTP 服务器地址：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLineEdit" name="ftp_server_edit">
+                <property name="placeholderText">
+                 <string>例如：192.168.1.100</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="label_ftp_port">
+                <property name="text">
+                 <string>🔌 FTP 端口：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QLineEdit" name="ftp_port_edit">
+                <property name="placeholderText">
+                 <string>默认：21</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="label_ftp_user">
+                <property name="text">
+                 <string>👤 用户名：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QLineEdit" name="ftp_user_edit">
+                <property name="placeholderText">
+                 <string>FTP 用户名</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="label_ftp_password">
+                <property name="text">
+                 <string>🔑 密码：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="QLineEdit" name="ftp_password_edit">
+                <property name="echoMode">
+                 <enum>QLineEdit::Password</enum>
+                </property>
+                <property name="placeholderText">
+                 <string>FTP 密码</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="ftp_file_group">
+             <property name="title">
+              <string>文件命名规则</string>
+             </property>
+             <layout class="QFormLayout" name="formLayout_ftp_file">
+              <item row="0" column="0">
+               <widget class="QLabel" name="label_ftp_filePrefix">
+                <property name="text">
+                 <string>📄 文件前缀：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLineEdit" name="ftp_filePrefix_edit">
+                <property name="placeholderText">
+                 <string>例如：INTDYTH-sun-</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="label_ftp_fileSuffix">
+                <property name="text">
+                 <string>📄 文件后缀：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QLineEdit" name="ftp_fileSuffix_edit">
+                <property name="placeholderText">
+                 <string>例如：.txt</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="ftp_schedule_group">
+             <property name="title">
+              <string>下载目录和定时扫描</string>
+             </property>
+             <layout class="QFormLayout" name="formLayout_ftp_schedule">
+              <item row="0" column="0">
+               <widget class="QLabel" name="label_ftp_downloadDir">
+                <property name="text">
+                 <string>📁 下载目录：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLineEdit" name="ftp_downloadDir_edit">
+                <property name="placeholderText">
+                 <string>例如：/work/int/QScadaL1.10.2.1/download/</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="label_ftp_scanHour">
+                <property name="text">
+                 <string>⏰ 扫描小时：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QLineEdit" name="ftp_scanHour_edit">
+                <property name="placeholderText">
+                 <string>0-23，默认：8</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="label_ftp_scanMinute">
+                <property name="text">
+                 <string>⏰ 扫描分钟：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QLineEdit" name="ftp_scanMinute_edit">
+                <property name="placeholderText">
+                 <string>0-59，默认：0</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <spacer name="verticalSpacer">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>40</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="http_tab">
+          <attribute name="title">
+           <string>🌐 HTTP 实采数据配置</string>
+          </attribute>
+          <layout class="QVBoxLayout" name="verticalLayout_4">
+           <item>
+            <widget class="QGroupBox" name="http_db_group">
+             <property name="title">
+              <string>数据库连接配置</string>
+             </property>
+             <layout class="QGridLayout" name="gridLayout_http_db">
+              <item row="0" column="0">
+               <widget class="QLabel" name="label_http_dbHost">
+                <property name="text">
+                 <string>🖥️ 数据库主机：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLineEdit" name="http_dbHost_edit">
+                <property name="placeholderText">
+                 <string>例如：192.168.1.100</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="2">
+               <widget class="QLabel" name="label_http_dbPort">
+                <property name="text">
+                 <string>🔌 数据库端口：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="3">
+               <widget class="QLineEdit" name="http_dbPort_edit">
+                <property name="placeholderText">
+                 <string>默认：3306</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="label_http_dbUser">
+                <property name="text">
+                 <string>👤 数据库用户：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QLineEdit" name="http_dbUser_edit">
+                <property name="placeholderText">
+                 <string>数据库用户名</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="2">
+               <widget class="QLabel" name="label_http_dbPassword">
+                <property name="text">
+                 <string>🔑 数据库密码：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="3">
+               <widget class="QLineEdit" name="http_dbPassword_edit">
+                <property name="echoMode">
+                 <enum>QLineEdit::Password</enum>
+                </property>
+                <property name="placeholderText">
+                 <string>数据库密码</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="label_http_dbName">
+                <property name="text">
+                 <string>🗃️ 数据库名称：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QLineEdit" name="http_dbName_edit">
+                <property name="placeholderText">
+                 <string>例如：pvfforecast</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="2">
+               <widget class="QLabel" name="label_http_dbConnName">
+                <property name="text">
+                 <string>🔗 连接名称：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="3">
+               <widget class="QLineEdit" name="http_dbConnName_edit">
+                <property name="placeholderText">
+                 <string>例如：http2sqltable</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="label_http_freq">
+                <property name="text">
+                 <string>⏱️ 采集频率：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="QLineEdit" name="http_freq_edit">
+                <property name="placeholderText">
+                 <string>秒，默认：60</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="2">
+               <widget class="QLabel" name="label_http_storeq">
+                <property name="text">
+                 <string>💾 存储队列：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="3">
+               <widget class="QLineEdit" name="http_storeq_edit">
+                <property name="placeholderText">
+                 <string>默认：30</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="http_url_group">
+             <property name="title">
+              <string>API URL 配置</string>
+             </property>
+             <layout class="QFormLayout" name="formLayout_http_url">
+              <item row="0" column="0">
+               <widget class="QLabel" name="label_http_urlNbqzts">
+                <property name="text">
+                 <string>🔗 内部权重URL：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLineEdit" name="http_urlNbqzts_edit">
+                <property name="placeholderText">
+                 <string>多个URL用逗号分隔</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="label_http_urlWeathers">
+                <property name="text">
+                 <string>🌤️ 气象数据URL：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QLineEdit" name="http_urlWeathers_edit">
+                <property name="placeholderText">
+                 <string>多个URL用逗号分隔</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="label_http_urlPowers">
+                <property name="text">
+                 <string>⚡ 功率数据URL：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QLineEdit" name="http_urlPowers_edit">
+                <property name="placeholderText">
+                 <string>多个URL用逗号分隔</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="label_http_urlKjrls">
+                <property name="text">
+                 <string>📊 空间容量URL：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="QLineEdit" name="http_urlKjrls_edit">
+                <property name="placeholderText">
+                 <string>多个URL用逗号分隔</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="http_table_group">
+             <property name="title">
+              <string>数据表映射配置</string>
+             </property>
+             <layout class="QFormLayout" name="formLayout_http_table">
+              <item row="0" column="0">
+               <widget class="QLabel" name="label_http_stationIds">
+                <property name="text">
+                 <string>🏭 站点ID：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QLineEdit" name="http_stationIds_edit">
+                <property name="placeholderText">
+                 <string>例如：INT</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="label_http_measureNbqzts">
+                <property name="text">
+                 <string>📋 内部权重表：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QLineEdit" name="http_measureNbqzts_edit">
+                <property name="placeholderText">
+                 <string>多个表名用逗号分隔</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QLabel" name="label_http_measureWeathers">
+                <property name="text">
+                 <string>📋 气象数据表：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QLineEdit" name="http_measureWeathers_edit">
+                <property name="placeholderText">
+                 <string>多个表名用逗号分隔</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="label_http_measurePowers">
+                <property name="text">
+                 <string>📋 功率数据表：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="QLineEdit" name="http_measurePowers_edit">
+                <property name="placeholderText">
+                 <string>多个表名用逗号分隔</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="0">
+               <widget class="QLabel" name="label_http_measureKjrls">
+                <property name="text">
+                 <string>📋 空间容量表：</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="1">
+               <widget class="QLineEdit" name="http_measureKjrls_edit">
+                <property name="placeholderText">
+                 <string>多个表名用逗号分隔</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="bottom_widget" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout_5">
+       <item>
+        <!-- 在 horizontalLayout 中添加测试按钮 -->
+<layout class="QHBoxLayout" name="horizontalLayout">
+    <item>
+        <widget class="QPushButton" name="ftp_test_btn">
+            <property name="toolTip">
+                <string>测试FTP连接和文件下载</string>
+            </property>
+            <property name="text">
+                <string>📡 FTP下载测试</string>
+            </property>
+        </widget>
+    </item>
+    <item>
+        <widget class="QPushButton" name="http_nbqzts_test_btn">
+            <property name="toolTip">
+                <string>测试内部权重API连接</string>
+            </property>
+            <property name="text">
+                <string>🔗 权重API测试</string>
+            </property>
+        </widget>
+    </item>
+    <item>
+        <widget class="QPushButton" name="http_weathers_test_btn">
+            <property name="toolTip">
+                <string>测试气象数据API连接</string>
+            </property>
+            <property name="text">
+                <string>🌤️ 气象API测试</string>
+            </property>
+        </widget>
+    </item>
+    <item>
+        <widget class="QPushButton" name="http_powers_test_btn">
+            <property name="toolTip">
+                <string>测试功率数据API连接</string>
+            </property>
+            <property name="text">
+                <string>⚡ 功率API测试</string>
+            </property>
+        </widget>
+    </item>
+    <item>
+        <widget class="QPushButton" name="http_kjrls_test_btn">
+            <property name="toolTip">
+                <string>测试空间容量API连接</string>
+            </property>
+            <property name="text">
+                <string>📊 容量API测试</string>
+            </property>
+        </widget>
+    </item>
+    <item>
+        <widget class="QPushButton" name="save_config_btn">
+            <property name="toolTip">
+                <string>保存当前界面配置到文件</string>
+            </property>
+            <property name="text">
+                <string>💾 保存配置</string>
+            </property>
+        </widget>
+    </item>
+    <item>
+        <widget class="QPushButton" name="load_config_btn">
+            <property name="toolTip">
+                <string>从文件加载界面配置</string>
+            </property>
+            <property name="text">
+                <string>📥 加载配置</string>
+            </property>
+        </widget>
+    </item>
+    <item>
+        <spacer name="horizontalSpacer">
+            <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+                <size>
+                    <width>40</width>
+                    <height>20</height>
+                </size>
+            </property>
+        </spacer>
+    </item>
+    <item>
+        <widget class="QLabel" name="label_log">
+            <property name="text">
+                <string>🔍 系统日志：</string>
+            </property>
+        </widget>
+    </item>
+</layout>
+       </item>
+       <item>
+        <widget class="QTextEdit" name="log_textedit">
+         <property name="verticalScrollBarPolicy">
+          <enum>Qt::ScrollBarAlwaysOn</enum>
+         </property>
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+         <property name="placeholderText">
+          <string>系统运行日志将显示在这里...</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

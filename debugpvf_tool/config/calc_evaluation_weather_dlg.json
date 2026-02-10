@@ -1,0 +1,12 @@
+{
+    "actual_table": "",
+    "correlation_value": "",
+    "end_datetime": "2025-10-20 13:53:21",
+    "forecast_table": "1111",
+    "mae_value": "",
+    "mape_value": "",
+    "metrics_combo": "MAE",
+    "rmse_value": "",
+    "run_mode": 0,
+    "start_datetime": "2025-10-19 13:53:21"
+}

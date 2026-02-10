@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.myproject.mapper.CalcParasMapper">
+
+    <!-- 结果映射 - 处理特殊字符字段名 -->
+    <resultMap id="CalcParasResultMap" type="com.myproject.entity.CalcParas">
+        <id column="id" property="id"/>
+        <result column="curtime" property="curtime"/>
+        
+        <!-- 辐照度计算参数 - 20个字段 -->
+        <result column="cal_ill_m_φ" property="calIllMPhi"/>
+        <result column="cal_ill_m_pvmoduleβ" property="calIllMPvmoduleBeta"/>
+        <result column="cal_ill_m_pvmoduleγ" property="calIllMPvmoduleGamma"/>
+        <result column="cal_ill_m_h" property="calIllMH"/>
+        <result column="cal_ill_m_γ" property="calIllMGamma"/>
+        <result column="cal_ill_m_θz" property="calIllMThetaZ"/>
+        <result column="cal_ill_m_Θ" property="calIllMTheta"/>
+        <result column="cal_ill_m_δ" property="calIllMDelta"/>
+        <result column="cal_ill_m_ω" property="calIllMOmega"/>
+        <result column="cal_ill_m_dayyear" property="calIllMDayyear"/>
+        <result column="cal_ill_m_ai" property="calIllMAi"/>
+        <result column="cal_ill_m_bif" property="calIllMBif"/>
+        <result column="cal_ill_m_Hi" property="calIllMHi"/>
+        <result column="cal_ill_m_a" property="calIllMA"/>
+        <result column="cal_ill_m_b" property="calIllMB"/>
+        <result column="cal_ill_m_c" property="calIllMC"/>
+        <result column="cal_ill_m_fn_1" property="calIllMFn1"/>
+        <result column="cal_ill_m_fn_2" property="calIllMFn2"/>
+        <result column="cal_ill_m_fn_3" property="calIllMFn3"/>
+        <result column="cal_ill_type" property="calIllType"/>
+        
+        <!-- 功率计算参数 - 12个字段 -->
+        <result column="cal_power_DEFAULT_INI_m_count" property="calPowerDefaultIniMCount"/>
+        <result column="cal_power_DEFAULT_AGING_LOSS" property="calPowerDefaultAgingLoss"/>
+        <result column="cal_power_DEFAULT_MISMATCH_LOSS" property="calPowerDefaultMismatchLoss"/>
+        <result column="cal_power_DEFAULT_DUST_LOSS" property="calPowerDefaultDustLoss"/>
+        <result column="cal_power_DEFAULT_LINE_LOSS" property="calPowerDefaultLineLoss"/>
+        <result column="cal_power_DEFAULT_STATION_LOSS" property="calPowerDefaultStationLoss"/>
+        <result column="cal_power_DEFAULT_INI_f_n1" property="calPowerDefaultIniFN1"/>
+        <result column="cal_power_DEFAULT_INI_f_n2" property="calPowerDefaultIniFN2"/>
+        <result column="cal_power_DEFAULT_INI_f_n3" property="calPowerDefaultIniFN3"/>
+        <result column="cal_power_DEFAULT_INI_f_A" property="calPowerDefaultIniFA"/>
+        <result column="cal_power_DEFAULT_INI_f_Ta" property="calPowerDefaultIniFTa"/>
+        <result column="cal_power_DEFAULT_INI_f_Tw" property="calPowerDefaultIniFTw"/>
+    </resultMap>
+
+    <!-- 基础SQL片段 - 所有字段 -->
+    <sql id="Base_Column_List">
+        id, curtime,
+        `cal_ill_m_φ`, `cal_ill_m_pvmoduleβ`, `cal_ill_m_pvmoduleγ`, cal_ill_m_h, `cal_ill_m_γ`,
+        `cal_ill_m_θz`, `cal_ill_m_Θ`, `cal_ill_m_δ`, `cal_ill_m_ω`, cal_ill_m_dayyear,
+        cal_ill_m_ai, cal_ill_m_bif, cal_ill_m_Hi, cal_ill_m_a, cal_ill_m_b, cal_ill_m_c,
+        cal_ill_m_fn_1, cal_ill_m_fn_2, cal_ill_m_fn_3, cal_ill_type,
+        cal_power_DEFAULT_INI_m_count, cal_power_DEFAULT_AGING_LOSS, cal_power_DEFAULT_MISMATCH_LOSS,
+        cal_power_DEFAULT_DUST_LOSS, cal_power_DEFAULT_LINE_LOSS, cal_power_DEFAULT_STATION_LOSS,
+        cal_power_DEFAULT_INI_f_n1, cal_power_DEFAULT_INI_f_n2, cal_power_DEFAULT_INI_f_n3,
+        cal_power_DEFAULT_INI_f_A, cal_power_DEFAULT_INI_f_Ta, cal_power_DEFAULT_INI_f_Tw
+    </sql>
+
+    <!-- 查询最新的计算参数 -->
+    <select id="selectLatest" resultMap="CalcParasResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM front_cal_paras
+        ORDER BY curtime DESC
+        LIMIT 1
+    </select>
+
+    <!-- 根据ID查询 -->
+    <select id="selectById" resultMap="CalcParasResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM front_cal_paras
+        WHERE id = #{id}
+    </select>
+
+    <!-- 查询所有 -->
+    <select id="selectAll" resultMap="CalcParasResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM front_cal_paras
+        ORDER BY curtime DESC
+    </select>
+
+    <!-- 插入 -->
+    <insert id="insert" parameterType="com.myproject.entity.CalcParas" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO front_cal_paras (
+            curtime,
+            `cal_ill_m_φ`, `cal_ill_m_pvmoduleβ`, `cal_ill_m_pvmoduleγ`, cal_ill_m_h, `cal_ill_m_γ`,
+            `cal_ill_m_θz`, `cal_ill_m_Θ`, `cal_ill_m_δ`, `cal_ill_m_ω`, cal_ill_m_dayyear,
+            cal_ill_m_ai, cal_ill_m_bif, cal_ill_m_Hi, cal_ill_m_a, cal_ill_m_b, cal_ill_m_c,
+            cal_ill_m_fn_1, cal_ill_m_fn_2, cal_ill_m_fn_3, cal_ill_type,
+            cal_power_DEFAULT_INI_m_count, cal_power_DEFAULT_AGING_LOSS, cal_power_DEFAULT_MISMATCH_LOSS,
+            cal_power_DEFAULT_DUST_LOSS, cal_power_DEFAULT_LINE_LOSS, cal_power_DEFAULT_STATION_LOSS,
+            cal_power_DEFAULT_INI_f_n1, cal_power_DEFAULT_INI_f_n2, cal_power_DEFAULT_INI_f_n3,
+            cal_power_DEFAULT_INI_f_A, cal_power_DEFAULT_INI_f_Ta, cal_power_DEFAULT_INI_f_Tw
+        ) VALUES (
+            #{curtime},
+            #{calIllMPhi}, #{calIllMPvmoduleBeta}, #{calIllMPvmoduleGamma}, #{calIllMH}, #{calIllMGamma},
+            #{calIllMThetaZ}, #{calIllMTheta}, #{calIllMDelta}, #{calIllMOmega}, #{calIllMDayyear},
+            #{calIllMAi}, #{calIllMBif}, #{calIllMHi}, #{calIllMA}, #{calIllMB}, #{calIllMC},
+            #{calIllMFn1}, #{calIllMFn2}, #{calIllMFn3}, #{calIllType},
+            #{calPowerDefaultIniMCount}, #{calPowerDefaultAgingLoss}, #{calPowerDefaultMismatchLoss},
+            #{calPowerDefaultDustLoss}, #{calPowerDefaultLineLoss}, #{calPowerDefaultStationLoss},
+            #{calPowerDefaultIniFN1}, #{calPowerDefaultIniFN2}, #{calPowerDefaultIniFN3},
+            #{calPowerDefaultIniFA}, #{calPowerDefaultIniFTa}, #{calPowerDefaultIniFTw}
+        )
+    </insert>
+
+    <!-- 更新 -->
+    <update id="update" parameterType="com.myproject.entity.CalcParas">
+        UPDATE front_cal_paras
+        SET curtime = #{curtime},
+            `cal_ill_m_φ` = #{calIllMPhi},
+            `cal_ill_m_pvmoduleβ` = #{calIllMPvmoduleBeta},
+            `cal_ill_m_pvmoduleγ` = #{calIllMPvmoduleGamma},
+            cal_ill_m_h = #{calIllMH},
+            `cal_ill_m_γ` = #{calIllMGamma},
+            `cal_ill_m_θz` = #{calIllMThetaZ},
+            `cal_ill_m_Θ` = #{calIllMTheta},
+            `cal_ill_m_δ` = #{calIllMDelta},
+            `cal_ill_m_ω` = #{calIllMOmega},
+            cal_ill_m_dayyear = #{calIllMDayyear},
+            cal_ill_m_ai = #{calIllMAi},
+            cal_ill_m_bif = #{calIllMBif},
+            cal_ill_m_Hi = #{calIllMHi},
+            cal_ill_m_a = #{calIllMA},
+            cal_ill_m_b = #{calIllMB},
+            cal_ill_m_c = #{calIllMC},
+            cal_ill_m_fn_1 = #{calIllMFn1},
+            cal_ill_m_fn_2 = #{calIllMFn2},
+            cal_ill_m_fn_3 = #{calIllMFn3},
+            cal_ill_type = #{calIllType},
+            cal_power_DEFAULT_INI_m_count = #{calPowerDefaultIniMCount},
+            cal_power_DEFAULT_AGING_LOSS = #{calPowerDefaultAgingLoss},
+            cal_power_DEFAULT_MISMATCH_LOSS = #{calPowerDefaultMismatchLoss},
+            cal_power_DEFAULT_DUST_LOSS = #{calPowerDefaultDustLoss},
+            cal_power_DEFAULT_LINE_LOSS = #{calPowerDefaultLineLoss},
+            cal_power_DEFAULT_STATION_LOSS = #{calPowerDefaultStationLoss},
+            cal_power_DEFAULT_INI_f_n1 = #{calPowerDefaultIniFN1},
+            cal_power_DEFAULT_INI_f_n2 = #{calPowerDefaultIniFN2},
+            cal_power_DEFAULT_INI_f_n3 = #{calPowerDefaultIniFN3},
+            cal_power_DEFAULT_INI_f_A = #{calPowerDefaultIniFA},
+            cal_power_DEFAULT_INI_f_Ta = #{calPowerDefaultIniFTa},
+            cal_power_DEFAULT_INI_f_Tw = #{calPowerDefaultIniFTw}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除 -->
+    <delete id="deleteById">
+        DELETE FROM front_cal_paras WHERE id = #{id}
+    </delete>
+
+</mapper>

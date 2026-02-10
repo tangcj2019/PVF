@@ -1,0 +1,982 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>check_hisdbtables_dlg</class>
+ <widget class="QDialog" name="check_hisdbtables_dlg">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1400</width>
+    <height>1000</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1400</width>
+    <height>1000</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>数据库表检查系统</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* 主窗口样式 */
+QDialog {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #f0f2f5, stop: 1 #e1e5eb);
+    font-family: &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif;
+}
+
+/* 分组框样式 */
+QWidget[native=&quot;true&quot;] {
+    background: white;
+    border-radius: 8px;
+    margin: 5px;
+    padding: 10px;
+    border: 1px solid #d1d9e6;
+}
+
+/* 标签样式 */
+QLabel {
+    color: #2c3e50;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 2px;
+    min-height: 30px;
+}
+
+QLabel[label_section] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 1, y1: 0,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px;
+    border-radius: 6px;
+    margin: 5px;
+}
+
+/* 按钮基础样式 */
+QPushButton {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3498db, stop: 1 #2980b9);
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 12px;
+    min-height: 30px;
+}
+
+QPushButton:hover {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #3cb0fd, stop: 1 #3498db);
+}
+
+QPushButton:pressed {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #2980b9, stop: 1 #21618c);
+}
+
+/* 特殊按钮样式 */
+QPushButton[name*=&quot;start_&quot;] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #27ae60, stop: 1 #229954);
+}
+
+QPushButton[name*=&quot;stop_&quot;] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #e74c3c, stop: 1 #c0392b);
+}
+
+QPushButton[name=&quot;save_config_btn&quot;] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #f39c12, stop: 1 #e67e22);
+}
+
+QPushButton[name=&quot;load_config_btn&quot;] {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #9b59b6, stop: 1 #8e44ad);
+}
+
+/* 输入框样式 */
+QLineEdit, QDateTimeEdit {
+    border: 2px solid #dce4ec;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    background: white;
+    selection-background-color: #3498db;
+    min-height: 30px;
+}
+
+QLineEdit:focus, QDateTimeEdit:focus {
+    border-color: #3498db;
+    background: #f8f9fa;
+}
+
+QLineEdit[placeholderText]:focus {
+    border-color: #3498db;
+}
+
+/* 分割器样式 */
+QSplitter::handle {
+    background: #bdc3c7;
+    margin: 2px;
+}
+
+QSplitter::handle:horizontal {
+    width: 4px;
+    image: none;
+    border-left: 1px solid #95a5a6;
+    border-right: 1px solid #95a5a6;
+}
+
+QSplitter::handle:vertical {
+    height: 4px;
+    image: none;
+    border-top: 1px solid #95a5a6;
+    border-bottom: 1px solid #95a5a6;
+}
+
+QSplitter::handle:hover {
+    background: #3498db;
+}
+
+/* 文本编辑框样式 */
+QPlainTextEdit {
+    border: 2px solid #dce4ec;
+    border-radius: 8px;
+    padding: 10px;
+    background: #f8f9fa;
+    font-family: &quot;Consolas&quot;, &quot;Monaco&quot;, monospace;
+    font-size: 11px;
+    selection-background-color: #3498db;
+}
+
+QPlainTextEdit:focus {
+    border-color: #3498db;
+    background: white;
+}
+
+/* 表单布局间距 */
+QFormLayout {
+    margin: 10px;
+    spacing: 8px;
+}
+
+/* 水平布局 */
+QHBoxLayout {
+    spacing: 10px;
+    margin: 5px;
+}
+
+/* 垂直布局 */
+QVBoxLayout {
+    spacing: 8px;
+    margin: 5px;
+}
+
+/* 分隔线样式 */
+QFrame[frameShape=&quot;4&quot;] {
+    color: #dce4ec;
+    background-color: #dce4ec;
+    max-height: 1px;
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QSplitter" name="main_splitter">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="handleWidth">
+      <number>4</number>
+     </property>
+     <widget class="QWidget" name="top_widget" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout">
+         <item>
+          <widget class="QLabel" name="label_start_datetime">
+           <property name="text">
+            <string>📅 运行检查表 开始日期时间：</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QDateTimeEdit" name="start_datetime">
+           <property name="displayFormat">
+            <string>yyyy-MM-dd HH:mm:ss</string>
+           </property>
+           <property name="calendarPopup">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_end_datetime">
+           <property name="text">
+            <string>📅 运行检查表 结束日期时间：</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QDateTimeEdit" name="end_datetime">
+           <property name="displayFormat">
+            <string>yyyy-MM-dd HH:mm:ss</string>
+           </property>
+           <property name="calendarPopup">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="sql_config_group">
+         <property name="title">
+          <string>SQL Schema Configuration</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_sql_config">
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_sql_config">
+            <item>
+             <widget class="QLabel" name="sql_directory_label">
+              <property name="text">
+               <string>SQL Files Directory:</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="sql_directory_path">
+              <property name="placeholderText">
+               <string>Select directory containing SQL files</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="browse_sql_directory_btn">
+              <property name="text">
+               <string>Browse</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="apply_sql_directory_btn">
+              <property name="text">
+               <string>Load SQL Files</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_sql_status">
+            <item>
+             <widget class="QLabel" name="sql_status_label">
+              <property name="text">
+               <string>Status: Not loaded</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="sql_table_count_label">
+              <property name="text">
+               <string>Tables: 0</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_2">
+         <item>
+          <widget class="QPushButton" name="start_full_auto_run">
+           <property name="text">
+            <string>🚀 启动全表自动运行检查</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="stop_full_auto_run">
+           <property name="text">
+            <string>⏹️ 停止全表自动运行检查</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="start_measure_module">
+           <property name="text">
+            <string>🚀 启动实采模块表检查</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="stop_measure_module">
+           <property name="text">
+            <string>⏹️ 停止实采模块表检查</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="start_power_module">
+           <property name="text">
+            <string>🚀 启动功率计算模块表检查</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="stop_power_module">
+           <property name="text">
+            <string>⏹️ 停止功率计算模块表检查</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_3">
+         <item>
+          <widget class="QPushButton" name="start_evaluate_module">
+           <property name="text">
+            <string>🚀 启动评估模块表检查</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="stop_evaluate_module">
+           <property name="text">
+            <string>⏹️ 停止评估模块表检查</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="start_simulation_module">
+           <property name="text">
+            <string>🚀 启动以simulation开头类表检查</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="stop_simulation_module">
+           <property name="text">
+            <string>⏹️ 停止以simulation开头表检查</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="start_attr_module">
+           <property name="text">
+            <string>🚀 启动以attr开头类表检查</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="stop_attr_module">
+           <property name="text">
+            <string>⏹️ 停止以attr开头表检查</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="middle_widget" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout_3">
+       <item>
+        <widget class="QSplitter" name="middle_splitter">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="handleWidth">
+          <number>4</number>
+         </property>
+         <widget class="QWidget" name="left_column" native="true">
+          <layout class="QVBoxLayout" name="verticalLayout_4">
+           <item>
+            <widget class="QLabel" name="label_calc_measure">
+             <property name="styleSheet">
+              <string notr="true">background: qlineargradient(x1: 0, y1: 0, x2: 1, y1: 0,
+                                    stop: 0 #3498db, stop: 1 #2980b9);
+color: white; font-size: 14px; font-weight: bold; padding: 8px; border-radius: 6px;</string>
+             </property>
+             <property name="text">
+              <string>📊 计算参数及更新系数表和实测表</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QScrollArea" name="scrollArea_left">
+             <property name="widgetResizable">
+              <bool>true</bool>
+             </property>
+             <widget class="QWidget" name="scrollAreaWidgetContents_left">
+              <property name="geometry">
+               <rect>
+                <x>0</x>
+                <y>0</y>
+                <width>390</width>
+                <height>644</height>
+               </rect>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayout_5">
+               <item>
+                <widget class="QLabel" name="label_calc_params">
+                 <property name="styleSheet">
+                  <string notr="true">background: #ecf0f1; color: #2c3e50; font-weight: bold; padding: 5px; border-radius: 4px;</string>
+                 </property>
+                 <property name="text">
+                  <string>🔧 计算参数及更新系数表</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QFormLayout" name="formLayout">
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="label_cal_paras">
+                   <property name="text">
+                    <string>1. cal_paras 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QLineEdit" name="cal_paras_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="label_fit1_weather">
+                   <property name="text">
+                    <string>2. fit1_weather 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QLineEdit" name="fit1_weather_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="0">
+                  <widget class="QLabel" name="label_fit2_power">
+                   <property name="text">
+                    <string>3. fit2_power 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="1">
+                  <widget class="QLineEdit" name="fit2_power_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="0">
+                  <widget class="QLabel" name="label_fit3_k3">
+                   <property name="text">
+                    <string>4. fit3_k3 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="1">
+                  <widget class="QLineEdit" name="fit3_k3_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QFrame" name="frame">
+                 <property name="frameShape">
+                  <enum>QFrame::HLine</enum>
+                 </property>
+                 <property name="frameShadow">
+                  <enum>QFrame::Sunken</enum>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_measure_tables">
+                 <property name="styleSheet">
+                  <string notr="true">background: #ecf0f1; color: #2c3e50; font-weight: bold; padding: 5px; border-radius: 4px;</string>
+                 </property>
+                 <property name="text">
+                  <string>📈 实测表</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QFormLayout" name="formLayout_2">
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="label_measure_power">
+                   <property name="text">
+                    <string>1. measure_power 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QLineEdit" name="measure_power_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="label_measure_dj">
+                   <property name="text">
+                    <string>2. measure_dj 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QLineEdit" name="measure_dj_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="0">
+                  <widget class="QLabel" name="label_measure_kjrl">
+                   <property name="text">
+                    <string>3. measure_kjrl 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="1">
+                  <widget class="QLineEdit" name="measure_kjrl_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="0">
+                  <widget class="QLabel" name="label_measure_nbqzt">
+                   <property name="text">
+                    <string>4. measure_nbqzt 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="3" column="1">
+                  <widget class="QLineEdit" name="measure_nbqzt_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="4" column="0">
+                  <widget class="QLabel" name="label_measure_weather">
+                   <property name="text">
+                    <string>5. measure_weather 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="4" column="1">
+                  <widget class="QLineEdit" name="measure_weather_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="5" column="0">
+                  <widget class="QLabel" name="label_measure_power_15">
+                   <property name="text">
+                    <string>6. measure_power_15 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="5" column="1">
+                  <widget class="QLineEdit" name="measure_power_15_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="middle_column" native="true">
+          <layout class="QVBoxLayout" name="verticalLayout_6">
+           <item>
+            <widget class="QLabel" name="label_forecast_theory_evaluate">
+             <property name="styleSheet">
+              <string notr="true">background: qlineargradient(x1: 0, y1: 0, x2: 1, y1: 0,
+                                    stop: 0 #3498db, stop: 1 #2980b9);
+color: white; font-size: 14px; font-weight: bold; padding: 8px; border-radius: 6px;</string>
+             </property>
+             <property name="text">
+              <string>📈 预测表，理论值表，评估表</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QScrollArea" name="scrollArea_middle">
+             <property name="widgetResizable">
+              <bool>true</bool>
+             </property>
+             <widget class="QWidget" name="scrollAreaWidgetContents_middle">
+              <property name="geometry">
+               <rect>
+                <x>0</x>
+                <y>0</y>
+                <width>453</width>
+                <height>604</height>
+               </rect>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayout_7">
+               <item>
+                <widget class="QLabel" name="label_forecast_tables">
+                 <property name="styleSheet">
+                  <string notr="true">background: #ecf0f1; color: #2c3e50; font-weight: bold; padding: 5px; border-radius: 4px;</string>
+                 </property>
+                 <property name="text">
+                  <string>🌤️ 预测表</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QFormLayout" name="formLayout_3">
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="label_forecast_power">
+                   <property name="text">
+                    <string>1. forecast_power 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QLineEdit" name="forecast_power_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="label_forecast_weather">
+                   <property name="text">
+                    <string>2. forecast_weather 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QLineEdit" name="forecast_weather_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="0">
+                  <widget class="QLabel" name="label_forecast_ultrashortpower">
+                   <property name="text">
+                    <string>3. forecast_ultrashortpower 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="1">
+                  <widget class="QLineEdit" name="forecast_ultrashortpower_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QFrame" name="frame">
+                 <property name="frameShape">
+                  <enum>QFrame::HLine</enum>
+                 </property>
+                 <property name="frameShadow">
+                  <enum>QFrame::Sunken</enum>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_theory_tables">
+                 <property name="styleSheet">
+                  <string notr="true">background: #ecf0f1; color: #2c3e50; font-weight: bold; padding: 5px; border-radius: 4px;</string>
+                 </property>
+                 <property name="text">
+                  <string>📊 理论值表</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QFormLayout" name="formLayout_4">
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="label_theory_power">
+                   <property name="text">
+                    <string>1. theory_power 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QLineEdit" name="theory_power_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="label_theory_weather">
+                   <property name="text">
+                    <string>2. theory_weather 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QLineEdit" name="theory_weather_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="0">
+                  <widget class="QLabel" name="label_theory_ultrashortpower">
+                   <property name="text">
+                    <string>3. theory_ultrashortpower 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="2" column="1">
+                  <widget class="QLineEdit" name="theory_ultrashortpower_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QFrame" name="frame">
+                 <property name="frameShape">
+                  <enum>QFrame::HLine</enum>
+                 </property>
+                 <property name="frameShadow">
+                  <enum>QFrame::Sunken</enum>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="label_evaluate_tables">
+                 <property name="styleSheet">
+                  <string notr="true">background: #ecf0f1; color: #2c3e50; font-weight: bold; padding: 5px; border-radius: 4px;</string>
+                 </property>
+                 <property name="text">
+                  <string>📋 评估表</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QFormLayout" name="formLayout_5">
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="label_evaluate_power">
+                   <property name="text">
+                    <string>1. evaluate_power 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QLineEdit" name="evaluate_power_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="label_evaluate_weather">
+                   <property name="text">
+                    <string>2. evaluate_weather 表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QLineEdit" name="evaluate_weather_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="right_column" native="true">
+          <layout class="QVBoxLayout" name="verticalLayout_8">
+           <item>
+            <widget class="QLabel" name="label_simulation_tables">
+             <property name="styleSheet">
+              <string notr="true">background: qlineargradient(x1: 0, y1: 0, x2: 1, y1: 0,
+                                    stop: 0 #3498db, stop: 1 #2980b9);
+color: white; font-size: 14px; font-weight: bold; padding: 8px; border-radius: 6px;</string>
+             </property>
+             <property name="text">
+              <string>🖥️ 仿真表</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QScrollArea" name="scrollArea_right">
+             <property name="widgetResizable">
+              <bool>true</bool>
+             </property>
+             <widget class="QWidget" name="scrollAreaWidgetContents_right">
+              <property name="geometry">
+               <rect>
+                <x>0</x>
+                <y>0</y>
+                <width>411</width>
+                <height>299</height>
+               </rect>
+              </property>
+              <layout class="QVBoxLayout" name="verticalLayout_9">
+               <item>
+                <layout class="QFormLayout" name="formLayout_6">
+                 <item row="0" column="0">
+                  <widget class="QLabel" name="label_simulation">
+                   <property name="text">
+                    <string>1. 以simulation开头类表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="0" column="1">
+                  <widget class="QLineEdit" name="simulation_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="0">
+                  <widget class="QLabel" name="label_attr">
+                   <property name="text">
+                    <string>2. 以attr开头类表名称：</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item row="1" column="1">
+                  <widget class="QLineEdit" name="attr_tables">
+                   <property name="placeholderText">
+                    <string>多个表名用逗号分隔</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <spacer name="verticalSpacer">
+                 <property name="orientation">
+                  <enum>Qt::Vertical</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>20</width>
+                   <height>40</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="bottom_widget" native="true">
+      <layout class="QVBoxLayout" name="verticalLayout_10">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_4">
+         <item>
+          <widget class="QPushButton" name="save_config_btn">
+           <property name="toolTip">
+            <string>保存当前界面配置到文件</string>
+           </property>
+           <property name="text">
+            <string>💾 保存配置</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="load_config_btn">
+           <property name="toolTip">
+            <string>从文件加载界面配置</string>
+           </property>
+           <property name="text">
+            <string>📥 读取配置</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_2">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QPlainTextEdit" name="log_output">
+         <property name="placeholderText">
+          <string>程序运行日志将显示在这里...</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
